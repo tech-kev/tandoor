@@ -1,10 +1,11 @@
 <template>
-    <shopping-list-view></shopping-list-view>
+    <shopping-page></shopping-page>
 </template>
 
 <script lang="ts" setup>
 
-import ShoppingListView from "@/components/display/ShoppingListView.vue";
+// redesign: neue Einkaufsliste; die alte ShoppingListView bleibt für die Einbettung im MealPlan-Editor bestehen
+import ShoppingPage from "@/pages/redesign/ShoppingPage.vue";
 
 </script>
 
