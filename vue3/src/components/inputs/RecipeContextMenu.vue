@@ -1,7 +1,13 @@
 <template>
-    <v-btn v-bind="props" icon="fa-solid fa-ellipsis-v" variant="plain" :size="props.size" class="d-print-none">
-        <v-icon icon="fa-solid fa-ellipsis-v"></v-icon>
-        <v-menu activator="parent" close-on-content-click>
+    <v-menu close-on-content-click>
+        <!-- redesign: optional custom activator via slot, default keeps the old icon button -->
+        <template #activator="{props: activatorProps}">
+            <slot name="activator" :props="activatorProps">
+                <v-btn v-bind="activatorProps" icon="fa-solid fa-ellipsis-v" variant="plain" :size="props.size" class="d-print-none">
+                    <v-icon icon="fa-solid fa-ellipsis-v"></v-icon>
+                </v-btn>
+            </slot>
+        </template>
             <v-list density="compact" class="pt-1 pb-1">
                 <v-list-item :to="{ name: 'ModelEditPage', params: {model: 'recipe', id: recipe.id} }" prepend-icon="$edit">
                     {{ $t('Edit') }}
@@ -34,8 +40,7 @@
                     {{ $t('Print') }}
                 </v-list-item>
             </v-list>
-        </v-menu>
-    </v-btn>
+    </v-menu>
 
     <model-edit-dialog model="MealPlan" :itemDefaults="{recipe: recipe, servings: recipe.servings}" :close-after-create="false" :close-after-save="false"
                        v-model="mealPlanDialog"></model-edit-dialog>

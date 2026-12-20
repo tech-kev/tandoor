@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 
-import {computed, onMounted, PropType, ref} from "vue";
+import {computed, onMounted, PropType, ref, watch} from "vue";
 import VClosableCardTitle from "@/components/dialogs/VClosableCardTitle.vue";
 import {ApiApi, MealPlan, Recipe, RecipeFlat, RecipeOverview, ShoppingList, type ShoppingListEntryBulkCreate, ShoppingListRecipe} from "@/openapi";
 import {ErrorMessageType, PreparedMessage, useMessageStore} from "@/stores/MessageStore";
@@ -55,6 +55,8 @@ const emit = defineEmits(['created'])
 const props = defineProps({
     recipe: {type: Object as PropType<Recipe | RecipeFlat | RecipeOverview>, required: true},
     mealPlan: {type: Object as PropType<MealPlan>, required: false},
+    // redesign: optional servings to preselect each time the dialog opens (e.g. the servings currently shown in the recipe view)
+    servings: {type: Number, required: false},
 })
 
 const dialog = ref(false)
@@ -76,6 +78,12 @@ onMounted(() => {
     loadRecipeData()
 })
 
+watch(dialog, (open) => {
+    if (open && props.servings) {
+        servings.value = props.servings
+    }
+})
+
 /**
  * load data for the given recipe and all of its related recipes
  */
@@ -86,7 +94,7 @@ function loadRecipeData() {
 
     let recipeRequest = api.apiRecipeRetrieve({id: props.recipe.id!}).then(r => {
         recipe.value = r
-        servings.value = r.servings ? r.servings : 1
+        servings.value = props.servings ? props.servings : (r.servings ? r.servings : 1)
         panel.value = r.id!
     }).catch(err => {
         useMessageStore().addError(ErrorMessageType.FETCH_ERROR, err)
