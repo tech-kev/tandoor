@@ -16,7 +16,7 @@ import {TANDOOR_PLUGINS, TandoorPlugin} from "@/types/Plugins.ts";
 import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 
 let routes = [
-    {path: '/', component: () => import("@/pages/StartPage.vue"), name: 'StartPage'},
+    {path: '/', component: () => import("@/pages/redesign/RdStartPage.vue"), name: 'StartPage', meta: {rdOwnHeader: true}},
     // auth related views
     {path: '/account/login', component: () => import("@/pages/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login'}},
     {path: '/account/signup', component: () => import("@/pages/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp'}},
@@ -31,7 +31,7 @@ let routes = [
     {path: '/help', component: () => import("@/pages/HelpPage.vue"), name: 'HelpPage', meta: {title: 'Help'}},
 
     //{path: '/settings/:page', component: SettingsPage, name: 'view_settings_page', props: true},
-    {path: '/advanced-search', component: () => import("@/pages/SearchPage.vue"), name: 'SearchPage', meta: {title: 'Search'}},
+    {path: '/advanced-search', component: () => import("@/pages/redesign/RdSearchPage.vue"), name: 'SearchPage', meta: {title: 'Search', rdOwnHeader: true}},
     {path: '/shopping', component: () => import("@/pages/ShoppingListPage.vue"), name: 'ShoppingListPage', meta: {title: 'Shopping_list', rdOwnHeader: true}},
     {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan', rdOwnHeader: true}},
     {path: '/books', component: () => import("@/pages/redesign/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books', rdOwnHeader: true}},
