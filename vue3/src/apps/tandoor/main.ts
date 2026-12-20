@@ -42,7 +42,10 @@ let routes = [
     {path: '/view/recipe/:id', redirect: {name: 'RecipeViewPage'}}, // old Tandoor v1 url pattern
 
     {path: '/list/:model?', component: () => import("@/pages/ModelListPage.vue"), props: true, name: 'ModelListPage'},
-    {path: '/edit/:model/:id?', component: () => import("@/pages/ModelEditPage.vue"), props: true, name: 'ModelEditPage', meta: {title: 'Edit'}},
+    // redesign: recipes have their own editor page, links to the generic editor with model "recipe" are redirected there
+    {path: '/edit/recipe/:id?', component: () => import("@/pages/redesign/RecipeEditPage.vue"), props: true, name: 'RecipeEditPage', meta: {title: 'Edit', rdOwnHeader: true, rdHideTabBar: true}},
+    {path: '/edit/:model/:id?', component: () => import("@/pages/ModelEditPage.vue"), props: true, name: 'ModelEditPage', meta: {title: 'Edit'},
+        beforeEnter: (to: any) => String(to.params.model).toLowerCase() == 'recipe' ? {name: 'RecipeEditPage', params: to.params.id ? {id: to.params.id} : {}, query: to.query, hash: to.hash, replace: true} : true},
     {path: '/delete/:model/:id?', component: () => import("@/pages/ModelDeletePage.vue"), props: true, name: 'ModelDeletePage', meta: {title: 'Delete'}},
     {path: '/database', component: () => import("@/pages/DatabasePage.vue"), props: true, name: 'DatabasePage', meta: {title: 'Database'}},
     {path: '/inventory/booking', component: () => import("@/pages/InventoryBookingPage.vue"), name: 'InventoryBookingPage', meta: {title: 'InventoryBooking'}},

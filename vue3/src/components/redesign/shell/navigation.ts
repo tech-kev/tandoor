@@ -10,6 +10,8 @@ export function activeMainSection(route: RouteLocationNormalizedLoaded): MainSec
         case 'StartPage':
         case 'RecipeViewPage':
         case 'CookModePage':
+        case 'RecipeEditPage':
+        case 'RecipeImportPage':
             return 'recipes'
         case 'SearchPage':
             return 'search'
