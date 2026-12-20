@@ -73,7 +73,7 @@ const metaParts = computed(() => {
     if (time) parts.push(time)
     const servings = formatServings(props.plan.servings, locale.value)
     parts.push(props.variant == 'row' ? t('rd_ServingsCount', {n: servings}, Number(props.plan.servings) == 1 ? 1 : 2)
-        : t('rd_ServingsShort', {n: servings}))
+        : t('rd_ServingsShort', {count: servings}))
     return parts
 })
 </script>
