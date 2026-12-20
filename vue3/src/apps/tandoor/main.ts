@@ -57,7 +57,8 @@ let routes = [
 ]
 
 let settings = {
-    path: '/settings', component: () => import("@/pages/SettingsPage.vue"), name: 'SettingsPage', redirect: '/settings/profile',
+    // redesign: no redirect, mobile shows the overview list on /settings, desktop switches to the profile page itself
+    path: '/settings', component: () => import("@/pages/redesign/SettingsPage.vue"), name: 'SettingsPage',
     children: [
         {path: 'profile', component: () => import("@/components/settings/ProfileSettings.vue"), name: 'ProfileSettings', meta: {title: 'Settings'}},
         {path: 'account', component: () => import("@/components/settings/AccountSettings.vue"), name: 'AccountSettings', meta: {title: 'Settings'}},
@@ -69,7 +70,7 @@ let settings = {
         {path: 'open-data-import', component: () => import("@/components/settings/OpenDataImportSettings.vue"), name: 'OpenDataImportSettings', meta: {title: 'Settings'}},
         {path: 'export', component: () => import("@/components/settings/ExportDataSettings.vue"), name: 'ExportDataSettings', meta: {title: 'Settings'}},
         {path: 'api', component: () => import("@/components/settings/ApiSettings.vue"), name: 'ApiSettings', meta: {title: 'Settings'}},
-    ], meta: {title: 'Settings'}
+    ], meta: {title: 'Settings', rdOwnHeader: true}
 }
 
 // load plugin routes into routing table
