@@ -18,11 +18,12 @@ import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 let routes = [
     {path: '/', component: () => import("@/pages/redesign/RdStartPage.vue"), name: 'StartPage', meta: {rdOwnHeader: true}},
     // auth related views
-    {path: '/account/login', component: () => import("@/pages/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login'}},
-    {path: '/account/signup', component: () => import("@/pages/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp'}},
-    {path: '/account/social-signup/', component: () => import("@/pages/account/SocialSignupPage.vue"), name: 'SocialSignupPage' , meta: {title: 'SignUp'}},
-    {path: '/account/password-reset', component: () => import("@/pages/account/PasswordResetPage.vue"), name: 'PasswordResetPage' , meta: {title: 'PasswordReset'}},
-    {path: '/account/email-confirm', component: () => import("@/pages/account/EmailConfirmPage.vue"), name: 'EmailConfirmPage' , meta: {title: 'EmailConfirmation'}},
+    // redesign: Konto-Seiten im neuen Layout (Logik wie in pages/account/*), eigener Markenkopf statt alter App-Leiste
+    {path: '/account/login', component: () => import("@/pages/redesign/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login', rdOwnHeader: true}},
+    {path: '/account/signup', component: () => import("@/pages/redesign/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp', rdOwnHeader: true}},
+    {path: '/account/social-signup/', component: () => import("@/pages/redesign/account/SocialSignupPage.vue"), name: 'SocialSignupPage' , meta: {title: 'SignUp', rdOwnHeader: true}},
+    {path: '/account/password-reset', component: () => import("@/pages/redesign/account/PasswordResetPage.vue"), name: 'PasswordResetPage' , meta: {title: 'PasswordReset', rdOwnHeader: true}},
+    {path: '/account/email-confirm', component: () => import("@/pages/redesign/account/EmailConfirmPage.vue"), name: 'EmailConfirmPage' , meta: {title: 'EmailConfirmation', rdOwnHeader: true}},
 
     {path: '/search', redirect: {name: 'StartPage'}},
     {path: '/test', component: () => import("@/pages/TestPage.vue"), name: 'view_test'},
@@ -42,13 +43,14 @@ let routes = [
     {path: '/recipe/:id', component: () => import("@/pages/RecipeViewPage.vue"), name: 'RecipeViewPage', props: true, meta: {title: 'Recipe', rdOwnHeader: true, rdHideTabBar: true}},
     {path: '/view/recipe/:id', redirect: {name: 'RecipeViewPage'}}, // old Tandoor v1 url pattern
 
-    {path: '/list/:model?', component: () => import("@/pages/ModelListPage.vue"), props: true, name: 'ModelListPage'},
+    // redesign: Datenbank-Listen und -Übersicht im neuen Layout (Logik wie in ModelListPage/DatabasePage)
+    {path: '/list/:model?', component: () => import("@/pages/redesign/DatabaseListPage.vue"), props: true, name: 'ModelListPage', meta: {rdOwnHeader: true}},
     // redesign: recipes have their own editor page, links to the generic editor with model "recipe" are redirected there
     {path: '/edit/recipe/:id?', component: () => import("@/pages/redesign/RecipeEditPage.vue"), props: true, name: 'RecipeEditPage', meta: {title: 'Edit', rdOwnHeader: true, rdHideTabBar: true}},
     {path: '/edit/:model/:id?', component: () => import("@/pages/ModelEditPage.vue"), props: true, name: 'ModelEditPage', meta: {title: 'Edit'},
         beforeEnter: (to: any) => String(to.params.model).toLowerCase() == 'recipe' ? {name: 'RecipeEditPage', params: to.params.id ? {id: to.params.id} : {}, query: to.query, hash: to.hash, replace: true} : true},
     {path: '/delete/:model/:id?', component: () => import("@/pages/ModelDeletePage.vue"), props: true, name: 'ModelDeletePage', meta: {title: 'Delete'}},
-    {path: '/database', component: () => import("@/pages/DatabasePage.vue"), props: true, name: 'DatabasePage', meta: {title: 'Database'}},
+    {path: '/database', component: () => import("@/pages/redesign/DatabaseOverviewPage.vue"), props: true, name: 'DatabasePage', meta: {title: 'Database', rdOwnHeader: true}},
     {path: '/inventory/booking', component: () => import("@/pages/InventoryBookingPage.vue"), name: 'InventoryBookingPage', meta: {title: 'InventoryBooking'}},
 
     {path: '/ingredient-editor', component: () => import("@/pages/IngredientEditorPage.vue"), name: 'IngredientEditorPage', meta: {title: 'Ingredient Editor'}},
@@ -91,6 +93,14 @@ routes.push(settings)
 const router = createRouter({
     history: createWebHistory(),
     routes,
+})
+
+// redesign: the generic editor page has its own header (and no tab bar on mobile) for all models except the recipe editor
+router.beforeEach((to) => {
+    if (to.name == 'ModelEditPage' && String(to.params.model ?? '').toLowerCase() != 'recipe') {
+        to.meta.rdOwnHeader = true
+        to.meta.rdHideTabBar = true
+    }
 })
 
 // reload the target page when a lazy loaded route chunk is missing (e.g. after a new deployment)

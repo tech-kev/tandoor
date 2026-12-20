@@ -1,6 +1,6 @@
 <template>
     <v-app>
-        <v-app-bar color="tandoor" flat density="comfortable" v-if="!useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode">
+        <v-app-bar color="tandoor" flat density="comfortable" v-if="!useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdOwnHeader">
             <a href="https://tandoor.dev">
                 <v-img src="../../assets/brand_logo.svg" width="140px" class="ms-2"></v-img>
             </a>

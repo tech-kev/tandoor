@@ -1,7 +1,14 @@
 <template>
     <!-- chromeless: only the editor content, used by the redesign recipe editor which renders its own header and actions -->
     <slot name="default" v-if="chromeless"></slot>
-    <v-card :loading="loading"  class="mb-10" v-else>
+    <!-- redesign: neue Hülle, wenn eine Redesign-Seite sie per provide anfordert (sonst unverändert die alte Karte) -->
+    <rd-model-editor-shell v-else-if="rdShell" :variant="dialog ? 'dialog' : rdShell.variant" :on-merged-callback="rdShell.onMerged"
+                           :loading="loading" :object-name="objectName" :model-class="modelClass" :editing-object="editingObject"
+                           :is-update="isUpdate" :is-changed="isChanged"
+                           @save="emit('save')" @delete="emit('delete')" @close="closeDialog()">
+        <slot name="default"></slot>
+    </rd-model-editor-shell>
+    <v-card v-else :loading="loading"  class="mb-10">
         <v-closable-card-title
             :sub-title="$t(modelClass.model.localizationKey) + ((isChanged) ? ` (${$t('unsaved')})` : '')"
             :title="objectName"
@@ -51,7 +58,9 @@ import DeleteConfirmDialog from "@/components/dialogs/DeleteConfirmDialog.vue";
 import {EditorSupportedTypes, GenericModel} from "@/types/Models";
 import VClosableCardTitle from "@/components/dialogs/VClosableCardTitle.vue";
 import {onBeforeRouteLeave, RouteLocationNormalized} from "vue-router";
-import {onBeforeUnmount, onMounted, PropType, ref} from "vue";
+import {inject, onBeforeUnmount, onMounted, PropType, ref} from "vue";
+import RdModelEditorShell from "@/components/redesign/database/RdModelEditorShell.vue";
+import {RD_EDITOR_SHELL} from "@/components/redesign/database/databaseModels";
 import {useDisplay} from "vuetify";
 
 const {mobile} = useDisplay()
@@ -68,6 +77,9 @@ const props = defineProps({
     isChanged: {type: Boolean, default: false},
     chromeless: {type: Boolean, default: false},
 })
+
+// redesign: set by DatabaseListPage / ModelEditPage via provide, undefined everywhere else
+const rdShell = inject(RD_EDITOR_SHELL, null)
 
 const leaveConfirmDialog = ref(false)
 const leaveGoTo = ref<RouteLocationNormalized | null>(null)
