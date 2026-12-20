@@ -16,7 +16,7 @@ import {TANDOOR_PLUGINS, TandoorPlugin} from "@/types/Plugins.ts";
 import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 
 let routes = [
-    {path: '/', component: () => import("@/pages/StartPage.vue"), name: 'StartPage'},
+    {path: '/', component: () => import("@/pages/redesign/RdStartPage.vue"), name: 'StartPage', meta: {rdOwnHeader: true}},
     // auth related views
     {path: '/account/login', component: () => import("@/pages/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login'}},
     {path: '/account/signup', component: () => import("@/pages/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp'}},
