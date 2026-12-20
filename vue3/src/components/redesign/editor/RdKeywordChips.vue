@@ -1,11 +1,11 @@
 <template>
     <div class="rd-kw">
-        <button v-for="(k, i) in (keywords ?? [])" :key="k.id ?? k.name" type="button" class="rd-kw__chip rd-focus"
+        <button v-for="(k, i) in (keywords ?? [])" :key="k.id ?? k.name" type="button" class="rd-kw__chip rd-hit rd-focus"
                 :aria-label="$t('rd_RemoveItem', {name: k.label ?? k.name})" @click="keywords?.splice(i, 1)">
             {{ k.label ?? k.name }}
             <rd-icon name="x" :size="12" :stroke-width="3"></rd-icon>
         </button>
-        <button v-if="!adding" type="button" class="rd-kw__add rd-focus" @click="adding = true">+ {{ $t('rd_Keyword') }}</button>
+        <button v-if="!adding" type="button" class="rd-kw__add rd-hit rd-focus" @click="adding = true">+ {{ $t('rd_Keyword') }}</button>
         <div v-else class="rd-kw__select">
             <v-model-select model="Keyword" create search-on-load :model-value="null" density="compact" hide-details
                             :label="$t('rd_Keyword')" @update:model-value="addKeyword"></v-model-select>

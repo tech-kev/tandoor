@@ -24,3 +24,11 @@ defineProps({
     name: {type: String, default: ''},
 })
 </script>
+
+<style scoped>
+/* touch target 44 px (size="small" would be 40 px) */
+.rd-plan-menu.v-btn {
+    width: 44px;
+    height: 44px;
+}
+</style>

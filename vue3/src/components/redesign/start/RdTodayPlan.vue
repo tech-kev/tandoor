@@ -240,8 +240,8 @@ function cookLink(entry: MealPlan) {
     background: var(--surface);
     color: var(--ink);
     opacity: .92;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
 }
 
 .rd-today__body {

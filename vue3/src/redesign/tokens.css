@@ -7,7 +7,7 @@
   --line-strong: #E2DFDA;
   --ink: #1A1A17;
   --ink2: #57534E;
-  --ink3: #78716C;
+  --ink3: #716A65; /* Design: #78716C, abgedunkelt für 4.5:1 auf --bg/--surface2 */
   --accent: #C2410C;
   --accent-ink: #C2410C;
   --accent-soft: #FFF1EA;
@@ -131,3 +131,16 @@
 /* Vuetify-Buttons: keine Versalien/Sperrung (Default-Klasse `text-none` greift nicht, wenn ein Button eine eigene class hat) */
 .v-application .v-btn, .v-overlay-container .v-btn { text-transform: none; letter-spacing: normal; }
 .v-application .v-tab, .v-overlay-container .v-tab { text-transform: none; letter-spacing: normal; }
+
+/* Dark: Vuetify-Farben als Textfarbe (Varianten text/plain/outlined/tonal und .text-*-Klassen alter Seiten)
+   nutzen die hellen *-ink-Töne, die Füllfarben erreichen auf --surface keine 4.5:1 */
+.v-theme--dark .text-primary, .v-theme--dark .text-tandoor, .v-theme--dark .text-save { color: var(--accent-ink) !important; }
+.v-theme--dark .text-success, .v-theme--dark .text-create { color: var(--green-ink) !important; }
+.v-theme--dark .text-info { color: var(--blue-ink) !important; }
+.v-theme--dark .text-error, .v-theme--dark .text-delete { color: var(--red-ink) !important; }
+
+/* Touch-Fläche ≥ 44 px für optisch kleinere Bedienelemente (Chips, Werkzeug-Knöpfe): Pseudo-Element vergrößert nur die Trefferfläche */
+.rd-hit { position: relative; }
+.rd-hit::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+/* Kontextmenü-Knopf alter Komponente in Redesign-Seiten auf 44 px */
+.rd-root .rd-ctx-menu-btn.v-btn { width: 44px; height: 44px; }

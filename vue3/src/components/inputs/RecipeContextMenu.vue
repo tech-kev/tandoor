@@ -3,7 +3,7 @@
         <!-- redesign: optional custom activator via slot, default keeps the old icon button -->
         <template #activator="{props: activatorProps}">
             <slot name="activator" :props="activatorProps">
-                <v-btn v-bind="activatorProps" icon="fa-solid fa-ellipsis-v" variant="plain" :size="props.size" class="d-print-none">
+                <v-btn v-bind="activatorProps" icon="fa-solid fa-ellipsis-v" variant="plain" :size="props.size" class="d-print-none rd-ctx-menu-btn" :aria-label="$t('rd_PlanEntryMenu', {name: props.recipe.name})">
                     <v-icon icon="fa-solid fa-ellipsis-v"></v-icon>
                 </v-btn>
             </slot>

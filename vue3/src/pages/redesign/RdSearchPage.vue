@@ -1533,8 +1533,8 @@ const filters = ref<Record<string, any>>({
 }
 
 .rd-search__view {
-    width: 40px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border: 0;
     border-radius: 11px;
     background: none;

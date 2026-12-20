@@ -1,16 +1,16 @@
 <template>
     <div class="rd-instr">
         <div class="rd-instr__toolbar" role="toolbar" :aria-label="$t('Instructions')">
-            <button type="button" class="rd-instr__tool rd-focus" :aria-label="$t('rd_Bold')" :title="$t('rd_Bold')" @click="wrapSelection('**')">
+            <button type="button" class="rd-instr__tool rd-hit rd-focus" :aria-label="$t('rd_Bold')" :title="$t('rd_Bold')" @click="wrapSelection('**')">
                 <span class="rd-instr__b">B</span>
             </button>
-            <button type="button" class="rd-instr__tool rd-focus" :aria-label="$t('rd_Italic')" :title="$t('rd_Italic')" @click="wrapSelection('*')">
+            <button type="button" class="rd-instr__tool rd-hit rd-focus" :aria-label="$t('rd_Italic')" :title="$t('rd_Italic')" @click="wrapSelection('*')">
                 <span class="rd-instr__i">I</span>
             </button>
-            <button type="button" class="rd-instr__tool rd-focus" :aria-label="$t('rd_List')" :title="$t('rd_List')" @click="prefixLines('- ')">
+            <button type="button" class="rd-instr__tool rd-hit rd-focus" :aria-label="$t('rd_List')" :title="$t('rd_List')" @click="prefixLines('- ')">
                 <rd-icon name="list" :size="16"></rd-icon>
             </button>
-            <button type="button" class="rd-instr__tool rd-instr__tool--text rd-focus" :aria-label="$t('rd_InsertIngredientAmount')"
+            <button type="button" class="rd-instr__tool rd-hit rd-instr__tool--text rd-focus" :aria-label="$t('rd_InsertIngredientAmount')"
                     :title="$t('rd_InsertIngredientAmount')" :disabled="templates.length == 0">
                 {{ $t('rd_AmountTemplate') }}
                 <v-menu activator="parent">
@@ -22,12 +22,12 @@
                     </v-list>
                 </v-menu>
             </button>
-            <button type="button" class="rd-instr__tool rd-focus" :aria-label="$t('ScalableNumber')" :title="$t('ScalableNumber')"
+            <button type="button" class="rd-instr__tool rd-hit rd-focus" :aria-label="$t('ScalableNumber')" :title="$t('ScalableNumber')"
                     @click="insertText('{{ scale(100) }} ')">
                 <rd-icon name="calculator" :size="16"></rd-icon>
             </button>
             <span class="rd-instr__spacer"></span>
-            <button type="button" class="rd-instr__tool rd-focus" :aria-label="$t('rd_OpenFullEditor')" :title="$t('rd_OpenFullEditor')"
+            <button type="button" class="rd-instr__tool rd-hit rd-focus" :aria-label="$t('rd_OpenFullEditor')" :title="$t('rd_OpenFullEditor')"
                     @click="dialog = true">
                 <rd-icon name="maximize" :size="16"></rd-icon>
             </button>
@@ -170,7 +170,8 @@ function prefixLines(prefix: string) {
 .rd-instr__tool--text {
     padding: 0 8px;
     font-size: 12px;
-    color: var(--accent-ink);
+    font-weight: 700;
+    color: var(--ink2);
 }
 
 .rd-instr__b {

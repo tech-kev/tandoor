@@ -111,7 +111,7 @@
                                      @keydown.tab="(e: KeyboardEvent) => handleNoteTab(e, index)">
                                     <v-text-field v-model="ingredient.note" :label="ingredient.isHeader ? $t('Headline') : $t('Note')"></v-text-field>
                                 </div>
-                                <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-focus" tabindex="-1" :aria-label="$t('Options')">
+                                <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-hit rd-focus" tabindex="-1" :aria-label="$t('Options')">
                                     <rd-icon name="more-vertical" :size="18"></rd-icon>
                                     <v-menu activator="parent" :close-on-content-click="false">
                                         <v-list density="comfortable">
@@ -132,7 +132,7 @@
                                         </v-list>
                                     </v-menu>
                                 </button>
-                                <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-focus" tabindex="-1" :aria-label="$t('rd_RemoveIngredient')"
+                                <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-hit rd-focus" tabindex="-1" :aria-label="$t('rd_RemoveIngredient')"
                                         @click="step.ingredients.splice(index, 1)">
                                     <rd-icon name="x" :size="16"></rd-icon>
                                 </button>
@@ -162,7 +162,7 @@
                                 <span v-if="!ingredient.food && !ingredient.note" class="rd-ings__note">{{ $t('rd_EmptyIngredient') }}</span></span>
                         </template>
                     </button>
-                    <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-focus" :aria-label="$t('rd_RemoveIngredient')"
+                    <button type="button" class="rd-step__icon-btn rd-step__icon-btn--sm rd-hit rd-focus" :aria-label="$t('rd_RemoveIngredient')"
                             @click="step.ingredients.splice(index, 1)">
                         <rd-icon name="x" :size="16"></rd-icon>
                     </button>
@@ -171,8 +171,8 @@
 
             <rd-ingredient-quick-add ref="quickAdd" @add="addParsedIngredients"></rd-ingredient-quick-add>
             <div class="rd-step__links">
-                <button v-if="!desktop" type="button" class="rd-step__link rd-focus" @click="insertAndFocusIngredient()">+ {{ $t('rd_EmptyRow') }}</button>
-                <button type="button" class="rd-step__link rd-focus" @click="dialogPaste = true">{{ $t('rd_PasteIngredients') }}</button>
+                <button v-if="!desktop" type="button" class="rd-step__link rd-hit rd-focus" @click="insertAndFocusIngredient()">+ {{ $t('rd_EmptyRow') }}</button>
+                <button type="button" class="rd-step__link rd-hit rd-focus" @click="dialogPaste = true">{{ $t('rd_PasteIngredients') }}</button>
             </div>
 
             <div class="rd-step__instr">

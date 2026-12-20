@@ -590,7 +590,7 @@ function batchCheckEntries() {
 }
 
 .rd-shop__chip {
-    height: 40px;
+    height: 44px;
     padding: 0 16px;
     border-radius: 999px;
     font-size: 14px;

@@ -36,7 +36,7 @@
                     <div class="rd-chips" v-if="hasChips">
                         <component :is="isAuthenticated ? 'router-link' : 'span'" v-for="(k, i) in recipe.keywords" :key="k.id"
                                    :to="isAuthenticated ? {name: 'SearchPage', query: {keywords: k.id}} : undefined"
-                                   class="rd-chip rd-focus" :class="keywordChipClass(i)">{{ k.label ?? k.name }}
+                                   class="rd-chip rd-hit rd-focus" :class="keywordChipClass(i)">{{ k.label ?? k.name }}
                         </component>
                         <span class="rd-chip" v-if="recipe._private"><rd-icon name="lock" :size="12"></rd-icon> {{ $t('Private') }}</span>
                         <span class="rd-chip rd-chip--purple" v-for="u in (recipe._private ? recipe.shared : [])" :key="u.id">
@@ -150,7 +150,7 @@
                     <div class="rd-chips" v-if="hasChips">
                         <component :is="isAuthenticated ? 'router-link' : 'span'" v-for="(k, i) in recipe.keywords" :key="k.id"
                                    :to="isAuthenticated ? {name: 'SearchPage', query: {keywords: k.id}} : undefined"
-                                   class="rd-chip rd-focus" :class="keywordChipClass(i)">{{ k.label ?? k.name }}
+                                   class="rd-chip rd-hit rd-focus" :class="keywordChipClass(i)">{{ k.label ?? k.name }}
                         </component>
                         <span class="rd-chip" v-if="recipe._private"><rd-icon name="lock" :size="12"></rd-icon> {{ $t('Private') }}</span>
                         <span class="rd-chip rd-chip--purple" v-for="u in (recipe._private ? recipe.shared : [])" :key="u.id">

@@ -27,6 +27,16 @@ defineProps<{ label: string, disabled?: boolean }>()
     transition: background-color .15s;
 }
 
+/* touch target: 44 px high hit area around the 28 px track */
+.rd-toggle::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: -8px;
+    bottom: -8px;
+}
+
 /* enlarge the touch target to 44px+ without changing the look */
 .rd-toggle::before {
     content: '';

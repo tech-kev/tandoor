@@ -18,7 +18,7 @@
                     <span class="rd-edit__mtitle-main">{{ isUpdate() ? $t('Edit_Recipe') : $t('rd_NewRecipe') }}</span>
                     <span v-if="editingObjChanged" class="rd-edit__mtitle-sub">{{ $t('rd_UnsavedChanges') }}</span>
                 </div>
-                <button type="button" class="rd-edit__save rd-focus" :disabled="busy || spaceLimit" @click="saveObject()">
+                <button type="button" class="rd-edit__save rd-hit rd-focus" :disabled="busy || spaceLimit" @click="saveObject()">
                     <v-progress-circular v-if="busy" indeterminate size="16" width="2"></v-progress-circular>
                     {{ $t('Save') }}
                 </button>
@@ -106,10 +106,10 @@
                                 <div class="rd-edit__servings-row">
                                     <span class="rd-edit__servings-label">{{ $t('Servings') }}</span>
                                     <div class="rd-edit__stepper">
-                                        <button type="button" class="rd-edit__step-btn rd-focus" :aria-label="$t('rd_LessServings')" :disabled="(editingObj.servings ?? 1) <= 1"
+                                        <button type="button" class="rd-edit__step-btn rd-hit rd-focus" :aria-label="$t('rd_LessServings')" :disabled="(editingObj.servings ?? 1) <= 1"
                                                 @click="changeServings(-1)">–</button>
                                         <span class="rd-edit__step-val rd-num" aria-live="polite">{{ editingObj.servings }}</span>
-                                        <button type="button" class="rd-edit__step-btn rd-edit__step-btn--plus rd-focus" :aria-label="$t('rd_MoreServings')"
+                                        <button type="button" class="rd-edit__step-btn rd-hit rd-edit__step-btn--plus rd-focus" :aria-label="$t('rd_MoreServings')"
                                                 @click="changeServings(1)">+</button>
                                     </div>
                                 </div>
@@ -147,10 +147,10 @@
                                 <div class="rd-edit__tile rd-edit__tile--center">
                                     <span class="rd-edit__label">{{ $t('Servings') }}</span>
                                     <div class="rd-edit__stepper rd-edit__stepper--tile">
-                                        <button type="button" class="rd-edit__step-btn rd-focus" :aria-label="$t('rd_LessServings')" :disabled="(editingObj.servings ?? 1) <= 1"
+                                        <button type="button" class="rd-edit__step-btn rd-hit rd-focus" :aria-label="$t('rd_LessServings')" :disabled="(editingObj.servings ?? 1) <= 1"
                                                 @click="changeServings(-1)">–</button>
                                         <span class="rd-edit__step-val rd-num" aria-live="polite">{{ editingObj.servings }}</span>
-                                        <button type="button" class="rd-edit__step-btn rd-edit__step-btn--plus rd-focus" :aria-label="$t('rd_MoreServings')"
+                                        <button type="button" class="rd-edit__step-btn rd-hit rd-edit__step-btn--plus rd-focus" :aria-label="$t('rd_MoreServings')"
                                                 @click="changeServings(1)">+</button>
                                     </div>
                                 </div>
@@ -178,15 +178,15 @@
                             <span class="rd-edit__steps-meta">{{ desktop ? $t('rd_QuickAddHint') : $t('rd_StepCount', editingObj.steps.length) }}</span>
                         </div>
                         <div class="rd-edit__tools d-print-none">
-                            <button type="button" class="rd-edit__tool rd-focus" :disabled="editingObj.steps.length < 1" @click="handleSplitAllSteps()">
+                            <button type="button" class="rd-edit__tool rd-hit rd-focus" :disabled="editingObj.steps.length < 1" @click="handleSplitAllSteps()">
                                 <rd-icon name="scissors" :size="16"></rd-icon>
                                 {{ $t('rd_SplitAll') }}
                             </button>
-                            <button type="button" class="rd-edit__tool rd-focus" :disabled="editingObj.steps.length < 2" @click="editingObj.steps = handleMergeAllSteps()">
+                            <button type="button" class="rd-edit__tool rd-hit rd-focus" :disabled="editingObj.steps.length < 2" @click="editingObj.steps = handleMergeAllSteps()">
                                 <rd-icon name="merge" :size="16"></rd-icon>
                                 {{ $t('rd_MergeAll') }}
                             </button>
-                            <button type="button" class="rd-edit__tool rd-focus" :disabled="editingObj.steps.length < 2" @click="dialogStepManager = true">
+                            <button type="button" class="rd-edit__tool rd-hit rd-focus" :disabled="editingObj.steps.length < 2" @click="dialogStepManager = true">
                                 <rd-icon name="arrow-up-down" :size="16"></rd-icon>
                                 {{ $t('rd_ChangeOrder') }}
                             </button>

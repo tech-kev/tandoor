@@ -125,13 +125,21 @@ const meta = computed(() => {
     top: 6px;
 }
 
-.rd-tile__menu :deep(.v-btn) {
+.rd-tile__menu :deep(.v-btn.v-btn) {
     background: var(--surface);
     color: var(--ink);
     opacity: .92;
     width: 36px;
     height: 36px;
     box-shadow: var(--shadow-sm);
+    position: relative;
+}
+
+/* touch target 44 px around the 36 px button */
+.rd-tile__menu :deep(.v-btn.v-btn)::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
 }
 
 .rd-tile__name {

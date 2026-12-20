@@ -290,7 +290,7 @@ function addToShopping(ingredient: Ingredient) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
+    width: 44px;
     height: 44px;
     border: 0;
     border-radius: 10px;

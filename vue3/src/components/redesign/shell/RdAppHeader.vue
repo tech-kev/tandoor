@@ -165,7 +165,7 @@ const userMenuExclude = computed(() => lgAndUp.value ? ['MealPlanPage', 'Shoppin
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
-    color: var(--ink3);
+    color: var(--ink2);
     background: var(--surface2);
     border-radius: 6px;
     padding: 2px 6px;

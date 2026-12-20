@@ -1,7 +1,7 @@
 <template>
     <!-- mobil: Modell-Chips (waagrecht scrollbar) -->
     <nav v-if="variant == 'chips'" ref="chipsRef" class="rd-dbnav-chips rd-scroll-x d-print-none" :aria-label="$t('rd_DbModels')">
-        <router-link :to="{name: 'DatabasePage'}" class="rd-dbnav-chip rd-focus" :class="{'rd-dbnav-chip--on': current == null}"
+        <router-link :to="{name: 'DatabasePage'}" class="rd-dbnav-chip rd-hit rd-focus" :class="{'rd-dbnav-chip--on': current == null}"
                      :aria-current="current == null ? 'page' : undefined">
             <rd-icon name="grid" :size="16"></rd-icon>
             {{ $t('rd_DbOverview') }}
@@ -9,7 +9,7 @@
         <template v-for="group in groups" :key="group.key">
             <span class="rd-dbnav-chips__sep" aria-hidden="true"></span>
             <template v-for="entry in group.entries" :key="entryKey(entry)">
-                <router-link :to="entryTo(entry)" class="rd-dbnav-chip rd-focus" :class="{'rd-dbnav-chip--on': isActive(entry)}"
+                <router-link :to="entryTo(entry)" class="rd-dbnav-chip rd-hit rd-focus" :class="{'rd-dbnav-chip--on': isActive(entry)}"
                              :aria-current="isActive(entry) ? 'page' : undefined" :data-active="isActive(entry) ? 'true' : undefined">
                     {{ entryTitle(entry) }}
                 </router-link>
