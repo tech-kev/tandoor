@@ -159,6 +159,13 @@ Getestet am 20.12.2026 (Stand `93be6cc`): Build erfolgreich (Image 1,7 GB). Der 
 
 Achtung bei lokalem Build im Arbeitsordner: `.dockerignore` schließt `.venv/` und lokale Testdaten nicht aus, sie landen sonst im Image. Sauberer ist ein frischer Klon des Branches plus kopiertes `cookbook/static/vue3/`.
 
+### Image und Deployment
+
+- Jeder Push auf `ui-redesign` baut per `.github/workflows/redesign-image.yml` Frontend + Image und legt es öffentlich als `ghcr.io/tech-kev/tandoor:ui-redesign` (zusätzlich `sha-<kurz>`) ab.
+- Produktiv seit 20.12.2026: Portainer-Stack `tandoor_recipes` nutzt dieses Image statt `vabene1111/recipes:2.7.10`, Datenbank und Volumes unverändert (Basis ist exakt 2.7.10, keine Migrationen).
+- Update: nach dem Workflow-Lauf den Stack in Portainer mit „Re-pull image“ neu deployen.
+- Rückweg: `image:` wieder auf `vabene1111/recipes:2.7.10` stellen. Das geht nur, solange kein Upstream-Stand mit neuen Migrationen gemergt wurde; danach nur mit DB-Backup.
+
 ### Upstream-Updates mergen
 
 ```bash
