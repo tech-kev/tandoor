@@ -42,6 +42,16 @@ Feinschliff:
 - Barrierefreiheit: eigener Kurzcheck statt Lighthouse (auf der VM nicht installiert): `docs/redesign/tools/shoot.mjs --steps=docs/redesign/tools/a11y.mjs` prüft Namen interaktiver Elemente, Touch-Ziele ≥ 44 px (mobil), `alt` an Bildern und Textkontrast ≥ 4.5:1 (3:1 bei großer Schrift). Alle neuen Seiten sind bis auf die unten genannten Reste sauber.
 - Druck (`?print=true`): immer hell, eigenes Layout. Share-Link ohne Anmeldung geprüft.
 
+### Screenshots
+
+| Start (mobil, hell) | Einkaufsliste (mobil, dunkel) | Kochmodus (mobil) |
+|---|---|---|
+| ![Start mobil](docs/redesign/result/start-mobil-hell.png) | ![Einkaufsliste mobil dunkel](docs/redesign/result/einkauf-mobil-dunkel.png) | ![Kochmodus](docs/redesign/result/kochmodus-mobil.png) |
+
+![Rezeptansicht Desktop](docs/redesign/result/rezept-desktop-hell.png)
+![Wochenplan Desktop dunkel](docs/redesign/result/wochenplan-desktop-dunkel.png)
+![Rezept-Editor Desktop](docs/redesign/result/editor-desktop-hell.png)
+
 ## Abweichungen vom Design / Plan
 
 - `VBtn` bekommt global **kein** `height: 44` (Vorlage `tandoor-theme.ts`): sonst würden alle `size="small"`-Buttons in noch alten Seiten 44 px hoch. Die neuen Komponenten setzen Touch-Ziele selbst.
