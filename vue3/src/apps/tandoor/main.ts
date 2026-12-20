@@ -11,7 +11,7 @@ import 'vite/modulepreload-polyfill';
 import {createRulesPlugin} from 'vuetify/labs/rules'
 
 import {setupI18n} from "@/i18n";
-import MealPlanPage from "@/pages/MealPlanPage.vue";
+import MealPlanPage from "@/pages/redesign/RdMealPlanPage.vue";
 import {TANDOOR_PLUGINS, TandoorPlugin} from "@/types/Plugins.ts";
 import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 
@@ -33,7 +33,7 @@ let routes = [
     //{path: '/settings/:page', component: SettingsPage, name: 'view_settings_page', props: true},
     {path: '/advanced-search', component: () => import("@/pages/SearchPage.vue"), name: 'SearchPage', meta: {title: 'Search'}},
     {path: '/shopping', component: () => import("@/pages/ShoppingListPage.vue"), name: 'ShoppingListPage', meta: {title: 'Shopping_list', rdOwnHeader: true}},
-    {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan'}},
+    {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan', rdOwnHeader: true}},
     {path: '/books', component: () => import("@/pages/redesign/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books', rdOwnHeader: true}},
     {path: '/book/:bookId', component: () => import("@/pages/redesign/BookViewPage.vue"), name: 'BookViewPage', props: true, meta: {title: 'Book', rdOwnHeader: true}},
     {path: '/recipe/import', component: () => import("@/pages/RecipeImportPage.vue"), name: 'RecipeImportPage', meta: {title: 'Import'}},
