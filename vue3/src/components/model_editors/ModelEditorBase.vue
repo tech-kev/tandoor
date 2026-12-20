@@ -1,5 +1,7 @@
 <template>
-    <v-card :loading="loading"  class="mb-10">
+    <!-- chromeless: only the editor content, used by the redesign recipe editor which renders its own header and actions -->
+    <slot name="default" v-if="chromeless"></slot>
+    <v-card :loading="loading"  class="mb-10" v-else>
         <v-closable-card-title
             :sub-title="$t(modelClass.model.localizationKey) + ((isChanged) ? ` (${$t('unsaved')})` : '')"
             :title="objectName"
@@ -64,6 +66,7 @@ const props = defineProps({
     editingObject: {type: {} as PropType<EditorSupportedTypes>, default: null},
     isUpdate: {type: Boolean, default: false},
     isChanged: {type: Boolean, default: false},
+    chromeless: {type: Boolean, default: false},
 })
 
 const leaveConfirmDialog = ref(false)
