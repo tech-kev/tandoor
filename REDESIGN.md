@@ -25,7 +25,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 6 | Einkaufsliste | ✅ |
 | 7 | Wochenplan | ⏳ |
 | 8 | Rezept-Editor + Import | ⏳ |
-| 9 | Bücher, Vorrat, Einstellungen | ⏳ |
+| 9 | Bücher, Vorrat, Einstellungen | ✅ |
 | 10 | Login, Datenbank-Listen und Editoren | ⏳ |
 | 11 | Feinschliff (Zustände, a11y, Druck, Lighthouse) | ⏳ |
 
@@ -44,10 +44,21 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - Supermarkt-Chips: mobil 3, Desktop 4 (Märkte mit Kategorien zuerst), der Rest im Store-Menü (Open Data liefert 51 Märkte).
   - Menge wird immer angezeigt (auch „1 Laugenbrezel“), Mengen unter 1 bleiben erhalten (alte Eingabe machte aus 0,5 immer 1).
   - Behoben: Die klassische Eingabe ohne Autocomplete parst den Text jetzt (vorher `addIngredient()` ohne Argumente). Der Auto-Sync-Listener wird beim Verlassen der Seite entfernt.
+- Bücher:
+  - Kacheln haben ein kleines ⋯-Menü (Bearbeiten/Löschen), das im Design fehlt. Kachelfarben = Foto-Platzhalter-Töne.
+  - Die Tab-Leiste bleibt auch in der Buchansicht, „Rezepte hinzufügen“ sitzt als feste Leiste darüber.
+  - Teilen teilt den Link zum Buch (System-Teilen/Zwischenablage); Freigaben steuert weiterhin „geteilt mit“ im Editor.
+  - Die alte Blätteransicht mit Zutaten bleibt als Ansichtsmodus im ⋯-Menü.
+- Vorrat: Kopfzahl und Hinweis-Karte „läuft bald ab“ beruhen auf den ersten 100 Einträgen (nach Ablauf sortiert). Viele Lagerorte scrollen im Segment waagerecht.
+- Einstellungen:
+  - Gruppen folgen den vorhandenen Unterseiten statt den Einzelschaltern im Design. „Standard-Portionen“, „Große Schrift“, „Display anlassen“ gibt es in Tandoor nicht und fehlen deshalb.
+  - Mobil zeigt `/settings` die Übersicht, Desktop springt wie bisher aufs Profil (Liste links, Inhalt rechts).
+  - Unterseiten sind inhaltlich unverändert und zeigen mobil ihren Titel doppelt (neuer Kopf + eigene Überschrift).
 - Die Auswahl „Tandoor / Tandoor Dark“ in den Darstellungs-Einstellungen ist durch das Segment System/Hell/Dunkel ersetzt. Das alte Benutzerfeld `theme` bleibt in der Datenbank und dient als Fallback.
 
 ## Offene Fragen
 
+- Bücher mit gespeicherter Suche: Die Rezeptzahl in der Übersicht summiert manuelle Einträge und Suchtreffer; Rezepte in beiden zählen doppelt. Exakt ginge nur durch Laden aller Rezepte.
 - Einkaufsliste: Ist der Store schon geladen (Badge der Tab-Leiste), holt die Seite beim Öffnen nur Änderungen (`autoSync`) statt alles neu. Einträge, die ein anderes Gerät gelöscht hat, verschwinden dann erst nach komplettem Neuladen. Die alte Seite lud immer alles neu – zurückstellen, falls das stört.
 
 ## Entwicklung
@@ -600,6 +611,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 
 ### 8. Bücher
 
+> ✅ Umgesetzt (`pages/redesign/`): alle Punkte erreichbar, siehe Abweichungen oben.
+
 **Übersicht (`BooksPage`)**
 - [ ] „+“-Button öffnet den Buch-Editor für ein neues Buch. Das daneben stehende Textfeld hat **keine Funktion**.
 - [ ] Karten mit Name, Ersteller, Beschreibung und den Buttons „Bearbeiten“ (Editor-Dialog, auch Löschen) und „Ansehen“.
@@ -624,6 +637,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 9. Vorrat (Pantry) und Inventarbuchung
+
+> ✅ Umgesetzt (`pages/redesign/`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 **Vorrat (`/pantry`)**
 - [ ] Kopfkarte mit Hilfetext und „+“-Button (Buchungsdialog „Hinzufügen“).
@@ -659,6 +674,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 10. Einstellungen (`/settings`, Untermenü links)
+
+> ✅ Umgesetzt (`pages/redesign/`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 **Unterseiten**
 - [ ] Profil:
