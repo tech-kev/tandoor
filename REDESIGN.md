@@ -27,7 +27,20 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 8 | Rezept-Editor + Import | ✅ |
 | 9 | Bücher, Vorrat, Einstellungen | ✅ |
 | 10 | Login, Datenbank-Listen und Editoren | ✅ |
-| 11 | Feinschliff (Zustände, a11y, Druck, Lighthouse) | ⏳ |
+| 11 | Feinschliff (Zustände, a11y, Druck, Lighthouse) | ✅ (Lighthouse ersetzt, siehe unten) |
+
+## Stand (20.12.2026)
+
+Alle Schritte aus `IMPLEMENTATION_PLAN.md` sind umgesetzt, jeweils mobil (390 × 844) und Desktop (1440 × 900), hell und dunkel per Screenshot geprüft. `yarn build` läuft, `vue-tsc` hat 575 Fehler (Upstream-Basis 577, keine neuen).
+
+Neu gestaltet: Shell (Header/Tab-Leiste/Avatar-Menü), Start, Suche, Rezeptansicht inkl. Druck und Share-Link, Kochmodus, Einkaufsliste, Wochenplan, Rezept-Editor, Import, Bücher, Buchansicht, Vorrat, Einstellungen (Rahmen), Login/Registrierung/Passwort-Reset/E-Mail-Bestätigung, Datenbank-Übersicht und -Listen, Modell-Editoren (Hülle).
+
+Noch im alten Aussehen (laufen in der neuen Shell, Buttons/Farben über Theme und Tokens angeglichen): Inhalte der Einstellungs-Unterseiten, Willkommen/Space-/Haushalt-Einrichtung, Hilfe, Löschseite (`/delete/…`), Lagerbuchung, Zutaten-Editor, Eigenschaften-Editor, 404, Test-Seite sowie Dialoge alter Komponenten (Kochprotokoll, Teilen, Einkaufs-Dialog, Auto-Planer …).
+
+Feinschliff:
+- Fehler-/Leerzustände: Suche „Nichts gefunden“ mit Aktionen, Rezept nicht ladbar (404/403) mit Zurück/Anmelden, Lade-Skeletons in den neuen Seiten.
+- Barrierefreiheit: eigener Kurzcheck statt Lighthouse (auf der VM nicht installiert): `docs/redesign/tools/shoot.mjs --steps=docs/redesign/tools/a11y.mjs` prüft Namen interaktiver Elemente, Touch-Ziele ≥ 44 px (mobil), `alt` an Bildern und Textkontrast ≥ 4.5:1 (3:1 bei großer Schrift). Alle neuen Seiten sind bis auf die unten genannten Reste sauber.
+- Druck (`?print=true`): immer hell, eigenes Layout. Share-Link ohne Anmeldung geprüft.
 
 ## Abweichungen vom Design / Plan
 
@@ -93,6 +106,11 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - „Als vorrätig markieren“/„Kategorie setzen“ stecken im bestehenden Dialog „Massenbearbeitung“.
   - Modell-Editoren bekommen eine neue Hülle (`RdModelEditorShell`) nur, wenn eine Redesign-Seite sie per `provide` anfordert; Rezept-Editor, Wochenplan-Editor und Einstellungen bleiben unberührt. Der Lebensmittel-Editor ist nur neu eingekleidet (Reiter statt Schalterkarte, „Verwendet in N Rezepten“ fehlt).
   - `/edit/:model/:id` bekommt per `router.beforeEach` eigenen Kopf und keine Tab-Leiste. Die Upstream-Eigenheit `location.reload()` nach dem Anlegen in `ModelEditPage` bleibt.
+- Farben (Barrierefreiheit):
+  - `--ink3` hell `#716A65` statt `#78716C` (vorher 4.47:1 auf `--bg`).
+  - Dark-Theme: `info` `#2563EB` statt `#3B82F6`, `error`/`delete` `#DC2626` statt `#EF4444` (weiße Schrift auf der Fläche sonst < 4.5:1).
+  - Dark: Vuetify-Farben als Textfarbe (`text-primary`, `text-create` …, Varianten text/plain/outlined/tonal) nutzen die hellen `*-ink`-Töne.
+- Touch-Ziele: optisch kleinere Elemente (Schlagwort-Chips, Editor-Werkzeuge, Datenbank-Chips, Kachel-Menü) behalten ihre Größe aus dem Design, die Trefferfläche wird per `.rd-hit` (Pseudo-Element) auf 44 px erweitert. Einige Icon-Buttons sind dafür 44 statt 36/40 px groß.
 - Feinschliff:
   - Vuetify-Buttons und -Tabs global ohne Versalien/Sperrung, damit alte Seiten zur neuen Typo passen.
   - Rezeptansicht zeigt bei 404/403 einen Fehlerzustand mit „Zurück“/„Zu den Rezepten“ (bzw. „Anmelden“ ohne Login) statt endlosem Skeleton.
@@ -106,12 +124,50 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 - Bücher mit gespeicherter Suche: Die Rezeptzahl in der Übersicht summiert manuelle Einträge und Suchtreffer; Rezepte in beiden zählen doppelt. Exakt ginge nur durch Laden aller Rezepte.
 - Einkaufsliste: Ist der Store schon geladen (Badge der Tab-Leiste), holt die Seite beim Öffnen nur Änderungen (`autoSync`) statt alles neu. Einträge, die ein anderes Gerät gelöscht hat, verschwinden dann erst nach komplettem Neuladen. Die alte Seite lud immer alles neu – zurückstellen, falls das stört.
 
+- Barrierefreiheit in alten Komponenten (nicht umgebaut, deshalb nicht angefasst): Sterne-Bewertung (`v-rating`, 20–28 px), Datumsfeld im Kochprotokoll (Kalender-Icon ohne Namen), alte Buttons mit 36 px Höhe in den Einstellungs-Unterseiten, `text-disabled`-Hinweistexte (2.4:1).
+- Lighthouse wurde nicht ausgeführt (nicht auf der VM installiert); vor einem Release einmal mit Chrome DevTools mobil laufen lassen.
+
 ## Entwicklung
 
 - Node 24, Paketmanager **yarn 1** (wie Upstream-CI): `cd vue3 && yarn install --frozen-lockfile && yarn build`. Das `package-lock.json` von Upstream ist nicht synchron, `npm ci` schlägt deshalb fehl.
 - `npx vue-tsc --noEmit -p tsconfig.app.json`: Upstream hat bereits 577 Typfehler (Stand `846bcd6`), Maßstab ist „keine neuen“.
 - Lokale Testinstanz ohne Docker: Python-venv im Repo-Root, SQLite, `DEBUG=1`, `python manage.py runserver`. Das gebaute Frontend liegt in `cookbook/static/vue3/` und wird von django-vite im Produktionsmodus geladen (nach jedem Build Server neu starten, das Manifest wird beim Start gelesen).
 - Referenzbilder: `docs/redesign/screenshots/` (nicht im Git, zu groß), klickbare Prototypen: `docs/redesign/designs/index.html`.
+- Screenshots/A11y-Check: `RD_PLAYWRIGHT=<pfad-zu-playwright> RD_USER=… RD_PASS=… node docs/redesign/tools/shoot.mjs <port> <pfad> <präfix> [--only=mob|desk] [--full] [--anon] [--steps=docs/redesign/tools/a11y.mjs]` erzeugt je 4 Bilder (mobil/Desktop × hell/dunkel) und meldet Konsolenfehler.
+- Route-Meta der Shell: `rdOwnHeader` (Seite hat eigenen Kopf, mobile Kompaktleiste entfällt), `rdHideTabBar` (Detailseite ohne Tab-Leiste), `rdFullscreen` (Kochmodus, kein Rahmen).
+
+### Docker-Build
+
+Das `Dockerfile` baut das Frontend nicht selbst, die Upstream-CI legt `cookbook/static/vue3/` vorher hinein. Ablauf:
+
+```bash
+cd vue3 && yarn install --frozen-lockfile && yarn build && cd ..
+docker build -t tandoor-redesign .
+```
+
+Achtung bei lokalem Build im Arbeitsordner: `.dockerignore` schließt `.venv/` und lokale Testdaten nicht aus, sie landen sonst im Image. Sauberer ist ein frischer Klon des Branches plus kopiertes `cookbook/static/vue3/`.
+
+### Upstream-Updates mergen
+
+```bash
+git fetch upstream
+git checkout ui-redesign
+git merge upstream/develop
+```
+
+Typische Konfliktstellen und Vorgehen:
+
+| Datei | Warum | Lösung |
+|---|---|---|
+| `vue3/src/locales/*.json` | Weblate sortiert und ergänzt, wir fügen `rd_*` hinzu | `python3 docs/redesign/tools/merge_locales.py` (Vereinigung beider Seiten, sortiert, `git add`) |
+| `vue3/src/apps/tandoor/main.ts` | Routen zeigen auf `pages/redesign/…` und tragen `rdOwnHeader`/`rdHideTabBar`/`rdFullscreen` | Neue Upstream-Routen übernehmen, bei umgebauten Seiten unsere Zeile behalten; neue Seiten ohne eigenen Kopf brauchen kein Meta |
+| `vue3/src/apps/tandoor/Tandoor.vue` | alte App-Leiste/Drawer/Bottom-Nav durch `RdAppHeader`/`RdBottomNav` ersetzt | Upstream-Änderungen an Navigation in `components/redesign/shell/` nachziehen (Menüpunkte kommen weiter aus `getNavigationDrawer()`/`getUserNavigation()`) |
+| `vue3/src/vuetify.ts` | Themes `light`/`dark` aus `redesign/theme.ts`, Defaults gemergt | Upstream-Defaults übernehmen, unsere Theme-Zeilen behalten |
+| `vue3/src/stores/UserPreferenceStore.ts` | `themeMode`/`updateTheme()` | beide Änderungen behalten |
+| `ModelEditorBase.vue`, `RecipeContextMenu.vue`, `GlobalSearchDialog.vue`, `AddToShoppingDialog.vue`, `RecipeBookEditor.vue`, `RecipeViewPage.vue`, `ShoppingListPage.vue` | kleine Erweiterungen (Slots, Props, `chromeless`, Fehlerzustand) | Upstream übernehmen, unsere markierten Stellen (`redesign:`-Kommentare) wieder einsetzen |
+
+Danach: `yarn build`, `npx vue-tsc --noEmit -p tsconfig.app.json` (keine neuen Fehler), kurz durch die Seiten klicken.
+Logik, die wir in neue Dateien kopiert haben (Upstream-Änderungen dort von Hand nachziehen): `pages/redesign/account/*` (aus `pages/account/*`), `pages/redesign/RdSearchPage.vue` (Filter aus `SearchPage.vue`), `pages/redesign/RecipeImportPage.vue` (aus `RecipeImportPage.vue`), `pages/redesign/Database*Page.vue` (aus `ModelListPage.vue`/`DatabasePage.vue`). Ein `git log upstream/develop -- <alte Datei>` seit dem letzten Merge zeigt, was nachzuziehen ist.
 
 ## Bestandsaufnahme (Funktionen der alten Seiten)
 
