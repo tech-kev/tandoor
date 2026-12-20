@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kochmodus</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#161614;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#F5F5F4;display:flex;flex-direction:column">
+
+<div style="padding:52px 16px 0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a href="Recipe.dc.html" aria-label="Kochmodus beenden" style="width:44px;height:44px;border-radius:22px;background:#2A2A27;display:flex;align-items:center;justify-content:center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F4" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+<span style="font-size:14px;font-weight:700">Allgäuer Käsespätzle · 4 Port.</span>
+<span title="Display bleibt an" style="width:44px;height:44px;border-radius:22px;background:#2A2A27;display:flex;align-items:center;justify-content:center">
+<svg role="img" aria-label="Display bleibt an" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 8px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="5"><span style="height:4px;border-radius:2px;{{ b.style }}"></span></sc-for>
+</div>
+</div>
+
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:32px 24px 0;gap:24px;overflow:hidden">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;font-weight:700;color:#FB923C">Schritt {{ n }} von 5</span>
+<h1 style="margin:0;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-0.02em">{{ title }}</h1>
+</div>
+<p style="margin:0;font-size:22px;line-height:32px;font-weight:500;color:#E7E5E4">{{ text }}</p>
+<sc-if value="{{ hasIngs }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A8A29E">Für diesen Schritt</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ ings }}" as="i" hint-placeholder-count="3"><span style="font-size:16px;font-weight:500;background:#2A2A27;padding:8px 12px;border-radius:12px"><b style="font-weight:700;color:#FDBA74">{{ i.a }}</b> {{ i.name }}</span></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasTimer }}" hint-placeholder-val="{{ false }}">
+<div style="background:#22221F;border:1px solid #33332F;border-radius:24px;padding:16px 16px 16px 24px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:700;color:#A8A29E">TIMER</span>
+<span style="font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em">{{ clock }}</span>
+</div>
+<button onClick="{{ toggleTimer }}" aria-label="{{ timerLabel }}" style="width:64px;height:64px;border-radius:32px;border:0;background:#FBBF24;color:#161614;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<sc-if value="{{ running }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#161614"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></sc-if>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#161614"><path d="m7 3 14 9-14 9V3z"/></svg></sc-if>
+</button>
+</div>
+</sc-if>
+</div>
+<div style="padding:16px 16px 32px;display:flex;gap:12px">
+<button onClick="{{ prev }}" aria-label="Vorheriger Schritt" style="width:72px;height:64px;border-radius:20px;border:0;background:#2A2A27;color:#F5F5F4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button onClick="{{ next }}" style="flex:1;height:64px;border-radius:20px;border:0;background:#EA580C;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)">{{ nextLabel }}
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px;gap:16px;text-align:center">
+<div style="width:96px;height:96px;border-radius:48px;background:#3F6212;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(63,98,18,.25),0 0 48px rgba(132,204,22,.35)">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h1 style="margin:8px 0 0;font-size:32px;line-height:38px;font-weight:700">Guten Appetit!</h1>
+<p style="margin:0;font-size:16px;line-height:24px;font-weight:500;color:#D6D3D1">Das war dein 13. Mal Käsespätzle. Wie war's heute?</p>
+<div style="display:flex;gap:4px">
+<sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+<button onClick="{{ s.pick }}" aria-label="{{ s.label }}" style="width:48px;height:48px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="{{ s.fill }}" stroke="#FBBF24" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></button>
+</sc-for>
+</div>
+</div>
+<div style="padding:16px 16px 32px;display:flex;flex-direction:column;gap:8px">
+<a href="Recipe.dc.html" style="height:64px;border-radius:20px;background:#EA580C;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center">Als gekocht speichern</a>
+<button onClick="{{ restart }}" style="height:48px;border:0;background:none;color:#D6D3D1;font-size:15px;font-weight:700;cursor:pointer">Zurück zu Schritt 5</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { i: 1, left: {1:1200, 2:720, 4:300}, running: false, rating: 0 }; this.iv = null; }
+componentWillUnmount(){ if (this.iv) clearInterval(this.iv); }
+stop(){ if (this.iv) { clearInterval(this.iv); this.iv = null; } }
+renderVals() {
+  var self = this, st = this.state;
+  var S = [
+    {t:'Teig schlagen', x:'Alles verrühren und kräftig schlagen, bis der Teig Blasen wirft und zäh vom Löffel reißt.', ings:[['400 g','Mehl'],['4','Eier'],['150 ml','Mineralwasser'],['1 TL','Salz']]},
+    {t:'Teig ruhen lassen', x:'Abdecken und ruhen lassen. Jetzt Käse reiben und Zwiebeln schneiden.', ings:[]},
+    {t:'Röstzwiebeln', x:'Zwiebeln in Ringe schneiden und in Butter bei mittlerer Hitze goldbraun rösten.', ings:[['3','Zwiebeln'],['40 g','Butter']]},
+    {t:'Spätzle schaben', x:'Portionsweise ins siedende Salzwasser schaben. Schwimmen sie oben, abschöpfen.', ings:[]},
+    {t:'Schichten & servieren', x:'Spätzle und Käse abwechselnd in die heiße Form schichten, 5 Minuten in den Ofen.', ings:[['250 g','Bergkäse'],['100 g','Emmentaler'],['½ Bund','Schnittlauch']]}
+  ];
+  var done = st.i > 4, idx = Math.min(st.i, 4), s = S[idx];
+  var left = st.left[idx];
+  var hasTimer = left !== undefined;
+  var mm = hasTimer ? Math.floor(left/60) : 0, ss = hasTimer ? left % 60 : 0;
+  function go(n){ self.stop(); self.setState({ i: Math.max(0, Math.min(5, n)), running: false }); }
+  return {
+    notDone: !done, done: done,
+    n: idx + 1, title: s.t, text: s.x,
+    ings: s.ings.map(function(g){ return {a: g[0], name: g[1]}; }), hasIngs: s.ings.length > 0,
+    hasTimer: hasTimer, clock: (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss,
+    running: st.running, paused: !st.running, timerLabel: st.running ? 'Timer pausieren' : 'Timer starten',
+    toggleTimer: function(){
+      if (self.state.running) { self.stop(); self.setState({running:false}); return; }
+      self.setState({running:true});
+      self.iv = setInterval(function(){
+        var l = Object.assign({}, self.state.left), k = Math.min(self.state.i, 4);
+        if (l[k] === undefined || l[k] <= 0) { self.stop(); self.setState({running:false}); return; }
+        l[k] = l[k] - 1; self.setState({left: l});
+      }, 1000);
+    },
+    bars: S.map(function(_, k){ return { style: k <= idx || done ? 'background:#EA580C' : 'background:#3A3A36' }; }),
+    prev: function(){ go(self.state.i - 1); },
+    next: function(){ go(self.state.i + 1); },
+    nextLabel: idx === 4 ? 'Fertig' : 'Weiter',
+    restart: function(){ go(4); },
+    stars: [1,2,3,4,5].map(function(r){ return { label: r + ' Sterne', fill: r <= st.rating ? '#FBBF24' : 'none', pick: function(){ self.setState({rating: r}); } }; })
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wochenplan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+<div style="position:absolute;inset:0 0 160px 0;overflow-y:auto;scrollbar-width:none;padding:56px 0 24px">
+
+<div style="padding:0 24px;display:flex;align-items:flex-end;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">14. – 20. Dezember</span>
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Wochenplan</h1>
+</div>
+<div style="display:flex;gap:8px">
+<button aria-label="Vorherige Woche" style="width:44px;height:44px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:inherit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button aria-label="Nächste Woche" style="width:44px;height:44px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:inherit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+</div>
+
+<div role="tablist" aria-label="Wochentage" style="margin:20px 16px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button role="tab" onClick="{{ d.pick }}" aria-selected="{{ d.selected }}" style="font-family:inherit;{{ d.style }}">
+<span style="font-size:12px;font-weight:500;opacity:.8">{{ d.short }}</span>
+<span style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">{{ d.num }}</span>
+<span style="width:6px;height:6px;border-radius:3px;{{ d.dotStyle }}"></span>
+</button>
+</sc-for>
+</div>
+
+<div style="padding:24px 24px 0;display:flex;align-items:baseline;justify-content:space-between">
+<h2 style="margin:0;font-size:18px;font-weight:700">{{ dayTitle }}</h2>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">{{ daySummary }}</span>
+</div>
+
+<div style="padding:12px 24px 0;display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">{{ s.meal }}</span>
+
+<sc-if value="{{ s.isRecipe }}" hint-placeholder-val="{{ true }}">
+<a href="Recipe.dc.html" style="color:inherit;text-decoration:none;display:flex;gap:16px;align-items:center;background:var(--surface);border-radius:20px;padding:12px;box-shadow:var(--shadow-sm)">
+<span style="width:64px;height:64px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;{{ s.tile }}">{{ s.initial }}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font-size:16px;font-weight:700;line-height:20px">{{ s.name }}</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2)">{{ s.meta }}</span>
+</span>
+<span aria-label="Verschieben" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink3)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg></span>
+</a>
+</sc-if>
+
+<sc-if value="{{ s.isNote }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:16px;align-items:center;background:var(--yellow-soft);border-radius:20px;padding:16px">
+<span style="width:40px;height:40px;border-radius:12px;background:var(--surface);color:var(--yellow-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700">{{ s.name }}</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2)">{{ s.meta }}</span>
+</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.isEmpty }}" hint-placeholder-val="{{ false }}">
+<button style="font-family:inherit;height:64px;border-radius:20px;border:2px dashed var(--line-strong);background:transparent;color:var(--ink2);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Rezept oder Notiz planen</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position:absolute;left:16px;right:16px;bottom:96px">
+<a href="Shopping.dc.html" style="color:#fff;text-decoration:none;height:56px;border-radius:18px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(194,65,12,.28)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+Zutaten der Woche auf die Einkaufsliste</a>
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 24px;box-sizing:border-box">
+<a href="Main.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Rezepte</a>
+<a href="Search.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Suche</a>
+<a href="MealPlan.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent-ink);font-size:12px;font-weight:700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="Shopping.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Einkauf</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { day: 6 }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, sel = this.state.day;
+  var R = function(name, time, serv, tint, ink){ return {k:'r', name:name, time:time, serv:serv, tint:tint, ink:ink}; };
+  var N = function(title, note){ return {k:'n', name:title, note:note}; };
+  var plan = [
+    [null, R('Linsensuppe mit Spätzle', 50, 4, '#E8D5C4', '#6B4A2E'), R('Brotzeit mit Obatzda', 15, 2, '#FDF6DD', '#854D0E')],
+    [null, N('Kantine', 'Kevin isst auswärts'), R('Kürbis-Risotto', 40, 2, '#D8E3C8', '#3F5226')],
+    [R('Overnight Oats', 5, 2, '#FDF6DD', '#854D0E'), null, R('Tomatensuppe', 30, 2, '#F1DCD6', '#7A3B2E')],
+    [null, R('Reste Tomatensuppe', 5, 1, '#F1DCD6', '#7A3B2E'), N('Weihnachtsfeier', 'Kein Abendessen nötig')],
+    [null, null, R('Flammkuchen', 35, 2, '#F3D9B8', '#7C4A1E')],
+    [R('Kaiserschmarrn', 25, 2, '#FDF6DD', '#854D0E'), null, R('Rinderrouladen', 150, 4, '#E8D5C4', '#6B4A2E')],
+    [R('Laugenbrezen & Weißwurst', 20, 2, '#F3D9B8', '#7C4A1E'), R('Apfelstrudel', 75, 6, '#F1DCD6', '#7A3B2E'), R('Allgäuer Käsespätzle', 45, 2, '#F3D9B8', '#7C4A1E')]
+  ];
+  var shorts = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+  var longs = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  var meals = ['Frühstück','Mittagessen','Abendessen'];
+  function fmtT(m){ return m >= 60 ? Math.floor(m/60) + ' h' + (m%60 ? ' ' + m%60 + ' min' : '') : m + ' min'; }
+  var days = shorts.map(function(s, i){
+    var isSel = i === sel, has = plan[i].filter(function(x){ return x; }).length;
+    return { short: s, num: 14 + i, selected: isSel ? 'true' : 'false',
+      pick: function(){ self.setState({day: i}); },
+      style: 'height:72px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;' + (isSel ? 'background:var(--inverse);color:var(--on-inverse);border:1px solid var(--inverse);' : 'background:var(--surface);color:var(--ink);border:1px solid var(--line);'),
+      dotStyle: has ? (isSel ? 'background:var(--accent-ink);' : 'background:var(--accent);') : 'background:transparent;' };
+  });
+  var count = 0;
+  var slots = plan[sel].map(function(e, j){
+    if (e && e.k === 'r') count++;
+    return { meal: meals[j], isRecipe: !!e && e.k === 'r', isNote: !!e && e.k === 'n', isEmpty: !e,
+      name: e ? e.name : '', initial: e && e.k === 'r' ? e.name.charAt(0) : '',
+      meta: !e ? '' : (e.k === 'r' ? fmtT(e.time) + ' · ' + e.serv + (e.serv === 1 ? ' Portion' : ' Portionen') : e.note),
+      tile: e && e.k === 'r' ? 'background:' + e.tint + ';color:' + e.ink : '' };
+  });
+  return {
+    themeVars: this.themeVars(),
+    days: days, slots: slots,
+    dayTitle: longs[sel] + ', ' + (14 + sel) + '. Dez' + (sel === 6 ? ' · Heute' : ''),
+    daySummary: count + (count === 1 ? ' Rezept' : ' Rezepte')
+  };
+}
+}
+</script>
+</body>
+</html>

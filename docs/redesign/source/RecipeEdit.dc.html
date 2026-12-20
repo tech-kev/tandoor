@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rezept bearbeiten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+
+<header style="position:absolute;top:0;left:0;right:0;z-index:3;padding:48px 16px 12px;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
+<a href="Recipe.dc.html" style="color:var(--ink2);text-decoration:none;height:44px;display:flex;align-items:center;padding:0 8px;font-size:15px;font-weight:700">Abbrechen</a>
+<span style="font-size:16px;font-weight:700">Rezept bearbeiten</span>
+<a href="Recipe.dc.html" style="color:#fff;text-decoration:none;height:40px;padding:0 16px;border-radius:14px;background:var(--accent);display:flex;align-items:center;font-size:14px;font-weight:700">Speichern</a>
+</header>
+
+<div style="position:absolute;inset:104px 0 0 0;overflow-y:auto;scrollbar-width:none;padding:16px 16px 48px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 9;border-radius:20px;background:#F3D9B8;display:flex;align-items:center;justify-content:center;font-size:13px;color:#7C4A1E;flex-shrink:0">Foto ändern</div>
+
+<section style="background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm)">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Name</span>
+<input value="{{ name }}" onChange="{{ setName }}" style="font-family:inherit;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:700;outline:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Beschreibung</span>
+<textarea value="{{ desc }}" onChange="{{ setDesc }}" rows="2" style="font-family:inherit;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:14px;font-weight:500;line-height:20px;resize:none;outline:0"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Stichwörter</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ keywords }}" as="k" hint-placeholder-count="3">
+<button onClick="{{ k.remove }}" aria-label="{{ k.label }}" style="font-family:inherit;height:32px;padding:0 10px 0 12px;border-radius:999px;border:0;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer">{{ k.name }}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</sc-for>
+<button onClick="{{ addKeyword }}" style="font-family:inherit;height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer">+ Stichwort</button>
+</div></div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<label style="background:var(--surface);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-sm)"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Arbeitszeit</span><span style="font-size:18px;font-weight:700">25 min</span></label>
+<label style="background:var(--surface);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-sm)"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Wartezeit</span><span style="font-size:18px;font-weight:700">20 min</span></label>
+<div style="background:var(--surface);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;gap:4px;align-items:center;box-shadow:var(--shadow-sm)"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Portionen</span>
+<div style="display:flex;align-items:center;gap:2px">
+<button aria-label="Weniger Portionen" onClick="{{ dec }}" style="font-family:inherit;width:36px;height:36px;border-radius:10px;border:0;background:var(--surface2);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer">–</button>
+<span style="width:28px;text-align:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">{{ servings }}</span>
+<button aria-label="Mehr Portionen" onClick="{{ inc }}" style="font-family:inherit;width:36px;height:36px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer">+</button>
+</div></div>
+</section>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:8px 4px 0"><h2 style="margin:0;font-size:18px;font-weight:700">Schritte</h2><span style="font-size:13px;font-weight:500;color:var(--ink2)">{{ stepCount }}</span></div>
+
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<article style="flex-shrink:0;background:var(--surface);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden">
+<div style="display:flex;align-items:center;gap:8px;padding:8px 8px 8px 4px">
+<button aria-label="Schritt verschieben" style="font-family:inherit;width:32px;height:44px;border:0;background:none;color:var(--ink3);cursor:grab;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></button>
+<span style="width:28px;height:28px;border-radius:14px;background:var(--inverse);color:var(--on-inverse);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ s.n }}</span>
+<button onClick="{{ s.toggle }}" aria-expanded="{{ s.expanded }}" style="font-family:inherit;flex:1;min-height:44px;border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;padding:0">
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">{{ s.name }}</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ s.summary }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="{{ s.chevron }}"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+</div>
+<sc-if value="{{ s.open }}" hint-placeholder-val="{{ true }}">
+<div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)">
+<div style="display:flex;gap:8px;padding-top:12px">
+<span style="flex:1;height:40px;border-radius:12px;background:var(--bg);border:1px solid var(--line-strong);display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:700">{{ s.name }}</span>
+<span style="height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:700">⏱ {{ s.timeText }}</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ s.ings }}" as="i" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--line)">
+<span style="width:64px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">{{ i.amount }}</span>
+<span style="flex:1;font-size:14px;font-weight:500">{{ i.food }}<span style="color:var(--ink2)">{{ i.noteText }}</span></span>
+<button onClick="{{ i.remove }}" aria-label="Zutat entfernen" style="font-family:inherit;width:36px;height:36px;border:0;background:none;color:var(--ink3);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px">
+<label style="flex:1;height:44px;border-radius:12px;border:1px solid var(--accent-line);background:var(--accent-soft);display:flex;align-items:center;padding:0 12px">
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zutat hinzufügen</span>
+<input value="{{ s.input }}" onChange="{{ s.setInput }}" placeholder="z. B. 200 g Mehl, gesiebt" style="font-family:inherit;flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-size:15px;font-weight:500"></label>
+<button onClick="{{ s.add }}" aria-label="Zutat hinzufügen" style="font-family:inherit;width:44px;height:44px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<sc-if value="{{ s.hasParsed }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ s.parsed }}" as="p" hint-placeholder-count="3"><span style="font-size:12px;font-weight:500;padding:4px 8px;border-radius:8px;background:var(--surface2);color:var(--ink2)">{{ p.label }} <b style="font-weight:700;color:var(--ink)">{{ p.value }}</b></span></sc-for>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden">
+<div style="display:flex;gap:2px;padding:4px;background:var(--surface2)">
+<button aria-label="Fett" style="font-family:inherit;width:36px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;font-weight:700">B</button>
+<button aria-label="Kursiv" style="font-family:inherit;width:36px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;font-style:italic;font-weight:700">I</button>
+<button aria-label="Liste" style="font-family:inherit;width:36px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+<button aria-label="Zutat-Menge einfügen" style="font-family:inherit;height:32px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--accent-ink);font-size:12px;font-weight:700">{ Menge }</button>
+</div>
+<textarea value="{{ s.text }}" onChange="{{ s.setText }}" rows="3" aria-label="Anleitung" style="font-family:inherit;border:0;background:var(--bg);color:var(--ink);padding:10px 12px;font-size:14px;font-weight:500;line-height:20px;resize:none;outline:0"></textarea>
+</div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+
+<button onClick="{{ addStep }}" style="font-family:inherit;height:52px;border-radius:16px;border:2px dashed var(--line-strong);background:transparent;color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer;flex-shrink:0">+ Schritt hinzufügen</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){
+  super(p);
+  this.state = {
+    name: 'Allgäuer Käsespätzle', desc: 'Handgeschabte Spätzle mit Bergkäse und Röstzwiebeln.',
+    servings: 4, keywords: ['Hauptgericht','Vegetarisch','Allgäu'],
+    steps: [
+      {name:'Teig schlagen', time:0, open:true, input:'200 g Mehl, gesiebt', text:'Alles verrühren und schlagen, bis der Teig **Blasen wirft**.',
+       ings:[{a:400,u:'g',f:'Mehl',n:'Type 405'},{a:4,u:'Stk',f:'Eier',n:''},{a:150,u:'ml',f:'Mineralwasser',n:''}]},
+      {name:'Röstzwiebeln', time:12, open:false, input:'', text:'Zwiebeln in Ringe schneiden und in Butter rösten.',
+       ings:[{a:3,u:'Stk',f:'Zwiebeln',n:''},{a:40,u:'g',f:'Butter',n:''}]},
+      {name:'Schichten & servieren', time:5, open:false, input:'', text:'Spätzle und Käse abwechselnd schichten.',
+       ings:[{a:250,u:'g',f:'Bergkäse',n:'gerieben'}]}
+    ]
+  };
+}
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+parse(txt){
+  var units = ['g','kg','ml','l','EL','TL','Stk','Prise','Bund'];
+  var parts = String(txt || '').split(',');
+  var main = parts.shift().trim(), note = parts.join(',').trim();
+  var m = main.match(/^(\d+(?:[.,]\d+)?|½|¼)\s*(.*)$/);
+  var a = null, rest = main;
+  if (m) { a = m[1] === '½' ? 0.5 : m[1] === '¼' ? 0.25 : parseFloat(m[1].replace(',', '.')); rest = m[2]; }
+  var u = '', w = rest.split(/\s+/);
+  for (var i = 0; i < units.length; i++) { if (w[0] && w[0].toLowerCase() === units[i].toLowerCase()) { u = units[i]; w.shift(); break; } }
+  return { a: a, u: u, f: w.join(' ').trim(), n: note };
+}
+fmtAmount(i){ if (i.a === null || i.a === undefined) return ''; var s = String(i.a).replace('.', ','); return i.u && i.u !== 'Stk' ? s + ' ' + i.u : s; }
+upd(idx, patch){ var steps = this.state.steps.slice(); steps[idx] = Object.assign({}, steps[idx], patch); this.setState({steps: steps}); }
+renderVals() {
+  var self = this, st = this.state;
+  var steps = st.steps.map(function(s, idx){
+    var p = self.parse(s.input);
+    var parsed = [];
+    if (s.input.trim()) {
+      if (p.a !== null) parsed.push({label:'Menge', value: String(p.a).replace('.', ',')});
+      if (p.u) parsed.push({label:'Einheit', value: p.u});
+      if (p.f) parsed.push({label:'Lebensmittel', value: p.f});
+      if (p.n) parsed.push({label:'Notiz', value: p.n});
+    }
+    return {
+      n: idx + 1, name: s.name, open: s.open, expanded: s.open ? 'true' : 'false',
+      summary: s.ings.length + ' Zutaten' + (s.time ? ' · ' + s.time + ' min' : ''),
+      timeText: s.time ? s.time + ' min' : 'Zeit',
+      chevron: 'flex-shrink:0;color:var(--ink3);' + (s.open ? 'transform:rotate(180deg)' : ''),
+      toggle: function(){ self.upd(idx, {open: !self.state.steps[idx].open}); },
+      ings: s.ings.map(function(i, j){ return { amount: self.fmtAmount(i), food: i.f, noteText: i.n ? ', ' + i.n : '',
+        remove: function(){ var l = self.state.steps[idx].ings.slice(); l.splice(j, 1); self.upd(idx, {ings: l}); } }; }),
+      input: s.input, setInput: function(e){ self.upd(idx, {input: e.target.value}); },
+      parsed: parsed, hasParsed: parsed.length > 0,
+      add: function(){ var cur = self.state.steps[idx]; var q = self.parse(cur.input); if (!q.f) return; self.upd(idx, {ings: cur.ings.concat([q]), input: ''}); },
+      text: s.text, setText: function(e){ self.upd(idx, {text: e.target.value}); }
+    };
+  });
+  return {
+    themeVars: this.themeVars(),
+    name: st.name, setName: function(e){ self.setState({name: e.target.value}); },
+    desc: st.desc, setDesc: function(e){ self.setState({desc: e.target.value}); },
+    servings: st.servings,
+    inc: function(){ self.setState({servings: Math.min(24, self.state.servings + 1)}); },
+    dec: function(){ self.setState({servings: Math.max(1, self.state.servings - 1)}); },
+    keywords: st.keywords.map(function(k, j){ return { name: k, label: k + ' entfernen', remove: function(){ var l = self.state.keywords.slice(); l.splice(j, 1); self.setState({keywords: l}); } }; }),
+    addKeyword: function(){ var pool = ['Hausmannskost','Käse','Sonntag','Winter']; var next = pool.filter(function(x){ return self.state.keywords.indexOf(x) < 0; })[0]; if (next) self.setState({keywords: self.state.keywords.concat([next])}); },
+    stepCount: st.steps.length + ' Schritte',
+    steps: steps,
+    addStep: function(){ var l = self.state.steps.map(function(s){ return Object.assign({}, s, {open:false}); }); l.push({name:'Neuer Schritt', time:0, open:true, input:'', text:'', ings:[]}); self.setState({steps: l}); }
+  };
+}
+}
+</script>
+</body>
+</html>

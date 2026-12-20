@@ -1,0 +1,122 @@
+{
+  "name": "Tandoor Redesign",
+  "font": {
+    "family": "Plus Jakarta Sans",
+    "weights": [
+      500,
+      700
+    ],
+    "source": "@fontsource/plus-jakarta-sans",
+    "sizes": {
+      "label": 12,
+      "meta": 14,
+      "body": 16,
+      "section": 18,
+      "cook": 22,
+      "titleMobile": 28,
+      "titleDesktop": 44
+    }
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "chip": 999,
+    "button": 14,
+    "buttonLarge": 18,
+    "card": 20,
+    "cardLarge": 24,
+    "sheet": 28
+  },
+  "touchTarget": 44,
+  "breakpoints": {
+    "mobileMax": 1279,
+    "desktop": 1280
+  },
+  "color": {
+    "light": {
+      "bg": "#F7F7F5",
+      "surface": "#FFFFFF",
+      "surface2": "#ECEAE6",
+      "line": "#ECEAE6",
+      "line-strong": "#E2DFDA",
+      "ink": "#1A1A17",
+      "ink2": "#57534E",
+      "ink3": "#78716C",
+      "accent": "#C2410C",
+      "accent-ink": "#C2410C",
+      "accent-soft": "#FFF1EA",
+      "accent-line": "rgba(194,65,12,.2)",
+      "inverse": "#1A1A17",
+      "on-inverse": "#FFFFFF",
+      "on-inverse2": "#D6D3D1",
+      "green-ink": "#3F6212",
+      "green-soft": "#EEF4E4",
+      "green-fill": "#3F6212",
+      "blue-ink": "#1D4ED8",
+      "blue-soft": "#EAF0FD",
+      "purple-ink": "#6D28D9",
+      "purple-soft": "#F3EEFA",
+      "yellow-ink": "#854D0E",
+      "yellow-soft": "#FDF6DD",
+      "red-ink": "#B91C1C",
+      "red-soft": "#FDECEC",
+      "hero-bg": "#1A1A17",
+      "on-hero": "#FFFFFF",
+      "on-hero2": "#D6D3D1",
+      "nav-bg": "rgba(255,255,255,.92)",
+      "shadow": "0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)",
+      "shadow-sm": "0 1px 2px rgba(60,40,20,.05)"
+    },
+    "dark": {
+      "bg": "#121211",
+      "surface": "#1E1E1C",
+      "surface2": "#2A2A27",
+      "line": "#2E2E2B",
+      "line-strong": "#3D3D38",
+      "ink": "#F5F5F4",
+      "ink2": "#C4C0BA",
+      "ink3": "#A8A29E",
+      "accent": "#C2410C",
+      "accent-ink": "#FB923C",
+      "accent-soft": "#3A2216",
+      "accent-line": "rgba(251,146,60,.3)",
+      "inverse": "#F5F5F4",
+      "on-inverse": "#1A1A17",
+      "on-inverse2": "#57534E",
+      "green-ink": "#A3E635",
+      "green-soft": "#233016",
+      "green-fill": "#4D7C0F",
+      "blue-ink": "#93C5FD",
+      "blue-soft": "#1E2A44",
+      "purple-ink": "#C4B5FD",
+      "purple-soft": "#2B2240",
+      "yellow-ink": "#FCD34D",
+      "yellow-soft": "#3A3014",
+      "red-ink": "#FCA5A5",
+      "red-soft": "#3B1A1A",
+      "hero-bg": "#2C2824",
+      "on-hero": "#F5F5F4",
+      "on-hero2": "#C4C0BA",
+      "nav-bg": "rgba(30,30,28,.92)",
+      "shadow": "0 1px 2px rgba(0,0,0,.5)",
+      "shadow-sm": "0 1px 2px rgba(0,0,0,.4)"
+    }
+  },
+  "cookMode": {
+    "bg": "#161614",
+    "surface": "#22221F",
+    "chip": "#2A2A27",
+    "accent": "#EA580C",
+    "timer": "#FBBF24",
+    "amount": "#FDBA74",
+    "note": "Kochmodus ist unabhängig vom Theme immer dunkel"
+  }
+}

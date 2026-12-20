@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Anmelden</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+<div style="position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:80px 24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<span style="width:64px;height:64px;border-radius:20px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(194,65,12,.3)">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3 0 1.38 1.12 2.5 2.5 2.5z"/></svg></span>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Tandoor</h1>
+<p style="margin:0;font-size:16px;line-height:24px;font-weight:500;color:var(--ink2)">Deine Rezepte, dein Wochenplan, deine Einkaufsliste.</p>
+</div>
+</div>
+
+<form style="display:flex;flex-direction:column;gap:16px" onSubmit="{{ submit }}">
+<label style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;font-weight:700">Benutzername oder E-Mail</span>
+<input type="text" autocomplete="username" value="kevin" style="height:52px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:0 16px;font-family:inherit;font-size:16px;font-weight:500;outline:0">
+</label>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="pw" style="font-size:14px;font-weight:700">Passwort</label>
+<div style="height:52px;border-radius:16px;border:2px solid var(--accent-ink);background:var(--surface);display:flex;align-items:center;padding:0 4px 0 16px;box-shadow:0 0 0 4px var(--accent-soft)">
+<input id="pw" type="{{ pwType }}" autocomplete="current-password" value="geheimes-passwort" style="flex:1;min-width:0;border:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;outline:0">
+<button type="button" onClick="{{ togglePw }}" aria-label="{{ pwLabel }}" style="width:44px;height:44px;border:0;border-radius:12px;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink2)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+<button type="button" role="switch" aria-checked="{{ rememberStr }}" onClick="{{ toggleRemember }}" style="display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;min-height:44px;white-space:nowrap">
+<span style="width:44px;height:26px;border-radius:13px;position:relative;flex-shrink:0;{{ trackStyle }}"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);{{ knobStyle }}"></span></span>
+Angemeldet bleiben</button>
+<a href="#" style="color:var(--accent-ink);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap">Passwort vergessen?</a>
+</div>
+
+<button type="submit" style="height:56px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(194,65,12,.28)">Anmelden</button>
+</form>
+
+<div style="display:flex;align-items:center;gap:12px;color:var(--ink3);font-size:12px;font-weight:700;letter-spacing:.08em">
+<span style="flex:1;height:1px;background:var(--line-strong)"></span>ODER<span style="flex:1;height:1px;background:var(--line-strong)"></span>
+</div>
+
+<a href="#" style="height:56px;border-radius:18px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:700;box-shadow:var(--shadow-sm)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
+Mit authentik anmelden</a>
+
+<p style="margin:auto 0 0;text-align:center;font-size:14px;font-weight:500;color:var(--ink2)">Noch kein Konto? <a href="#" style="color:var(--accent-ink);text-decoration:none;font-weight:700">Registrieren</a></p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { showPw: false, remember: true }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  return {
+    themeVars: this.themeVars(),
+    pwType: st.showPw ? 'text' : 'password',
+    pwLabel: st.showPw ? 'Passwort verbergen' : 'Passwort anzeigen',
+    togglePw: function(){ self.setState({showPw: !self.state.showPw}); },
+    rememberStr: st.remember ? 'true' : 'false',
+    toggleRemember: function(){ self.setState({remember: !self.state.remember}); },
+    trackStyle: st.remember ? 'background:var(--green-fill)' : 'background:var(--line-strong)',
+    knobStyle: st.remember ? 'left:21px' : 'left:3px',
+    submit: function(e){ if (e && e.preventDefault) e.preventDefault(); }
+  };
+}
+}
+</script>
+</body>
+</html>

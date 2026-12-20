@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rezept bearbeiten – Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+
+<header style="background:var(--surface);border-bottom:1px solid var(--line)">
+<div style="max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<a href="Desktop.dc.html" style="color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700">
+<span style="width:36px;height:36px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3 0 1.38 1.12 2.5 2.5 2.5z"/></svg></span>Tandoor</a>
+<nav style="display:flex;gap:4px;flex-wrap:wrap">
+<a href="Desktop.dc.html" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink)">Rezepte</a>
+<a href="#" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Wochenplan</a>
+<a href="#" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Einkaufsliste</a>
+<a href="#" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Bücher</a>
+</nav>
+<label style="flex:1 1 240px;height:44px;border-radius:14px;background:var(--bg);display:flex;align-items:center;gap:10px;padding:0 14px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Suche</span>
+<input placeholder="Suchen …   ⌘K" style="font-family:inherit;flex:1;border:0;outline:0;background:none;font-size:14px;font-weight:500;min-width:0;color:var(--ink)">
+</label>
+<button aria-label="Profil" style="font-family:inherit;width:40px;height:40px;border-radius:20px;border:0;background:var(--inverse);color:var(--on-inverse);font-size:15px;font-weight:700">K</button>
+</div>
+</header>
+
+<main style="max-width:1280px;margin:0 auto;padding:24px 32px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">Rezepte / Käsespätzle / Bearbeiten</span>
+<h1 style="margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-0.02em">Rezept bearbeiten</h1>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<aside style="flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:16px">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;border-radius:24px;background:#F3D9B8;display:flex;align-items:center;justify-content:center;font-size:13px;color:#7C4A1E">Foto hierher ziehen</div>
+<section style="background:var(--surface);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-sm)">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Name</span>
+<input value="{{ name }}" onChange="{{ setName }}" style="font-family:inherit;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:700;outline:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Beschreibung</span>
+<textarea rows="3" value="{{ desc }}" onChange="{{ setDesc }}" style="font-family:inherit;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:14px;font-weight:500;line-height:20px;resize:vertical;outline:0"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Stichwörter</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:999px">Hauptgericht ×</span>
+<span style="font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:999px">Vegetarisch ×</span>
+<span style="font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:999px">Allgäu ×</span>
+<button style="font-family:inherit;height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;color:var(--ink2);font-size:13px;font-weight:700">+ Stichwort</button>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Arbeitszeit (min)</span><input value="25" readonly style="font-family:inherit;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 12px;font-size:15px;font-weight:700;outline:0;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Wartezeit (min)</span><input value="20" readonly style="font-family:inherit;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 12px;font-size:15px;font-weight:700;outline:0;min-width:0"></label>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:14px;font-weight:700">Portionen</span>
+<div style="display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:14px;padding:4px">
+<button aria-label="Weniger Portionen" onClick="{{ dec }}" style="font-family:inherit;width:36px;height:36px;border-radius:10px;border:0;background:var(--surface);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer">–</button>
+<span style="width:40px;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums">{{ servings }}</span>
+<button aria-label="Mehr Portionen" onClick="{{ inc }}" style="font-family:inherit;width:36px;height:36px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-size:18px;font-weight:700;cursor:pointer">+</button>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Sichtbarkeit</span>
+<div role="radiogroup" aria-label="Sichtbarkeit" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--surface2);border-radius:14px;padding:4px">
+<sc-for list="{{ vis }}" as="v" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{ v.checked }}" onClick="{{ v.pick }}" style="font-family:inherit;height:40px;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;{{ v.style }}">{{ v.label }}</button>
+</sc-for>
+</div>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ visHint }}</span>
+</div>
+</section>
+</aside>
+
+<section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:20px;font-weight:700">Schritte</h2><span style="font-size:13px;font-weight:500;color:var(--ink2)">Zutaten-Schnelleingabe: „200 g Mehl, gesiebt“ + Enter</span></div>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<article style="background:var(--surface);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span aria-hidden="true" style="color:var(--ink3);font-size:18px;cursor:grab">⋮⋮</span>
+<span style="width:32px;height:32px;border-radius:16px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ s.n }}</span>
+<input value="{{ s.name }}" readonly aria-label="Schrittname" style="font-family:inherit;flex:1 1 200px;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:700;outline:0;min-width:0">
+<span style="height:44px;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);display:flex;align-items:center;font-size:13px;font-weight:700">⏱ {{ s.time }}</span>
+</div>
+<div style="overflow-x:auto;border:1px solid var(--line);border-radius:16px">
+<table style="width:100%;border-collapse:collapse;min-width:520px;font-size:14px">
+<thead><tr style="background:var(--bg);text-align:left">
+<th style="padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink3);width:90px">Menge</th>
+<th style="padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink3);width:100px">Einheit</th>
+<th style="padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink3)">Lebensmittel</th>
+<th style="padding:10px 12px;font-size:12px;font-weight:700;color:var(--ink3)">Notiz</th>
+<th style="width:44px"></th></tr></thead>
+<tbody>
+<sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="3">
+<tr style="border-top:1px solid var(--line)">
+<td style="padding:8px 12px;font-weight:700;font-variant-numeric:tabular-nums">{{ r.a }}</td>
+<td style="padding:8px 12px;font-weight:500">{{ r.u }}</td>
+<td style="padding:8px 12px;font-weight:700">{{ r.f }}</td>
+<td style="padding:8px 12px;font-weight:500;color:var(--ink2)">{{ r.n }}</td>
+<td style="padding:4px"><button onClick="{{ r.remove }}" aria-label="Zeile entfernen" style="font-family:inherit;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--ink3);cursor:pointer">×</button></td>
+</tr>
+</sc-for>
+<tr style="border-top:1px solid var(--line)"><td colspan="5" style="padding:8px">
+<button onClick="{{ s.addRow }}" style="font-family:inherit;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:700;cursor:pointer">+ Zutat</button></td></tr>
+</tbody></table>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Anleitung (Markdown)</span>
+<textarea rows="3" value="{{ s.text }}" onChange="{{ s.setText }}" style="font-family:inherit;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:15px;font-weight:500;line-height:22px;resize:vertical;outline:0"></textarea></label>
+</article>
+</sc-for>
+<button onClick="{{ addStep }}" style="font-family:inherit;height:56px;border-radius:18px;border:2px dashed var(--line-strong);background:transparent;color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer">+ Schritt hinzufügen</button>
+</section>
+</div>
+
+<div style="position:sticky;bottom:0;margin:0 -32px;padding:16px 32px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span style="flex:1 1 200px;font-size:14px;font-weight:500;color:var(--ink2)">{{ dirtyText }}</span>
+<a href="Desktop.dc.html" style="color:var(--ink);text-decoration:none;height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);display:flex;align-items:center;font-size:15px;font-weight:700">Abbrechen</a>
+<a href="Desktop.dc.html" style="color:#fff;text-decoration:none;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);display:flex;align-items:center;font-size:15px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)">Speichern</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1790}}'>
+class Component extends DCLogic {
+constructor(p){
+  super(p);
+  this.state = { desc: 'Handgeschabte Spätzle, würziger Bergkäse und knusprige Zwiebeln.', name: 'Allgäuer Käsespätzle mit Röstzwiebeln', servings: 4, vis: 'shared', changes: 0,
+    steps: [
+      {name:'Teig schlagen', time:'—', text:'Mehl, Eier, Salz und Mineralwasser verrühren und schlagen, bis der Teig **Blasen wirft**.',
+       rows:[['400','g','Mehl','Type 405'],['4','Stk','Eier',''],['150','ml','Mineralwasser','mit Kohlensäure'],['1','TL','Salz','']]},
+      {name:'Röstzwiebeln', time:'12 min', text:'Zwiebeln in Ringe schneiden und in Butter goldbraun rösten.',
+       rows:[['3','Stk','Zwiebeln','in Ringen'],['40','g','Butter','']]},
+      {name:'Schichten & servieren', time:'5 min', text:'Spätzle und Käse abwechselnd in eine heiße Form schichten.',
+       rows:[['250','g','Bergkäse','frisch gerieben'],['100','g','Emmentaler',''],['½','Bund','Schnittlauch','']]}
+    ] };
+}
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+setSteps(l){ this.setState({steps: l, changes: this.state.changes + 1}); }
+renderVals() {
+  var self = this, st = this.state;
+  var steps = st.steps.map(function(s, idx){
+    return { n: idx + 1, name: s.name, time: s.time, text: s.text,
+      rows: s.rows.map(function(r, j){ return { a: r[0], u: r[1], f: r[2], n: r[3],
+        remove: function(){ var l = self.state.steps.slice(); var rows = l[idx].rows.slice(); rows.splice(j, 1); l[idx] = Object.assign({}, l[idx], {rows: rows}); self.setSteps(l); } }; }),
+      setText: function(e){ var l = self.state.steps.slice(); l[idx] = Object.assign({}, l[idx], {text: e.target.value}); self.setSteps(l); },
+      addRow: function(){ var l = self.state.steps.slice(); l[idx] = Object.assign({}, l[idx], {rows: l[idx].rows.concat([['200','g','Mehl','gesiebt']])}); self.setSteps(l); }
+    };
+  });
+  var visDef = [['private','Privat'],['shared','Mit Haushalt geteilt']];
+  return {
+    themeVars: this.themeVars(),
+    desc: st.desc, setDesc: function(e){ self.setState({desc: e.target.value, changes: self.state.changes + 1}); },
+    name: st.name, setName: function(e){ self.setState({name: e.target.value, changes: self.state.changes + 1}); },
+    servings: st.servings,
+    inc: function(){ self.setState({servings: Math.min(24, self.state.servings + 1), changes: self.state.changes + 1}); },
+    dec: function(){ self.setState({servings: Math.max(1, self.state.servings - 1), changes: self.state.changes + 1}); },
+    vis: visDef.map(function(v){ var on = st.vis === v[0]; return { label: v[1], checked: on ? 'true' : 'false',
+      pick: function(){ self.setState({vis: v[0], changes: self.state.changes + 1}); },
+      style: on ? 'background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);' : 'background:transparent;color:var(--ink2);' }; }),
+    visHint: st.vis === 'private' ? 'Nur du siehst dieses Rezept.' : 'Alle im Haushalt sehen und kochen es.',
+    steps: steps,
+    addStep: function(){ self.setSteps(self.state.steps.concat([{name:'Neuer Schritt', time:'—', text:'', rows:[]}])); },
+    dirtyText: st.changes ? st.changes + (st.changes === 1 ? ' ungespeicherte Änderung' : ' ungespeicherte Änderungen') : 'Alle Änderungen gespeichert'
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datenbank</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+<div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;scrollbar-width:none;padding:56px 0 112px">
+
+<div style="padding:0 24px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">Verwaltung</span>
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Datenbank</h1>
+</div>
+<button onClick="{{ toggleSelect }}" style="height:44px;padding:0 16px;border-radius:14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;{{ selectBtnStyle }}">{{ selectLabel }}</button>
+</div>
+
+<div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:16px 24px 0">
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="7">
+<button onClick="{{ m.pick }}" style="height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;flex-shrink:0;cursor:pointer;{{ m.style }}">{{ m.label }}</button>
+</sc-for>
+</div>
+
+<div style="padding:16px 24px 0">
+<label style="height:48px;border-radius:16px;background:var(--surface);display:flex;align-items:center;gap:12px;padding:0 16px;box-shadow:var(--shadow-sm);border:1px solid var(--line)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ searchLabel }}</span>
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="{{ searchLabel }}" style="flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:500">
+</label>
+</div>
+
+<div style="padding:20px 24px 8px;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">{{ countText }}</span>
+<span style="font-size:12px;font-weight:500;color:var(--ink3)">A–Z</span>
+</div>
+
+<div style="margin:0 24px;background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<div style="display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;min-height:64px;{{ r.divider }}">
+<sc-if value="{{ selecting }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ r.toggle }}" aria-label="{{ r.selLabel }}" style="width:44px;height:44px;margin-left:-10px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<span style="width:24px;height:24px;border-radius:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;{{ r.boxStyle }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+</button>
+</sc-if>
+<a href="FoodDetail.dc.html" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:10px 0">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</span>
+</span>
+<sc-if value="{{ r.onhand }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:4px 10px;border-radius:999px">vorrätig</span></sc-if>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+</div>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div style="padding:32px 24px;text-align:center;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:16px;font-weight:700">Kein Eintrag gefunden</span>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">Lege „{{ q }}“ direkt neu an.</span>
+</div>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{ showBulk }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:16px;right:16px;bottom:100px;background:var(--inverse);color:var(--on-inverse);border-radius:20px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,.25)">
+<span style="flex:1;font-size:14px;font-weight:700">{{ selText }}</span>
+<button style="height:44px;padding:0 14px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">Zusammenführen</button>
+<button aria-label="Auswahl löschen" style="width:44px;height:44px;border-radius:14px;border:0;background:rgba(127,127,127,.22);color:var(--on-inverse);display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ showFab }}" hint-placeholder-val="{{ true }}">
+<a href="FoodDetail.dc.html" style="position:absolute;right:20px;bottom:104px;height:56px;padding:0 20px 0 16px;border-radius:18px;background:var(--accent);color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(194,65,12,.35)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Neu</a>
+</sc-if>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 24px;box-sizing:border-box">
+<a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Rezepte</a>
+<a href="Search.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Suche</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);text-decoration:none;font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Einkauf</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { model: 'food', q: '', selecting: false, sel: {} }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  var DATA = {
+    food: {label:'Lebensmittel', search:'Lebensmittel suchen', items:[
+      ['Bergkäse','in 14 Rezepten · Milchprodukte',true],['Butter','in 62 Rezepten · Milchprodukte',true],['Eier','in 48 Rezepten · Kühlregal',true],
+      ['Emmentaler','in 9 Rezepten · Milchprodukte',false],['Kürbis (Hokkaido)','in 6 Rezepten · Obst & Gemüse',false],['Mehl (Type 405)','in 41 Rezepten · Backzutaten',true],
+      ['Mineralwasser','in 4 Rezepten · Getränke',false],['Schnittlauch','in 17 Rezepten · Kräuter',false],['Zwiebeln','in 73 Rezepten · Obst & Gemüse',true]]},
+    unit: {label:'Einheiten', search:'Einheiten suchen', items:[['Bund','Plural: Bund · 21 Zutaten'],['EL','Esslöffel · 88 Zutaten'],['g','Gramm · Basiseinheit Masse'],['Prise','Plural: Prisen · 34 Zutaten'],['ml','Milliliter · Basiseinheit Volumen'],['TL','Teelöffel · 102 Zutaten']]},
+    kw: {label:'Stichwörter', search:'Stichwörter suchen', items:[['Allgäu','12 Rezepte · unter Region'],['Backen','27 Rezepte'],['Hauptgericht','64 Rezepte · unter Gang'],['Schnell','31 Rezepte'],['Vegetarisch','45 Rezepte · unter Ernährung']]},
+    market: {label:'Supermärkte', search:'Supermärkte suchen', items:[['Edeka Kaufbeuren','14 Kategorien in Laufreihenfolge'],['Wochenmarkt','4 Kategorien'],['dm','3 Kategorien']]},
+    cat: {label:'Kategorien', search:'Kategorien suchen', items:[['Obst & Gemüse','58 Lebensmittel'],['Milchprodukte','23 Lebensmittel'],['Backzutaten','31 Lebensmittel'],['Kühlregal','19 Lebensmittel'],['Gewürze','44 Lebensmittel']]},
+    prop: {label:'Eigenschaften', search:'Eigenschaften suchen', items:[['Energie','kcal · Nährwert'],['Eiweiß','g · Nährwert'],['Kohlenhydrate','g · Nährwert'],['Fett','g · Nährwert'],['Preis','€ · eigene Eigenschaft']]},
+    conv: {label:'Umrechnungen', search:'Umrechnungen suchen', items:[['1 EL Mehl = 10 g','Lebensmittel: Mehl'],['1 Stk Ei = 60 g','Lebensmittel: Eier'],['1 Bund Schnittlauch = 25 g','Lebensmittel: Schnittlauch'],['1 TL Salz = 6 g','Lebensmittel: Salz']]}
+  };
+  var order = ['food','unit','kw','market','cat','prop','conv'];
+  var cur = DATA[st.model], q = st.q.trim().toLowerCase();
+  var models = order.map(function(k){
+    var on = st.model === k;
+    return { label: DATA[k].label, pick: function(){ self.setState({model: k, q: '', sel: {}}); },
+      style: on ? 'background:var(--inverse);color:var(--on-inverse);border:1px solid var(--inverse)' : 'background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)' };
+  });
+  var list = cur.items.filter(function(it){ return !q || it[0].toLowerCase().indexOf(q) >= 0; });
+  var nSel = Object.keys(st.sel).filter(function(k){ return st.sel[k]; }).length;
+  var rows = list.map(function(it, i){
+    var on = !!st.sel[it[0]];
+    return { name: it[0], sub: it[1], onhand: !!it[2],
+      divider: i ? 'border-top:1px solid var(--line)' : '',
+      selLabel: (on ? 'Abwählen: ' : 'Auswählen: ') + it[0],
+      toggle: function(){ var s = Object.assign({}, self.state.sel); s[it[0]] = !s[it[0]]; self.setState({sel: s}); },
+      boxStyle: on ? 'background:var(--accent)' : 'border:2px solid var(--line-strong);background:var(--surface)' };
+  });
+  return {
+    themeVars: this.themeVars(),
+    models: models, rows: rows, none: rows.length === 0,
+    q: st.q, setQ: function(e){ self.setState({q: e.target.value}); },
+    searchLabel: cur.search,
+    countText: rows.length + ' ' + cur.label,
+    selecting: st.selecting,
+    toggleSelect: function(){ self.setState({selecting: !self.state.selecting, sel: {}}); },
+    selectLabel: st.selecting ? 'Fertig' : 'Auswählen',
+    selectBtnStyle: st.selecting ? 'border:0;background:var(--accent);color:#fff' : 'border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)',
+    showBulk: st.selecting && nSel > 0, showFab: !(st.selecting && nSel > 0),
+    selText: nSel + ' ausgewählt'
+  };
+}
+}
+</script>
+</body>
+</html>

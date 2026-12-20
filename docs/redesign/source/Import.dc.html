@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rezept importieren</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+
+<header style="position:absolute;top:0;left:0;right:0;z-index:2;padding:48px 16px 8px;display:flex;align-items:center;gap:8px;background:var(--bg)">
+<a href="Main.dc.html" aria-label="Zurück" style="color:var(--ink);text-decoration:none;width:44px;height:44px;border-radius:22px;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+<span style="font-size:16px;font-weight:700">Rezept importieren</span>
+</header>
+
+<div style="position:absolute;inset:100px 0 0 0;overflow-y:auto;scrollbar-width:none;padding:8px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ isInput }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Link einfügen, fertig.</h1>
+<p style="margin:0;font-size:15px;line-height:22px;font-weight:500;color:var(--ink2)">Tandoor liest Zutaten, Schritte, Zeiten und Foto von fast jeder Rezeptseite.</p>
+</div>
+<div style="background:var(--surface);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:var(--ink3)">Rezept-URL</span>
+<span style="height:52px;border-radius:14px;border:2px solid var(--accent);background:var(--bg);display:flex;align-items:center;gap:10px;padding:0 12px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+<input value="{{ url }}" onChange="{{ setUrl }}" style="font-family:inherit;flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-size:15px;font-weight:500"></span></label>
+<div style="display:flex;gap:8px">
+<button onClick="{{ paste }}" style="font-family:inherit;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer">Aus Zwischenablage</button>
+<button onClick="{{ start }}" style="font-family:inherit;flex:1;height:48px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)">Rezept laden</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;font-weight:700">Oder anders importieren</h2>
+<button style="font-family:inherit;min-height:72px;border-radius:20px;border:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:16px;padding:12px 16px;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm)">
+<span style="width:48px;height:48px;border-radius:14px;background:var(--purple-soft);color:var(--purple-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Foto oder Text mit KI</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">Kochbuchseite fotografieren, Notiz einfügen</span></span></button>
+<button style="font-family:inherit;min-height:72px;border-radius:20px;border:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:16px;padding:12px 16px;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm)">
+<span style="width:48px;height:48px;border-radius:14px;background:var(--blue-soft);color:var(--blue-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Datei oder App-Export</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">Paprika, Mealie, Chowdown, JSON-LD …</span></span></button>
+<button style="font-family:inherit;min-height:72px;border-radius:20px;border:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:16px;padding:12px 16px;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm)">
+<span style="width:48px;height:48px;border-radius:14px;background:var(--yellow-soft);color:var(--yellow-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:700">Lesezeichen im Browser</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">Auf jeder Rezeptseite mit einem Tipp speichern</span></span></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px" aria-busy="true" aria-label="Rezept wird geladen">
+<span style="font-size:14px;font-weight:700;color:var(--accent-ink)">Lese chefkoch.de …</span>
+<div style="width:100%;aspect-ratio:16 / 9;border-radius:24px;background:var(--surface2)"></div>
+<div style="height:28px;width:80%;border-radius:8px;background:var(--surface2)"></div>
+<div style="height:16px;width:55%;border-radius:8px;background:var(--surface2)"></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div style="height:64px;border-radius:16px;background:var(--surface2)"></div><div style="height:64px;border-radius:16px;background:var(--surface2)"></div><div style="height:64px;border-radius:16px;background:var(--surface2)"></div></div>
+<div style="height:16px;width:90%;border-radius:8px;background:var(--surface2)"></div>
+<div style="height:16px;width:70%;border-radius:8px;background:var(--surface2)"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;font-size:12px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:6px 10px;border-radius:999px">✓ Rezept erkannt · chefkoch.de</span>
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 9;border-radius:24px;background:#E8D5C4;display:flex;align-items:center;justify-content:center;font-size:13px;color:#6B4A2E">Gefundenes Foto</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-0.02em">Omas Rinderrouladen</h1>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">4 Portionen · 30 min Arbeitszeit · 2 h Schmoren</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm)"><span style="font-size:22px;font-weight:700">11</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Zutaten, alle zugeordnet</span></div>
+<div style="background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm)"><span style="font-size:22px;font-weight:700">6</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Schritte, 1 mit Timer</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Stichwörter übernehmen</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ kws }}" as="k" hint-placeholder-count="5">
+<button onClick="{{ k.toggle }}" aria-pressed="{{ k.pressed }}" style="font-family:inherit;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;{{ k.style }}">{{ k.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<a href="Recipe.dc.html" style="color:#fff;text-decoration:none;height:56px;border-radius:18px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)">Importieren</a>
+<a href="RecipeEdit.dc.html" style="color:var(--ink);text-decoration:none;height:52px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">Erst bearbeiten</a>
+<button onClick="{{ reset }}" style="font-family:inherit;height:44px;border:0;background:none;color:var(--ink2);font-size:14px;font-weight:700;cursor:pointer">Anderen Link</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { phase: 'input', url: 'https://www.chefkoch.de/rezepte/1095881215436891/Omas-Rinderrouladen.html', kw: {Hauptgericht:true, Rind:true, Sonntagsessen:true, Schmoren:false, Winter:false} }; this.to = null; }
+componentWillUnmount(){ if (this.to) clearTimeout(this.to); }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  var reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return {
+    themeVars: this.themeVars(),
+    isInput: st.phase === 'input', isLoading: st.phase === 'loading', isPreview: st.phase === 'preview',
+    url: st.url, setUrl: function(e){ self.setState({url: e.target.value}); },
+    paste: function(){ self.setState({url: 'https://www.chefkoch.de/rezepte/1095881215436891/Omas-Rinderrouladen.html'}); },
+    start: function(){
+      if (reduce) { self.setState({phase: 'preview'}); return; }
+      self.setState({phase: 'loading'});
+      self.to = setTimeout(function(){ self.to = null; self.setState({phase: 'preview'}); }, 800);
+    },
+    reset: function(){ self.setState({phase: 'input'}); },
+    kws: Object.keys(st.kw).map(function(k){
+      var on = st.kw[k];
+      return { label: (on ? '✓ ' : '+ ') + k, pressed: on ? 'true' : 'false',
+        toggle: function(){ var o = Object.assign({}, self.state.kw); o[k] = !o[k]; self.setState({kw: o}); },
+        style: on ? 'background:var(--inverse);color:var(--on-inverse);border:1px solid var(--inverse);' : 'background:var(--surface);color:var(--ink2);border:1px solid var(--line-strong);' };
+    })
+  };
+}
+}
+</script>
+</body>
+</html>

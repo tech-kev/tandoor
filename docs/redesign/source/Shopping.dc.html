@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Einkaufsliste</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+<div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;scrollbar-width:none;padding:56px 0 32px">
+
+<div style="padding:0 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">{{ progressText }}</span>
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Einkaufsliste</h1>
+</div>
+<button aria-label="Mehr Aktionen" style="width:44px;height:44px;border-radius:22px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:inherit;flex-shrink:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+</div>
+<span style="height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;display:block"><span style="display:block;height:8px;border-radius:4px;background:var(--green-fill);{{ barStyle }}"></span></span>
+
+<div style="display:flex;gap:8px">
+<sc-for list="{{ markets }}" as="m" hint-placeholder-count="3">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="font-family:inherit;{{ m.style }}">{{ m.label }}</button>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px">
+<label style="flex:1;height:52px;border-radius:16px;background:var(--surface);display:flex;align-items:center;gap:12px;padding:0 16px;box-shadow:var(--shadow)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Artikel hinzufügen</span>
+<input value="{{ draft }}" onChange="{{ setDraft }}" placeholder="z. B. 2 Zitronen" style="flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:16px;font-weight:500;color:var(--ink)">
+</label>
+<button onClick="{{ add }}" aria-label="Hinzufügen" style="width:52px;height:52px;border-radius:16px;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;flex-shrink:0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+</div>
+
+<div style="padding:24px 24px 0;display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">{{ g.name }}</span>
+<span style="font-size:12px;font-weight:700;color:var(--ink3)">{{ g.count }}</span>
+</div>
+<div style="background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<button onClick="{{ it.toggle }}" style="font-family:inherit;width:100%;min-height:56px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:8px 16px;cursor:pointer;color:var(--ink);text-align:left">
+<span style="width:24px;height:24px;border-radius:12px;flex-shrink:0;box-sizing:border-box;border:2px solid var(--line-strong);background:var(--surface)"></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+<span style="font-size:16px;font-weight:500"><b style="font-weight:700;font-variant-numeric:tabular-nums">{{ it.amount }}</b> {{ it.name }}</span>
+<sc-if value="{{ it.src }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:999px">{{ it.src }}</span></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--green-soft);border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+<span style="font-size:16px;font-weight:700;color:var(--green-ink)">Alles im Wagen!</span>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">Erledigte Einträge werden in Tandoor als vorrätig markiert.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasDone }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<button onClick="{{ toggleDone }}" aria-expanded="{{ doneOpenAttr }}" style="font-family:inherit;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink2)">
+<span style="font-size:14px;font-weight:700">{{ doneLabel }}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;{{ chevronStyle }}"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ doneOpen }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--surface);border-radius:20px;padding:4px 0;opacity:.6">
+<sc-for list="{{ done }}" as="it" hint-placeholder-count="2">
+<button onClick="{{ it.toggle }}" style="font-family:inherit;width:100%;min-height:48px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:8px 16px;cursor:pointer;color:var(--ink);text-align:left;text-decoration:line-through">
+<span style="width:24px;height:24px;border-radius:12px;flex-shrink:0;background:var(--green-fill);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="flex:1;font-size:15px;font-weight:500">{{ it.amount }} {{ it.name }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 24px;box-sizing:border-box">
+<a href="Main.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Rezepte</a>
+<a href="Search.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Suche</a>
+<a href="MealPlan.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="Shopping.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent-ink);font-size:12px;font-weight:700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Einkauf</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){
+  super(p);
+  this.state = { market: 'feneberg', done: { e3: true, e9: true }, open: false, draft: '', extra: [] };
+}
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  var base = [
+    {id:'e1', a:'3', n:'Zwiebeln', c:'obst', s:'Käsespätzle'},
+    {id:'e2', a:'1 Bund', n:'Schnittlauch', c:'obst', s:'Käsespätzle'},
+    {id:'e3', a:'1 kg', n:'Äpfel (Boskoop)', c:'obst', s:'Apfelstrudel'},
+    {id:'e4', a:'1', n:'Hokkaido-Kürbis', c:'obst', s:'Kürbis-Risotto'},
+    {id:'e5', a:'250 g', n:'Bergkäse', c:'milch', s:'Käsespätzle'},
+    {id:'e6', a:'100 g', n:'Emmentaler', c:'milch', s:'Käsespätzle'},
+    {id:'e7', a:'200 g', n:'Schmand', c:'milch', s:'Flammkuchen'},
+    {id:'e8', a:'1 l', n:'Vollmilch', c:'milch', s:''},
+    {id:'e9', a:'6', n:'Laugenbrezen', c:'back', s:'Weißwurst-Frühstück'},
+    {id:'e10', a:'400 g', n:'Mehl (Type 405)', c:'trocken', s:'Käsespätzle'},
+    {id:'e11', a:'300 g', n:'Risottoreis', c:'trocken', s:'Kürbis-Risotto'},
+    {id:'e12', a:'4', n:'Rinderrouladen', c:'fleisch', s:'Rinderrouladen'},
+    {id:'e13', a:'6', n:'Weißwürste', c:'fleisch', s:'Weißwurst-Frühstück'}
+  ].concat(st.extra);
+  var cats = {obst:'Obst & Gemüse', milch:'Milchprodukte', back:'Backwaren', trocken:'Trockenwaren', fleisch:'Fleisch & Wurst', sonst:'Sonstiges'};
+  var orders = {
+    feneberg: ['obst','back','fleisch','milch','trocken','sonst'],
+    aldi: ['back','obst','trocken','milch','fleisch','sonst'],
+    alle: ['obst','milch','back','trocken','fleisch','sonst']
+  };
+  function mk(e){ return { amount: e.a, name: e.n, src: e.s, toggle: function(){ var d = Object.assign({}, self.state.done); d[e.id] = !d[e.id]; self.setState({done: d}); } }; }
+  var open = base.filter(function(e){ return !st.done[e.id]; });
+  var done = base.filter(function(e){ return st.done[e.id]; });
+  var groups = orders[st.market].map(function(c){
+    var its = open.filter(function(e){ return e.c === c; }).map(mk);
+    return { name: cats[c], count: its.length, items: its };
+  }).filter(function(g){ return g.items.length > 0; });
+  var mdef = [['feneberg','Feneberg'],['aldi','Aldi'],['alle','Alle']];
+  var markets = mdef.map(function(m){
+    var on = st.market === m[0];
+    return { label: m[1], on: on ? 'true' : 'false', pick: function(){ self.setState({market: m[0]}); },
+      style: 'height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;' + (on ? 'background:var(--inverse);color:var(--on-inverse);border:1px solid var(--inverse);' : 'background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);') };
+  });
+  var total = base.length, pct = Math.round(done.length / total * 100);
+  return {
+    themeVars: this.themeVars(),
+    progressText: done.length + ' von ' + total + ' erledigt',
+    barStyle: 'width:' + pct + '%',
+    markets: markets,
+    draft: st.draft,
+    setDraft: function(e){ self.setState({draft: e.target.value}); },
+    add: function(){
+      var v = self.state.draft.trim(); if (!v) return;
+      var m = v.match(/^([\d.,½]+\s*(?:g|kg|ml|l|Stk|Bund|Pck)?)\s+(.+)$/);
+      var item = { id: 'x' + Date.now(), a: m ? m[1] : '', n: m ? m[2] : v, c: 'sonst', s: '' };
+      self.setState({ extra: self.state.extra.concat([item]), draft: '' });
+    },
+    groups: groups,
+    allDone: open.length === 0,
+    hasDone: done.length > 0,
+    done: done.map(mk),
+    doneOpen: st.open, doneOpenAttr: st.open ? 'true' : 'false',
+    doneLabel: 'Erledigt (' + done.length + ')',
+    chevronStyle: st.open ? 'transform:rotate(180deg)' : '',
+    toggleDone: function(){ self.setState({open: !self.state.open}); }
+  };
+}
+}
+</script>
+</body>
+</html>

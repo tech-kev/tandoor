@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lebensmittel bearbeiten – Bergkäse</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+
+<div style="position:absolute;top:0;left:0;right:0;z-index:2;padding:48px 16px 12px;display:flex;align-items:center;gap:8px;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)">
+<a href="Database.dc.html" aria-label="Zurück zur Datenbank" style="width:44px;height:44px;border-radius:22px;background:var(--surface);color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;min-width:0">
+<span style="font-size:12px;font-weight:700;color:var(--ink3)">LEBENSMITTEL</span>
+<span style="font-size:18px;font-weight:700">{{ name }}</span>
+</div>
+<button onClick="{{ save }}" style="height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">{{ saveLabel }}</button>
+</div>
+
+<div style="position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:128px 24px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+
+<div style="background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-sm)">
+<label style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700;color:var(--ink2)">Name</span>
+<input value="{{ name }}" onChange="{{ setName }}" style="height:48px;border-radius:14px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;outline:0">
+</label>
+<label style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700;color:var(--ink2)">Plural</span>
+<input value="Bergkäse" style="height:48px;border-radius:14px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;outline:0">
+</label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700;color:var(--ink2)">Kategorie</span>
+<select style="height:48px;border-radius:14px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 10px;font-family:inherit;font-size:15px;font-weight:500">
+<option>Milchprodukte</option><option>Kühlregal</option><option>Käsetheke</option></select>
+</label>
+<label style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700;color:var(--ink2)">Standard-Einheit</span>
+<select style="height:48px;border-radius:14px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:0 10px;font-family:inherit;font-size:15px;font-weight:500">
+<option>g</option><option>Stk</option><option>Packung</option></select>
+</label>
+</div>
+</div>
+
+<div style="background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ switches }}" as="s" hint-placeholder-count="2">
+<button role="switch" aria-checked="{{ s.checkedStr }}" onClick="{{ s.toggle }}" style="width:100%;min-height:64px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 20px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left;{{ s.divider }}">
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">{{ s.label }}</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">{{ s.hint }}</span></span>
+<span style="width:48px;height:28px;border-radius:14px;position:relative;flex-shrink:0;{{ s.track }}"><span style="position:absolute;top:3px;width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);{{ s.knob }}"></span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Eigenschaften je 100 g</span>
+<a href="#" style="font-size:13px;font-weight:700;color:var(--accent-ink);text-decoration:none">Aus Open Data</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{ props }}" as="p" hint-placeholder-count="6">
+<label style="background:var(--surface);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-sm)">
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ p.label }}</span>
+<span style="display:flex;align-items:baseline;gap:4px"><input value="{{ p.value }}" style="width:100%;min-width:0;border:0;background:none;color:var(--ink);font-family:inherit;font-size:20px;font-weight:700;padding:0;outline:0;font-variant-numeric:tabular-nums"><span style="font-size:13px;font-weight:500;color:var(--ink3)">{{ p.unit }}</span></span>
+</label>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Ersatzprodukte</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="height:36px;padding:0 6px 0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500">Emmentaler<button aria-label="Emmentaler entfernen" style="width:28px;height:28px;border:0;background:none;color:var(--ink3);cursor:pointer;font-family:inherit;font-size:16px">×</button></span>
+<span style="height:36px;padding:0 6px 0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500">Appenzeller<button aria-label="Appenzeller entfernen" style="width:28px;height:28px;border:0;background:none;color:var(--ink3);cursor:pointer;font-family:inherit;font-size:16px">×</button></span>
+<button style="height:36px;padding:0 14px;border-radius:999px;border:1px dashed var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">+ Hinzufügen</button>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Verwendet in 14 Rezepten</span>
+<div style="background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<a href="Recipe.dc.html" style="display:flex;align-items:center;gap:12px;padding:10px 16px;color:inherit;text-decoration:none">
+<span style="width:44px;height:44px;border-radius:12px;background:#F3D9B8;color:#7C4A1E;display:flex;align-items:center;justify-content:center;font-weight:700">A</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:700">Allgäuer Käsespätzle</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">250 g · Schritt 5</span></span></a>
+<a href="Recipe.dc.html" style="display:flex;align-items:center;gap:12px;padding:10px 16px;color:inherit;text-decoration:none;border-top:1px solid var(--line)">
+<span style="width:44px;height:44px;border-radius:12px;background:#FDF6DD;color:#854D0E;display:flex;align-items:center;justify-content:center;font-weight:700">K</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:700">Käsesuppe mit Lauch</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">200 g · Schritt 3</span></span></a>
+<a href="Recipe.dc.html" style="display:flex;align-items:center;gap:12px;padding:10px 16px;color:inherit;text-decoration:none;border-top:1px solid var(--line)">
+<span style="width:44px;height:44px;border-radius:12px;background:#D8E3C8;color:#3F5226;display:flex;align-items:center;justify-content:center;font-weight:700">F</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:700">Flammkuchen „Allgäu“</span><span style="font-size:13px;font-weight:500;color:var(--ink2)">120 g · Schritt 2</span></span></a>
+<a href="Search.dc.html" style="display:block;padding:14px 16px;border-top:1px solid var(--line);color:var(--accent-ink);text-decoration:none;font-size:14px;font-weight:700">Alle 14 anzeigen</a>
+</div>
+</div>
+
+<div style="border:1px solid var(--red-soft);background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:14px;font-weight:700;color:var(--red-ink)">Gefahrenzone</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2);line-height:20px">Zusammenführen ersetzt Bergkäse in allen Rezepten durch ein anderes Lebensmittel.</span>
+<div style="display:flex;gap:8px">
+<button style="flex:1;height:44px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">Zusammenführen</button>
+<button style="flex:1;height:44px;border-radius:14px;border:0;background:var(--red-soft);color:var(--red-ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">Löschen</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { name: 'Bergkäse', onhand: true, ignore: false, saved: false }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  function sw(key, label, hint, i){
+    var on = !!st[key];
+    return { label: label, hint: hint, checkedStr: on ? 'true' : 'false',
+      divider: i ? 'border-top:1px solid var(--line)' : '',
+      toggle: function(){ var o = {saved: false}; o[key] = !self.state[key]; self.setState(o); },
+      track: on ? 'background:var(--green-fill)' : 'background:var(--line-strong)',
+      knob: on ? 'left:23px' : 'left:3px' };
+  }
+  return {
+    themeVars: this.themeVars(),
+    name: st.name,
+    setName: function(e){ self.setState({name: e.target.value, saved: false}); },
+    save: function(){ self.setState({saved: true}); },
+    saveLabel: st.saved ? 'Gespeichert' : 'Speichern',
+    switches: [sw('onhand','Vorrätig','Rezepte damit zählen als „kannst du kochen“',0), sw('ignore','Einkaufsliste ignorieren','Wird nie automatisch hinzugefügt',1)],
+    props: [
+      {label:'Energie', value:'393', unit:'kcal'},{label:'Eiweiß', value:'28', unit:'g'},
+      {label:'Fett', value:'31', unit:'g'},{label:'Kohlenhydrate', value:'0', unit:'g'},
+      {label:'Salz', value:'1,6', unit:'g'},{label:'Preis', value:'2,49', unit:'€'}
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

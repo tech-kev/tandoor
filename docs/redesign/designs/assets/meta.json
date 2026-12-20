@@ -1,0 +1,122 @@
+{
+ "BookView": {
+  "title": "Buch \u2013 Sonntagsessen",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Books": {
+  "title": "Rezeptb\u00fccher",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "CookMode": {
+  "title": "Kochmodus",
+  "w": 390,
+  "h": 844,
+  "dark": false
+ },
+ "Database": {
+  "title": "Datenbank",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "DatabaseDesktop": {
+  "title": "Datenbank \u2013 Desktop",
+  "w": 1440,
+  "h": 1000,
+  "dark": true
+ },
+ "Desktop": {
+  "title": "Rezept \u2013 Desktop",
+  "w": 1440,
+  "h": 1660,
+  "dark": true
+ },
+ "FoodDetail": {
+  "title": "Lebensmittel bearbeiten \u2013 Bergk\u00e4se",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Import": {
+  "title": "Rezept importieren",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Login": {
+  "title": "Anmelden",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Main": {
+  "title": "Start",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "MealPlan": {
+  "title": "Wochenplan",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "MealPlanDesktop": {
+  "title": "Wochenplan \u2013 Desktop",
+  "w": 1440,
+  "h": 1000,
+  "dark": true
+ },
+ "Pantry": {
+  "title": "Vorrat",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Recipe": {
+  "title": "Rezept \u2013 K\u00e4sesp\u00e4tzle",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "RecipeEdit": {
+  "title": "Rezept bearbeiten",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "RecipeEditDesktop": {
+  "title": "Rezept bearbeiten \u2013 Desktop",
+  "w": 1440,
+  "h": 1790,
+  "dark": true
+ },
+ "Search": {
+  "title": "Suche",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Settings": {
+  "title": "Einstellungen",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Shopping": {
+  "title": "Einkaufsliste",
+  "w": 390,
+  "h": 844,
+  "dark": true
+ },
+ "Tokens": {
+  "title": "Design-Tokens",
+  "w": 1440,
+  "h": 1200,
+  "dark": false
+ }
+}

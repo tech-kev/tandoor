@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wochenplan – Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+
+<header style="background:var(--surface);border-bottom:1px solid var(--line)">
+<div style="max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<a href="Desktop.dc.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700">
+<span style="width:36px;height:36px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3 0 1.38 1.12 2.5 2.5 2.5z"/></svg></span>Tandoor</a>
+<nav style="display:flex;gap:4px;flex-wrap:wrap">
+<a href="Desktop.dc.html" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Rezepte</a>
+<a href="MealPlanDesktop.dc.html" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink)">Wochenplan</a>
+<a href="Shopping.dc.html" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Einkaufsliste</a>
+<a href="#" style="text-decoration:none;height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)">Bücher</a>
+</nav>
+<label style="flex:1 1 240px;height:44px;border-radius:14px;background:var(--bg);display:flex;align-items:center;gap:10px;padding:0 14px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Suche</span>
+<input placeholder="Suchen …   ⌘K" style="flex:1;border:0;outline:0;background:none;font-family:inherit;font-size:14px;font-weight:500;min-width:0;color:var(--ink)">
+</label>
+<button aria-label="Profil" style="width:40px;height:40px;border-radius:20px;border:0;background:var(--inverse);color:var(--on-inverse);font-family:inherit;font-size:15px;font-weight:700">K</button>
+</div>
+</header>
+
+<main style="max-width:1280px;margin:0 auto;padding:32px 32px 64px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">KW 51 · 14. – 20. Dezember</span>
+<h1 style="margin:0;font-size:40px;line-height:46px;font-weight:700;letter-spacing:-0.025em">Wochenplan</h1>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button aria-label="Vorherige Woche" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:inherit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button style="height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700">Heute</button>
+<button aria-label="Nächste Woche" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:inherit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<button style="height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Eintrag planen</button>
+</div>
+</div>
+
+<section style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 760px;min-width:0;overflow-x:auto;scrollbar-width:thin">
+<div style="min-width:840px;display:flex;flex-direction:column;gap:8px">
+<div style="display:grid;grid-template-columns:104px repeat(7,minmax(0,1fr));gap:8px">
+<span></span>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<div style="height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;{{ d.style }}">
+<span style="font-size:12px;font-weight:500;opacity:.8">{{ d.short }}</span>
+<span style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">{{ d.num }}</span>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:104px repeat(7,minmax(0,1fr));gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding-top:16px">{{ r.meal }}</span>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7">
+<div style="min-height:112px;display:flex">
+<sc-if value="{{ c.isRecipe }}" hint-placeholder-val="{{ true }}">
+<a href="Desktop.dc.html" style="color:inherit;text-decoration:none;flex:1;display:flex;flex-direction:column;gap:8px;background:var(--surface);border-radius:16px;padding:10px;box-shadow:var(--shadow-sm);{{ c.ring }}">
+<span style="height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;{{ c.tile }}">{{ c.initial }}</span>
+<span style="font-size:13px;font-weight:700;line-height:17px">{{ c.name }}</span>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ c.meta }}</span>
+</a>
+</sc-if>
+<sc-if value="{{ c.isNote }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:var(--yellow-soft);border-radius:16px;padding:12px">
+<span style="font-size:13px;font-weight:700;color:var(--yellow-ink)">{{ c.name }}</span>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ c.meta }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ false }}">
+<button aria-label="{{ c.label }}" style="flex:1;border-radius:16px;border:2px dashed var(--line-strong);background:transparent;color:var(--ink3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+
+<aside style="flex:1 1 300px;max-width:380px;background:var(--surface);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<h2 style="margin:0;font-size:18px;font-weight:700">Einkaufsliste dieser Woche</h2>
+<span style="font-size:13px;font-weight:700;color:var(--ink2)">{{ shopCount }}</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ shop }}" as="s" hint-placeholder-count="8">
+<button onClick="{{ s.toggle }}" style="font-family:inherit;min-height:44px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:4px 0;cursor:pointer;color:var(--ink);text-align:left;{{ s.rowStyle }}">
+<span style="width:22px;height:22px;border-radius:11px;flex-shrink:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;{{ s.boxStyle }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="width:64px;flex-shrink:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">{{ s.amount }}</span>
+<span style="flex:1;font-size:14px;font-weight:500">{{ s.name }}</span>
+<sc-if value="{{ s.onhand }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;color:var(--green-ink)">vorrätig</span></sc-if>
+</button>
+</sc-for>
+</div>
+<a href="Shopping.dc.html" style="color:var(--accent-ink);text-decoration:none;height:48px;border-radius:14px;border:1px solid var(--accent-line);background:var(--accent-soft);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">Zur ganzen Einkaufsliste</a>
+</aside>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { done: { brezen: true } }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  var R = function(name, time, serv, tint, ink){ return {k:'r', name:name, time:time, serv:serv, tint:tint, ink:ink}; };
+  var N = function(title, note){ return {k:'n', name:title, note:note}; };
+  var plan = [
+    [null, R('Linsensuppe mit Spätzle', 50, 4, '#E8D5C4', '#6B4A2E'), R('Brotzeit mit Obatzda', 15, 2, '#FDF6DD', '#854D0E')],
+    [null, N('Kantine', 'Kevin isst auswärts'), R('Kürbis-Risotto', 40, 2, '#D8E3C8', '#3F5226')],
+    [R('Overnight Oats', 5, 2, '#FDF6DD', '#854D0E'), null, R('Tomatensuppe', 30, 2, '#F1DCD6', '#7A3B2E')],
+    [null, R('Reste Tomatensuppe', 5, 1, '#F1DCD6', '#7A3B2E'), N('Weihnachtsfeier', 'Kein Abendessen nötig')],
+    [null, null, R('Flammkuchen', 35, 2, '#F3D9B8', '#7C4A1E')],
+    [R('Kaiserschmarrn', 25, 2, '#FDF6DD', '#854D0E'), null, R('Rinderrouladen', 150, 4, '#E8D5C4', '#6B4A2E')],
+    [R('Laugenbrezen & Weißwurst', 20, 2, '#F3D9B8', '#7C4A1E'), R('Apfelstrudel', 75, 6, '#F1DCD6', '#7A3B2E'), R('Allgäuer Käsespätzle', 45, 2, '#F3D9B8', '#7C4A1E')]
+  ];
+  var shorts = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+  var meals = ['Frühstück','Mittag','Abend'];
+  function fmtT(m){ return m >= 60 ? Math.floor(m/60) + ' h' + (m%60 ? ' ' + m%60 + ' min' : '') : m + ' min'; }
+  var days = shorts.map(function(s, i){
+    var today = i === 6;
+    return { short: s, num: 14 + i, style: today ? 'background:var(--inverse);color:var(--on-inverse);' : 'background:var(--surface);color:var(--ink);border:1px solid var(--line);box-sizing:border-box;' };
+  });
+  var rows = meals.map(function(m, j){
+    return { meal: m, cells: plan.map(function(d, i){
+      var e = d[j];
+      return { isRecipe: !!e && e.k === 'r', isNote: !!e && e.k === 'n', isEmpty: !e,
+        name: e ? e.name : '', initial: e && e.k === 'r' ? e.name.charAt(0) : '',
+        meta: !e ? '' : (e.k === 'r' ? fmtT(e.time) + ' · ' + e.serv + ' P.' : e.note),
+        tile: e && e.k === 'r' ? 'background:' + e.tint + ';color:' + e.ink : '',
+        ring: i === 6 ? 'outline:2px solid var(--accent-line);outline-offset:0' : '',
+        label: meals[j] + ' am ' + shorts[i] + ' ' + (14 + i) + '. planen' };
+    }) };
+  });
+  var items = [
+    {id:'berg', a:'250 g', n:'Bergkäse'}, {id:'zwiebel', a:'5', n:'Zwiebeln'}, {id:'kuerbis', a:'1', n:'Hokkaido-Kürbis'},
+    {id:'tomaten', a:'800 g', n:'Tomaten (Dose)'}, {id:'roulade', a:'4', n:'Rinderrouladen'}, {id:'aepfel', a:'1 kg', n:'Äpfel'},
+    {id:'brezen', a:'6', n:'Laugenbrezen'}, {id:'mehl', a:'650 g', n:'Mehl', on:true}, {id:'eier', a:'7', n:'Eier', on:true}, {id:'butter', a:'120 g', n:'Butter', on:true}
+  ];
+  var shop = items.map(function(it){
+    var d = !!st.done[it.id];
+    return { amount: it.a, name: it.n, onhand: !!it.on,
+      toggle: function(){ var x = Object.assign({}, self.state.done); x[it.id] = !x[it.id]; self.setState({done: x}); },
+      rowStyle: d ? 'opacity:.45;text-decoration:line-through;' : '',
+      boxStyle: d ? 'background:var(--green-fill);' : 'background:var(--surface);border:2px solid var(--line-strong);' };
+  });
+  var open = items.filter(function(it){ return !st.done[it.id] && !it.on; }).length;
+  return { themeVars: this.themeVars(), days: days, rows: rows, shop: shop, shopCount: open + ' offen' };
+}
+}
+</script>
+</body>
+</html>

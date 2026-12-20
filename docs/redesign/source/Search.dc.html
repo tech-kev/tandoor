@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Suche</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);color:var(--ink);{{ themeVars }}">
+<div style="scrollbar-width:none;position:absolute;inset:0 0 84px 0;overflow-y:auto;padding:56px 0 32px">
+
+<div style="padding:0 24px;display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Suche</h1>
+<label style="height:52px;border-radius:16px;background:var(--surface);display:flex;align-items:center;gap:12px;padding:0 16px;border:2px solid var(--accent-ink);box-shadow:0 0 0 4px rgba(194,65,12,.1)">
+<svg style="stroke:var(--ink2)" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rezepte durchsuchen</span>
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Rezept, Zutat oder Stichwort" style="font-family:inherit;flex:1;border:0;outline:0;background:none;font-size:16px;font-weight:500;color:var(--ink);min-width:0">
+</label>
+</div>
+
+<div style="scrollbar-width:none;display:flex;gap:8px;overflow-x:auto;padding:16px 24px 0">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="font-family:inherit;box-sizing:border-box;{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
+<div style="padding:32px 24px 0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:18px;font-weight:700">Zuletzt gesucht</h2><button style="font-family:inherit;border:0;background:none;font-size:14px;font-weight:700;color:var(--ink2);padding:0">Leeren</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ recents }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.use }}" style="font-family:inherit;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px">
+<svg style="stroke:var(--ink3)" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>{{ r.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="padding:32px 24px 0;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px;font-weight:700">{{ listHead }}</h2>
+<span style="font-size:14px;font-weight:500;color:var(--ink2);margin-top:-8px">{{ listSub }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<div style="padding:24px 24px 0"><span style="font-size:14px;font-weight:700;color:var(--ink2)">{{ countText }}</span></div>
+</sc-if>
+
+<div style="padding:12px 24px 0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+<a href="Recipe.dc.html" style="color:inherit;text-decoration:none;display:flex;gap:16px;align-items:center;background:var(--surface);border-radius:20px;padding:12px;box-shadow:var(--shadow-sm)">
+<span style="width:72px;height:72px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;{{ r.tile }}">{{ r.initial }}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font-size:16px;font-weight:700;line-height:20px">{{ r.name }}</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2)">{{ r.meta }}</span>
+<sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:700;color:var(--green-ink)">✓ alles vorrätig</span></sc-if>
+</span>
+<svg style="stroke:var(--ink3)" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--surface);border-radius:20px;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+<span style="font-size:16px;font-weight:700">Nichts gefunden</span>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">Filter lockern oder ein Rezept per Link importieren.</span>
+<button style="font-family:inherit;margin-top:8px;height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:14px;font-weight:700">Rezept importieren</button>
+</div>
+</sc-if>
+</div>
+</div>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 24px;box-sizing:border-box">
+<a href="Main.dc.html" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Rezepte</a>
+<a href="Search.dc.html" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent-ink);font-size:12px;font-weight:700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Suche</a>
+<a href="#" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="#" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Einkauf</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+
+constructor(p){ super(p); this.state = { q: '', on: { ready: true } }; }
+renderVals() {
+  var self = this, st = this.state;
+  var all = [
+    {name:'Kaiserschmarrn', time:25, veg:true, rating:4.9, ready:true, cooked:'vor 3 Wochen', tint:'#FDF6DD', ink:'#854D0E', kw:'süß dessert eier'},
+    {name:'Pfannkuchen mit Apfelmus', time:20, veg:true, rating:4.5, ready:true, cooked:'vor 2 Monaten', tint:'#FFF1EA', ink:'#9A3412', kw:'süß eier'},
+    {name:'Allgäuer Käsespätzle', time:45, veg:true, rating:4.8, ready:false, cooked:'vor 9 Tagen', tint:'#F3D9B8', ink:'#7C4A1E', kw:'käse spätzle allgäu'},
+    {name:'Rinderrouladen', time:150, veg:false, rating:4.7, ready:false, cooked:'vor 5 Wochen', tint:'#E8D5C4', ink:'#6B4A2E', kw:'fleisch rind sonntag'},
+    {name:'Tomatensuppe', time:30, veg:true, rating:4.2, ready:true, cooked:'nie', tint:'#F1DCD6', ink:'#7A3B2E', kw:'suppe tomate schnell'},
+    {name:'Kürbis-Risotto', time:40, veg:true, rating:4.6, ready:false, cooked:'vor 1 Woche', tint:'#D8E3C8', ink:'#3F5226', kw:'reis kürbis herbst'}
+  ];
+  var defs = [['ready','Alles vorrätig'],['quick','Unter 30 min'],['veg','Vegetarisch'],['top','★ 4,5+'],['long','Lange nicht gekocht']];
+  var on = st.on;
+  var chips = defs.map(function(d){
+    var a = !!on[d[0]];
+    return { label: d[1], on: a ? 'true' : 'false',
+      toggle: function(){ var o = Object.assign({}, self.state.on); o[d[0]] = !o[d[0]]; self.setState({on:o}); },
+      style: 'height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:700;flex-shrink:0;cursor:pointer;' + (a ? 'background:var(--inverse);color:var(--on-inverse);border:1px solid var(--inverse);' : 'background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);') };
+  });
+  var q = st.q.trim().toLowerCase();
+  var res = all.filter(function(r){
+    if (q && (r.name + ' ' + r.kw).toLowerCase().indexOf(q) < 0) return false;
+    if (on.ready && !r.ready) return false;
+    if (on.quick && r.time >= 30) return false;
+    if (on.veg && !r.veg) return false;
+    if (on.top && r.rating < 4.5) return false;
+    if (on.long && (r.cooked.indexOf('Tag') >= 0 || r.cooked.indexOf('1 Woche') >= 0)) return false;
+    return true;
+  }).map(function(r){
+    var t = r.time >= 60 ? Math.floor(r.time/60) + ' h ' + (r.time%60 ? r.time%60 + ' min' : '') : r.time + ' min';
+    return { name: r.name, initial: r.name.charAt(0), ready: r.ready, tile: 'background:' + r.tint + ';color:' + r.ink,
+      meta: t + ' · ★ ' + String(r.rating).replace('.', ',') + ' · gekocht ' + r.cooked };
+  });
+  return {
+    themeVars: this.themeVars(),
+    q: st.q, setQ: function(e){ self.setState({q: e.target.value}); },
+    chips: chips,
+    empty: !q, hasQuery: !!q,
+    countText: res.length + (res.length === 1 ? ' Rezept' : ' Rezepte') + ' für „' + st.q + '“',
+    recents: ['Spätzle','Kürbis','Suppe','Apfel'].map(function(l){ return { label: l, use: function(){ self.setState({q: l}); } }; }),
+    listHead: on.ready ? 'Kannst du jetzt kochen' : 'Vorschläge', listSub: on.ready ? 'Alle Zutaten sind laut Vorrat da.' : 'Passend zu deinen Filtern.',
+    results: res, none: res.length === 0
+  };
+}
+}
+</script>
+</body>
+</html>

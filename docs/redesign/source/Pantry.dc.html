@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vorrat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;{{ themeVars }}">
+<div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;scrollbar-width:none;padding:56px 0 112px">
+
+<div style="padding:0 24px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">{{ countText }}</span>
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Vorrat</h1>
+</div>
+
+<a href="Search.dc.html" style="color:inherit;text-decoration:none;margin:20px 24px 0;display:flex;align-items:center;gap:14px;background:var(--yellow-soft);border-radius:20px;padding:16px">
+<span style="width:44px;height:44px;border-radius:14px;background:var(--surface);color:var(--yellow-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:15px;font-weight:700">2 Dinge laufen bald ab</span>
+<span style="font-size:13px;font-weight:500;color:var(--ink2)">Sahne und Bergkäse – Rezepte damit finden</span>
+</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+
+<div role="tablist" aria-label="Lagerort" style="margin:20px 24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface2);border-radius:16px;padding:4px">
+<sc-for list="{{ places }}" as="p" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{ p.on }}" onClick="{{ p.pick }}" style="font-family:inherit;{{ p.style }}">{{ p.label }}</button>
+</sc-for>
+</div>
+
+<div style="margin:16px 24px 0;background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;{{ it.sep }}">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:16px;font-weight:700">{{ it.name }}</span>
+<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="font-size:13px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums">{{ it.amount }}</span>
+<span style="font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;{{ it.badgeStyle }}">{{ it.badge }}</span>
+</span>
+</span>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">vorrätig</span>
+<button role="switch" aria-checked="{{ it.on }}" aria-label="{{ it.switchLabel }}" onClick="{{ it.toggle }}" style="font-family:inherit;width:48px;height:28px;border-radius:14px;border:0;padding:0;cursor:pointer;position:relative;flex-shrink:0;{{ it.trackStyle }}">
+<span style="position:absolute;top:3px;width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);{{ it.knobStyle }}"></span>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<button style="font-family:inherit;position:absolute;right:20px;bottom:104px;height:56px;padding:0 22px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--shadow)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10M12 7v10M16 7v10"/></svg>Einbuchen</button>
+
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 24px;box-sizing:border-box">
+<a href="Main.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Rezepte</a>
+<a href="Search.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Suche</a>
+<a href="MealPlan.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:12px;font-weight:500">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="Shopping.dc.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent-ink);font-size:12px;font-weight:700">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Einkauf</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { place: 'fridge', off: { joghurt: true } }; }
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+renderVals() {
+  var self = this, st = this.state;
+  var all = {
+    fridge: [
+      {id:'sahne', name:'Sahne', amount:'200 ml', exp:'red', badge:'läuft morgen ab'},
+      {id:'berg', name:'Bergkäse', amount:'180 g', exp:'yellow', badge:'in 3 Tagen'},
+      {id:'butter', name:'Butter', amount:'250 g', exp:'', badge:'bis 14.01.'},
+      {id:'eier', name:'Eier', amount:'6 Stk', exp:'', badge:'bis 08.01.'},
+      {id:'joghurt', name:'Joghurt natur', amount:'0 g', exp:'', badge:'aufgebraucht'},
+      {id:'milch', name:'Milch', amount:'1 l', exp:'', badge:'bis 29.12.'}
+    ],
+    pantry: [
+      {id:'mehl', name:'Mehl Type 405', amount:'1,5 kg', exp:'', badge:'bis 06/2027'},
+      {id:'reis', name:'Risottoreis', amount:'500 g', exp:'', badge:'bis 03/2027'},
+      {id:'salz', name:'Salz', amount:'1 kg', exp:'', badge:'unbegrenzt'},
+      {id:'zwiebel', name:'Zwiebeln', amount:'4 Stk', exp:'', badge:'frisch'}
+    ],
+    freezer: [
+      {id:'brezn', name:'Laugenbrezen', amount:'8 Stk', exp:'', badge:'bis 04/2027'},
+      {id:'spinat', name:'Rahmspinat', amount:'450 g', exp:'', badge:'bis 11/2027'},
+      {id:'rind', name:'Rinderrouladen', amount:'4 Stk', exp:'yellow', badge:'seit 9 Monaten'}
+    ]
+  };
+  var list = all[st.place];
+  var total = all.fridge.length + all.pantry.length + all.freezer.length;
+  var places = [['fridge','Kühlschrank'],['pantry','Schrank'],['freezer','Tiefkühler']].map(function(p){
+    var on = st.place === p[0];
+    return { label: p[1], on: on ? 'true' : 'false', pick: function(){ self.setState({place: p[0]}); },
+      style: 'height:40px;border:0;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;' + (on ? 'background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);' : 'background:transparent;color:var(--ink2);') };
+  });
+  var items = list.map(function(it, i){
+    var on = !st.off[it.id];
+    var bs = it.exp === 'red' ? 'background:var(--red-soft);color:var(--red-ink);' : it.exp === 'yellow' ? 'background:var(--yellow-soft);color:var(--yellow-ink);' : 'background:var(--surface2);color:var(--ink2);';
+    return { name: it.name, amount: it.amount, badge: it.badge, badgeStyle: bs,
+      on: on ? 'true' : 'false', switchLabel: it.name + ' vorrätig',
+      toggle: function(){ var o = Object.assign({}, self.state.off); o[it.id] = !o[it.id]; self.setState({off: o}); },
+      trackStyle: on ? 'background:var(--green-fill);' : 'background:var(--line-strong);',
+      knobStyle: on ? 'left:23px;' : 'left:3px;',
+      sep: i ? 'border-top:1px solid var(--line);' : '' };
+  });
+  return { themeVars: this.themeVars(), places: places, items: items, countText: total + ' Lebensmittel an 3 Orten' };
+}
+}
+</script>
+</body>
+</html>

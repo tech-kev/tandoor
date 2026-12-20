@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rezept – Käsespätzle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);color:var(--ink);{{ themeVars }}">
+<div style="scrollbar-width:none;position:absolute;inset:0 0 96px 0;overflow-y:auto">
+
+<div style="position:relative;height:300px">
+<div data-picture-slot style="position:absolute;inset:0;background:#F3D9B8;display:flex;align-items:center;justify-content:center;font-size:13px;color:#7C4A1E">Rezeptfoto</div>
+<div style="position:absolute;top:52px;left:16px;right:16px;display:flex;justify-content:space-between">
+<a href="Main.dc.html" aria-label="Zurück" style="width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)">
+<svg stroke="#1A1A17" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+<div style="display:flex;gap:8px">
+<button aria-label="Favorit" style="font-family:inherit;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)">
+<svg style="stroke:var(--accent-ink);fill:var(--accent-ink)" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+<button aria-label="Mehr Aktionen" style="font-family:inherit;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)">
+<svg stroke="#1A1A17" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+</div>
+</div>
+</div>
+
+<div style="position:relative;margin-top:-28px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 24px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<span style="font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:999px">Hauptgericht</span>
+<span style="font-size:12px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:4px 10px;border-radius:999px">Vegetarisch</span>
+<span style="font-size:12px;font-weight:700;color:var(--ink2);background:var(--surface2);padding:4px 10px;border-radius:999px">Allgäu</span>
+</div>
+<h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em">Allgäuer Käsespätzle mit Röstzwiebeln</h1>
+<span style="font-size:14px;font-weight:500;color:var(--ink2)">★ 4,8 · zuletzt gekocht vor 9 Tagen · von Kevin</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-radius:20px;padding:16px 8px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">25 min</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Arbeitszeit</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px;border-left:1px solid var(--line);border-right:1px solid var(--line)"><span style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">20 min</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Wartezeit</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:18px;font-weight:700;font-variant-numeric:tabular-nums">45 min</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Gesamt</span></div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;background:var(--hero-bg);color:var(--on-hero);border-radius:20px;padding:8px 8px 8px 20px">
+<div style="display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700">Portionen</span><span style="font-size:12px;font-weight:500;color:var(--on-hero2)">Mengen passen sich an</span></div>
+<div style="display:flex;align-items:center;gap:4px">
+<button aria-label="Weniger Portionen" onClick="{{ dec }}" style="font-family:inherit;width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:var(--on-hero);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+<span style="width:44px;text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">{{ servings }}</span>
+<button aria-label="Mehr Portionen" onClick="{{ inc }}" style="font-family:inherit;width:44px;height:44px;border-radius:14px;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+</div>
+
+<div role="tablist" style="position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface2);border-radius:16px;padding:4px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button role="tab" onClick="{{ t.pick }}" style="font-family:inherit;box-sizing:border-box;{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ showIng }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">{{ g.name }}</span>
+<div style="background:var(--surface);border-radius:20px;padding:4px 0;box-shadow:var(--shadow-sm)">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+<button onClick="{{ it.toggle }}" style="font-family:inherit;box-sizing:border-box;{{ it.rowStyle }}">
+<span style="box-sizing:border-box;{{ it.boxStyle }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="width:72px;flex-shrink:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left">{{ it.amountText }}</span>
+<span style="flex:1;display:flex;flex-direction:column;text-align:left;gap:2px">
+<span style="font-size:16px;font-weight:500">{{ it.name }}</span>
+<sc-if value="{{ it.note }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:500;color:var(--ink2)">{{ it.note }}</span></sc-if>
+</span>
+<sc-if value="{{ it.onhand }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:700;color:var(--green-ink)">vorrätig</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<button style="font-family:inherit;height:52px;border-radius:16px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+{{ missingText }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showSteps }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div style="background:var(--surface);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm)">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:32px;height:32px;border-radius:16px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ s.n }}</span>
+<span style="flex:1;font-size:16px;font-weight:700">{{ s.title }}</span>
+<sc-if value="{{ s.time }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:700;color:var(--blue-ink);background:var(--blue-soft);padding:6px 10px;border-radius:999px">⏱ {{ s.time }}</span></sc-if>
+</div>
+<sc-if value="{{ s.hasIngs }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ s.ings }}" as="si" hint-placeholder-count="3"><span style="font-size:13px;font-weight:500;background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:10px"><b style="font-weight:700">{{ si.amountText }}</b> {{ si.name }}</span></sc-for>
+</div>
+</sc-if>
+<p style="margin:0;font-size:15px;line-height:24px;font-weight:500;color:var(--ink2)">{{ s.text }}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNut }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--surface);border-radius:20px;padding:20px;display:flex;align-items:baseline;justify-content:space-between;box-shadow:var(--shadow-sm)">
+<span style="font-size:32px;font-weight:700;font-variant-numeric:tabular-nums">890<span style="font-size:16px;color:var(--ink2)"> kcal</span></span>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">pro Portion</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div style="background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:20px;font-weight:700">38 g</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Eiweiß</span><span style="height:4px;border-radius:2px;background:var(--surface2)"><span style="display:block;width:55%;height:4px;border-radius:2px;background:var(--green-fill)"></span></span></div>
+<div style="background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:20px;font-weight:700">82 g</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Kohlenhydr.</span><span style="height:4px;border-radius:2px;background:var(--surface2)"><span style="display:block;width:70%;height:4px;border-radius:2px;background:var(--yellow-ink)"></span></span></div>
+<div style="background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:20px;font-weight:700">44 g</span><span style="font-size:12px;font-weight:500;color:var(--ink2)">Fett</span><span style="height:4px;border-radius:2px;background:var(--surface2)"><span style="display:block;width:80%;height:4px;border-radius:2px;background:var(--accent)"></span></span></div>
+</div>
+<span style="font-size:12px;font-weight:500;color:var(--ink2)">Aus den Lebensmittel-Eigenschaften in Tandoor berechnet.</span>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 28px;background:var(--nav-bg);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;gap:12px">
+<button aria-label="In den Wochenplan" style="font-family:inherit;width:56px;height:56px;border-radius:18px;border:1px solid var(--line-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg style="stroke:var(--ink)" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
+<a href="CookMode.dc.html" style="color:inherit;text-decoration:none;flex:1;height:56px;border-radius:18px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(194,65,12,.28)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="m6 3 14 9-14 9V3z"/></svg>Kochmodus starten</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+themeVars() {
+  var L = {bg:'#F7F7F5',surface:'#FFFFFF',surface2:'#ECEAE6',line:'#ECEAE6',lineStrong:'#E2DFDA',ink:'#1A1A17',ink2:'#57534E',ink3:'#78716C',accent:'#C2410C',accentInk:'#C2410C',accentSoft:'#FFF1EA',accentLine:'rgba(194,65,12,.2)',inverse:'#1A1A17',onInverse:'#FFFFFF',onInverse2:'#D6D3D1',greenInk:'#3F6212',greenSoft:'#EEF4E4',greenFill:'#3F6212',blueInk:'#1D4ED8',blueSoft:'#EAF0FD',purpleInk:'#6D28D9',purpleSoft:'#F3EEFA',yellowInk:'#854D0E',yellowSoft:'#FDF6DD',redInk:'#B91C1C',redSoft:'#FDECEC',heroBg:'#1A1A17',onHero:'#FFFFFF',onHero2:'#D6D3D1',navBg:'rgba(255,255,255,.92)',shadow:'0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)',shadowSm:'0 1px 2px rgba(60,40,20,.05)'};
+  var D = {bg:'#121211',surface:'#1E1E1C',surface2:'#2A2A27',line:'#2E2E2B',lineStrong:'#3D3D38',ink:'#F5F5F4',ink2:'#C4C0BA',ink3:'#A8A29E',accent:'#C2410C',accentInk:'#FB923C',accentSoft:'#3A2216',accentLine:'rgba(251,146,60,.3)',inverse:'#F5F5F4',onInverse:'#1A1A17',onInverse2:'#57534E',greenInk:'#A3E635',greenSoft:'#233016',greenFill:'#4D7C0F',blueInk:'#93C5FD',blueSoft:'#1E2A44',purpleInk:'#C4B5FD',purpleSoft:'#2B2240',yellowInk:'#FCD34D',yellowSoft:'#3A3014',redInk:'#FCA5A5',redSoft:'#3B1A1A',heroBg:'#2C2824',onHero:'#F5F5F4',onHero2:'#C4C0BA',navBg:'rgba(30,30,28,.92)',shadow:'0 1px 2px rgba(0,0,0,.5)',shadowSm:'0 1px 2px rgba(0,0,0,.4)'};
+  var t = this.props.dark ? D : L;
+  return Object.keys(t).map(function(k){ return '--' + k.replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ':' + t[k]; }).join(';');
+}
+
+constructor(p){ super(p); this.state = { servings: 4, tab: 'ing', checked: {} }; }
+fmt(n, unit){
+  if (unit === 'g' || unit === 'ml') { n = n >= 50 ? Math.round(n/5)*5 : Math.round(n); }
+  else { n = Math.round(n*2)/2; }
+  var whole = Math.floor(n), half = n - whole >= 0.5;
+  var s = half ? (whole ? whole + '½' : '½') : String(whole);
+  return unit ? s + ' ' + unit : s;
+}
+renderVals() {
+  var self = this, st = this.state, f = st.servings / 4;
+  var base = [
+    {id:'mehl', g:0, a:400, u:'g', name:'Mehl (Type 405)'},
+    {id:'eier', g:0, a:4, u:'', name:'Eier', onhand:true},
+    {id:'wasser', g:0, a:150, u:'ml', name:'Mineralwasser', note:'mit Kohlensäure'},
+    {id:'salz', g:0, a:1, u:'TL', name:'Salz', onhand:true},
+    {id:'berg', g:1, a:250, u:'g', name:'Bergkäse', note:'frisch gerieben'},
+    {id:'emm', g:1, a:100, u:'g', name:'Emmentaler'},
+    {id:'zwiebel', g:1, a:3, u:'', name:'Zwiebeln'},
+    {id:'butter', g:1, a:40, u:'g', name:'Butter', onhand:true},
+    {id:'schnitt', g:1, a:0.5, u:'Bund', name:'Schnittlauch'}
+  ];
+  var items = base.map(function(b){
+    var on = !!st.checked[b.id];
+    return {
+      id: b.id, g: b.g, name: b.name, note: b.note || '', onhand: !!b.onhand,
+      amountText: self.fmt(b.a * f, b.u),
+      toggle: function(){ var c = Object.assign({}, self.state.checked); c[b.id] = !c[b.id]; self.setState({checked: c}); },
+      rowStyle: 'width:100%;min-height:56px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:8px 16px;cursor:pointer;color:var(--ink);' + (on ? 'opacity:.45;text-decoration:line-through;' : ''),
+      boxStyle: 'width:24px;height:24px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;' + (on ? 'background:var(--green-fill);color:#fff;' : 'color:transparent;background:var(--surface);border:2px solid var(--line-strong);box-sizing:border-box;')
+    };
+  });
+  var byId = {}; items.forEach(function(i){ byId[i.id] = i; });
+  var missing = items.filter(function(i){ return !i.onhand; }).length;
+  var tabsDef = [['ing','Zutaten'],['steps','Schritte'],['nut','Nährwerte']];
+  var tabs = tabsDef.map(function(t){
+    var sel = st.tab === t[0];
+    return { label: t[1], pick: function(){ self.setState({tab: t[0]}); },
+      style: 'height:40px;border:0;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;' + (sel ? 'background:var(--surface);color:var(--ink);box-shadow:var(--shadow);' : 'background:transparent;color:var(--ink2);') };
+  });
+  function ings(ids){ return ids.map(function(id){ return byId[id]; }); }
+  var steps = [
+    {title:'Teig schlagen', time:'', ids:['mehl','eier','wasser','salz'], text:'Mehl, Eier, Salz und Mineralwasser verrühren und mit dem Kochlöffel schlagen, bis der Teig Blasen wirft und zäh vom Löffel reißt.'},
+    {title:'Teig ruhen lassen', time:'20 min', ids:[], text:'Abgedeckt ruhen lassen. In der Zeit Käse reiben und Zwiebeln schneiden.'},
+    {title:'Röstzwiebeln', time:'12 min', ids:['zwiebel','butter'], text:'Zwiebeln in Ringe schneiden und in Butter bei mittlerer Hitze goldbraun rösten.'},
+    {title:'Spätzle schaben', time:'', ids:[], text:'Portionsweise ins siedende Salzwasser schaben. Sobald sie oben schwimmen, abschöpfen.'},
+    {title:'Schichten & servieren', time:'5 min', ids:['berg','emm','schnitt'], text:'Spätzle und Käse abwechselnd in eine heiße Form schichten, kurz in den Ofen. Mit Röstzwiebeln und Schnittlauch servieren.'}
+  ].map(function(s, i){ var l = ings(s.ids); return {n: i+1, title: s.title, time: s.time, text: s.text, ings: l, hasIngs: l.length > 0}; });
+  return {
+    themeVars: this.themeVars(),
+    servings: st.servings,
+    inc: function(){ self.setState({servings: Math.min(24, self.state.servings + 1)}); },
+    dec: function(){ self.setState({servings: Math.max(1, self.state.servings - 1)}); },
+    tabs: tabs,
+    showIng: st.tab === 'ing', showSteps: st.tab === 'steps', showNut: st.tab === 'nut',
+    groups: [{name:'Spätzleteig', items: items.filter(function(i){return i.g===0;})},{name:'Käse & Zwiebeln', items: items.filter(function(i){return i.g===1;})}],
+    missingText: missing + ' fehlende Zutaten auf die Einkaufsliste',
+    steps: steps
+  };
+}
+}
+</script>
+</body>
+</html>
