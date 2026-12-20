@@ -18,11 +18,12 @@ import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 let routes = [
     {path: '/', component: () => import("@/pages/StartPage.vue"), name: 'StartPage'},
     // auth related views
-    {path: '/account/login', component: () => import("@/pages/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login'}},
-    {path: '/account/signup', component: () => import("@/pages/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp'}},
-    {path: '/account/social-signup/', component: () => import("@/pages/account/SocialSignupPage.vue"), name: 'SocialSignupPage' , meta: {title: 'SignUp'}},
-    {path: '/account/password-reset', component: () => import("@/pages/account/PasswordResetPage.vue"), name: 'PasswordResetPage' , meta: {title: 'PasswordReset'}},
-    {path: '/account/email-confirm', component: () => import("@/pages/account/EmailConfirmPage.vue"), name: 'EmailConfirmPage' , meta: {title: 'EmailConfirmation'}},
+    // redesign: Konto-Seiten im neuen Layout (Logik wie in pages/account/*), eigener Markenkopf statt alter App-Leiste
+    {path: '/account/login', component: () => import("@/pages/redesign/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login', rdOwnHeader: true}},
+    {path: '/account/signup', component: () => import("@/pages/redesign/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp', rdOwnHeader: true}},
+    {path: '/account/social-signup/', component: () => import("@/pages/redesign/account/SocialSignupPage.vue"), name: 'SocialSignupPage' , meta: {title: 'SignUp', rdOwnHeader: true}},
+    {path: '/account/password-reset', component: () => import("@/pages/redesign/account/PasswordResetPage.vue"), name: 'PasswordResetPage' , meta: {title: 'PasswordReset', rdOwnHeader: true}},
+    {path: '/account/email-confirm', component: () => import("@/pages/redesign/account/EmailConfirmPage.vue"), name: 'EmailConfirmPage' , meta: {title: 'EmailConfirmation', rdOwnHeader: true}},
 
     {path: '/search', redirect: {name: 'StartPage'}},
     {path: '/test', component: () => import("@/pages/TestPage.vue"), name: 'view_test'},
