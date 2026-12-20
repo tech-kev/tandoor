@@ -26,7 +26,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 7 | Wochenplan | ✅ |
 | 8 | Rezept-Editor + Import | ✅ |
 | 9 | Bücher, Vorrat, Einstellungen | ✅ |
-| 10 | Login, Datenbank-Listen und Editoren | ⏳ |
+| 10 | Login, Datenbank-Listen und Editoren | ✅ |
 | 11 | Feinschliff (Zustände, a11y, Druck, Lighthouse) | ⏳ |
 
 ## Abweichungen vom Design / Plan
@@ -84,6 +84,15 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - „Importieren und im Editor öffnen“ ersetzt die Checkbox „Danach bearbeiten“; „Zurücksetzen“ setzt nur den Zustand zurück statt die Seite neu zu laden.
   - „Aus Zwischenablage“ erscheint nur in sicherem Kontext (`navigator.clipboard.readText`).
   - `?url=`, `?text=`, `?bookmarklet_import=` funktionieren wie bisher.
+- Login und Konto (`pages/redesign/account/`):
+  - Neue Dateien mit kopierter Logik statt Umbau von `pages/account/*`: Upstream-Änderungen an der Login-Logik müssen dort von Hand nachgezogen werden.
+  - „Angemeldet bleiben“ fehlt (allauth-Login kennt kein `remember`-Feld). Feld heißt „Benutzername“ statt „Benutzername oder E-Mail“, weil es als `username` geschickt wird.
+  - Die alte App-Leiste für Unangemeldete entfällt auf Seiten mit `rdOwnHeader` (auch Share-Link-Ansicht).
+- Datenbank (`DatabaseOverviewPage.vue`, `DatabaseListPage.vue`, `components/redesign/database/`):
+  - Zähler in der Seitenleiste nur beim aktiven Modell (sonst ~30 zusätzliche API-Aufrufe).
+  - „Als vorrätig markieren“/„Kategorie setzen“ stecken im bestehenden Dialog „Massenbearbeitung“.
+  - Modell-Editoren bekommen eine neue Hülle (`RdModelEditorShell`) nur, wenn eine Redesign-Seite sie per `provide` anfordert; Rezept-Editor, Wochenplan-Editor und Einstellungen bleiben unberührt. Der Lebensmittel-Editor ist nur neu eingekleidet (Reiter statt Schalterkarte, „Verwendet in N Rezepten“ fehlt).
+  - `/edit/:model/:id` bekommt per `router.beforeEach` eigenen Kopf und keine Tab-Leiste. Die Upstream-Eigenheit `location.reload()` nach dem Anlegen in `ModelEditPage` bleibt.
 - Feinschliff:
   - Vuetify-Buttons und -Tabs global ohne Versalien/Sperrung, damit alte Seiten zur neuen Typo passen.
   - Rezeptansicht zeigt bei 404/403 einen Fehlerzustand mit „Zurück“/„Zu den Rezepten“ (bzw. „Anmelden“ ohne Login) statt endlosem Skeleton.
@@ -777,6 +786,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 
 ### 11. Login und Konto (`/account/*`)
 
+> ✅ Umgesetzt (`pages/redesign/account/`, `pages/redesign/Database*Page.vue`, `components/redesign/database/`): alle Punkte erreichbar, siehe Abweichungen oben.
+
 - [ ] Anmeldung:
   - Benutzername und Passwort (Enter meldet an), Fehlermeldungen pro Feld und allgemein
   - Social-Login-Buttons pro Anbieter (allauth-Redirect per POST-Formular mit CSRF)
@@ -797,6 +808,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 12. Datenbank
+
+> ✅ Umgesetzt (`pages/redesign/account/`, `pages/redesign/Database*Page.vue`, `components/redesign/database/`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 **Übersicht (`/database`)**
 - [ ] Karten (verlinkt auf `/list/<Model>`), gruppiert:
