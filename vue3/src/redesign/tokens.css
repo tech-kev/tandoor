@@ -127,3 +127,7 @@
 .v-application.v-theme--light a:not([class]), .v-application.v-theme--dark a:not([class]) { color: var(--accent-ink); }
 .v-application.v-theme--light a:not([class]):hover, .v-application.v-theme--dark a:not([class]):hover { color: var(--accent-ink); opacity: .85; }
 .v-application.v-theme--dark .markdown-body a { color: var(--accent-ink) !important; }
+
+/* Vuetify-Buttons: keine Versalien/Sperrung (Default-Klasse `text-none` greift nicht, wenn ein Button eine eigene class hat) */
+.v-application .v-btn, .v-overlay-container .v-btn { text-transform: none; letter-spacing: normal; }
+.v-application .v-tab, .v-overlay-container .v-tab { text-transform: none; letter-spacing: normal; }
