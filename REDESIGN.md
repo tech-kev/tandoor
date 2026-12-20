@@ -155,6 +155,8 @@ cd vue3 && yarn install --frozen-lockfile && yarn build && cd ..
 docker build -t tandoor-redesign .
 ```
 
+Getestet am 20.12.2026 (Stand `93be6cc`): Build erfolgreich (Image 1,7 GB). Der Container startet mit SQLite, liefert das neue Frontend aus, Ersteinrichtung → Anmeldung → Willkommen-Assistent funktioniert.
+
 Achtung bei lokalem Build im Arbeitsordner: `.dockerignore` schließt `.venv/` und lokale Testdaten nicht aus, sie landen sonst im Image. Sauberer ist ein frischer Klon des Branches plus kopiertes `cookbook/static/vue3/`.
 
 ### Upstream-Updates mergen
