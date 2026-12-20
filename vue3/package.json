@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@types/luxon": "^3.7.6",
     "@types/sortablejs": "^1.15.9",
     "@vueform/multiselect": "^2.6.11",

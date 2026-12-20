@@ -1,5 +1,8 @@
 import {ShoppingList, Supermarket} from "@/openapi";
 
+/** Darstellung pro Gerät: dem System folgen oder hell/dunkel erzwingen */
+export type ThemeMode = 'system' | 'light' | 'dark'
+
 export type DeviceSettings = {
     shopping_show_checked_entries: boolean
     shopping_show_delayed_entries: boolean
@@ -28,4 +31,7 @@ export type DeviceSettings = {
 
     general_tableItemsPerPage: number
     general_closedHelpAlerts: String[]
+
+    /** fehlt der Wert, gilt userSettings.theme als Fallback (siehe UserPreferenceStore.themeMode) */
+    theme_mode?: ThemeMode
 }

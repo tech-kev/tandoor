@@ -1,10 +1,10 @@
 import {acceptHMRUpdate, defineStore} from 'pinia'
-import {useStorage} from "@vueuse/core";
+import {usePreferredDark, useStorage} from "@vueuse/core";
 import {ErrorMessageType, PreparedMessage, useMessageStore} from "@/stores/MessageStore";
 import {ApiApi, ServerSettings, Space, Unit, UserPreference, UserSpace} from "@/openapi";
 import {ShoppingGroupingOptions} from "@/types/Shopping";
-import {computed, ComputedRef, ref} from "vue";
-import {DeviceSettings} from "@/types/settings";
+import {computed, ComputedRef, ref, watch} from "vue";
+import {DeviceSettings, ThemeMode} from "@/types/settings";
 import {useTheme} from "vuetify";
 import {useRouter} from "vue-router";
 import {useRouteQuery} from "@vueuse/router";
@@ -258,15 +258,34 @@ export const useUserPreferenceStore = defineStore('user_preference_store', () =>
     }
 
     /**
+     * system color scheme (reactive, follows prefers-color-scheme changes)
+     */
+    const systemPrefersDark = usePreferredDark()
+
+    /**
+     * effective theme mode of this device: device setting, falls back to the (legacy) user setting if not set
+     */
+    const themeMode = computed<ThemeMode>({
+        get: () => deviceSettings.value.theme_mode ?? (userSettings.value.theme == 'TANDOOR_DARK' ? 'dark' : 'system'),
+        set: (mode: ThemeMode) => {
+            deviceSettings.value.theme_mode = mode
+        }
+    })
+
+    /**
      * applies user settings regarding themes/styling
+     * print mode is always light, otherwise device theme mode (system/light/dark)
      */
     function updateTheme() {
-        if (userSettings.value.theme == 'TANDOOR_DARK' && !isPrintMode.value) {
-            theme.change('dark')
-        } else {
-            theme.change('light')
+        let dark = false
+        if (!isPrintMode.value) {
+            dark = themeMode.value == 'dark' || (themeMode.value == 'system' && systemPrefersDark.value)
         }
+        theme.change(dark ? 'dark' : 'light')
     }
+
+    // apply theme changes immediately (setting changed, system scheme changed, print mode toggled)
+    watch([themeMode, systemPrefersDark, isPrintMode], () => updateTheme())
 
     function init() {
         const promises = [] as Promise<any>[]
@@ -293,6 +312,7 @@ export const useUserPreferenceStore = defineStore('user_preference_store', () =>
         activeUserSpace,
         isAuthenticated,
         isPrintMode,
+        themeMode,
         initCompleted,
         defaultUnitObj,
         loadUserSettings,

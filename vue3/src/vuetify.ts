@@ -1,5 +1,11 @@
 import '@fortawesome/fontawesome-free/css/all.css'
 import 'vuetify/styles'
+// Redesign: Schrift, Farb-Tokens und Theme
+import '@fontsource/plus-jakarta-sans/400.css'
+import '@fontsource/plus-jakarta-sans/500.css'
+import '@fontsource/plus-jakarta-sans/700.css'
+import '@/redesign/tokens.css'
+import {redesignDefaults, tandoorDark, tandoorLight} from '@/redesign/theme'
 import {aliases, fa} from 'vuetify/iconsets/fa'
 
 // Composables
@@ -27,17 +33,21 @@ export default createVuetify({
         //     displayFormat: (date: Date) => DateTime.fromJSDate(date).toLocaleString()
         // },
         // always use color for switches to properly see if enabled or not
-        VSwitch: {
-            color: 'primary'
-        },
+        VSwitch: redesignDefaults.VSwitch,
         // globally set the correct decimal seperator
         // VNumberInput: {
         //     decimalSeparator: 0.1.toLocaleString().replace(/\d/g, '')
         // }
         // chips use the close icon defined as delete in the aliases but trash can does not look good
         VChip: {
+            ...redesignDefaults.VChip,
             closeIcon: 'fa-solid fa-circle-xmark'
-        }
+        },
+        VBtn: redesignDefaults.VBtn,
+        VCard: redesignDefaults.VCard,
+        VTextField: redesignDefaults.VTextField,
+        VSelect: redesignDefaults.VSelect,
+        VBottomNavigation: redesignDefaults.VBottomNavigation,
     },
     locale: {
         locale: 'en',
@@ -47,45 +57,8 @@ export default createVuetify({
     theme: {
         defaultTheme: 'light',
         themes: {
-            light: {
-                colors: {
-                    background: '#f5efea',
-                    tandoor: '#ddbf86',
-                    primary: '#b98766',
-                    secondary: '#b55e4f',
-                    success: '#82aa8b',
-                    info: '#385f84',
-                    warning: '#eaaa21',
-                    error: '#a7240e',
-
-                    save: '#82aa8b',
-                    create: '#82aa8b',
-                    edit: '#385f84',
-                    delete: '#a7240e',
-                    cancel: '#eaaa21',
-
-                    recipeImagePlaceholderBg: '#ffffff',
-                },
-            },
-            dark: {
-                colors: {
-                    tandoor: '#ddbf86',
-                    primary: '#b98766',
-                    secondary: '#b55e4f',
-                    success: '#82aa8b',
-                    info: '#385f84',
-                    warning: '#eaaa21',
-                    error: '#a7240e',
-
-                    save: '#82aa8b',
-                    create: '#82aa8b',
-                    edit: '#385f84',
-                    delete: '#a7240e',
-                    cancel: '#eaaa21',
-
-                    recipeImagePlaceholderBg: '#212121',
-                },
-            },
+            light: tandoorLight,
+            dark: tandoorDark,
         },
     },
     icons: {
