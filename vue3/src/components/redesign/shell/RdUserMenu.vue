@@ -13,8 +13,8 @@
 
                 <!-- former navigation drawer entries that are not part of the main navigation -->
                 <component :is="item.component" :="item" :key="item.title" v-for="item in moreNavigation"></component>
-                <!-- page specific entries (e.g. meal plan tools) -->
-                <navigation-drawer-context-menu></navigation-drawer-context-menu>
+                <!-- page specific tools (auto planner, iCal, meal plan device settings) live in the meal plan page's own menu:
+                     dialogs inside this closing menu would be unmounted on click -->
                 <v-divider class="my-1"></v-divider>
 
                 <component :is="item.component" :="item" :key="item.title" v-for="item in useNavigation().getUserNavigation()"></component>
@@ -34,7 +34,6 @@ import {useRouter} from "vue-router";
 import {useUserPreferenceStore} from "@/stores/UserPreferenceStore";
 import {useNavigation} from "@/composables/useNavigation";
 import MenuUserInfo from "@/components/display/MenuUserInfo.vue";
-import NavigationDrawerContextMenu from "@/components/display/NavigationDrawerContextMenu.vue";
 import HelpDialog from "@/components/dialogs/HelpDialog.vue";
 import {AuthenticationCurrentSessionApi} from "@/authapi";
 

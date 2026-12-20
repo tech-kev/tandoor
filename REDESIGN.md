@@ -23,7 +23,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 4 | Kochmodus (neue Route) | ⏳ |
 | 5 | Start + Suche | ⏳ |
 | 6 | Einkaufsliste | ✅ |
-| 7 | Wochenplan | ⏳ |
+| 7 | Wochenplan | ✅ |
 | 8 | Rezept-Editor + Import | ⏳ |
 | 9 | Bücher, Vorrat, Einstellungen | ✅ |
 | 10 | Login, Datenbank-Listen und Editoren | ⏳ |
@@ -36,7 +36,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 - Shell: Die Navigationsfarbe (`navBgColor` aus Benutzer- bzw. Space-Einstellungen) wird im neuen Header nicht mehr angewendet, der Header nutzt die Theme-Fläche. Die Einstellung bleibt erhalten und wirkt wieder, falls der alte Header zurückkommt. „Logo anzeigen“, Space-Logo und „Navigation fixieren“ funktionieren weiter.
 - Shell: Navigationstexte nutzen eigene Schlüssel mit dem Wortlaut des Designs („Wochenplan“, „Bücher“, „Suche“) statt der Upstream-Texte („Speiseplan“, „Kochbücher“, „Suchen“). Andere Sprachen fallen dort auf Englisch zurück, bis Übersetzungen ergänzt sind.
 - Shell mobil: Seiten, die noch nicht umgebaut sind, behalten eine schlanke Kopfzeile (Logo, Suche, +, Avatar). Umgebaute Seiten mit eigenem Kopf setzen `meta.rdOwnHeader`, der Kochmodus `meta.rdFullscreen`.
-- Shell: Alles aus Drawer, Bottom-Sheet und altem Avatar-Menü (Import, Vorrat, Bücher, Datenbank, Einstellungen, Hilfe, Admin, Space-Wechsel, Plugins, Wochenplan-Werkzeuge, Version, Abmelden) liegt im Avatar-Menü. Auto-Planer und iCal sind damit jetzt auch mobil erreichbar.
+- Shell: Alles aus Drawer, Bottom-Sheet und altem Avatar-Menü (Import, Vorrat, Bücher, Datenbank, Einstellungen, Hilfe, Admin, Space-Wechsel, Plugins, Version, Abmelden) liegt im Avatar-Menü. Die Wochenplan-Werkzeuge (Auto-Planer, iCal, Geräte-Einstellungen) liegen im „Mehr“-Menü der Wochenplan-Seite und sind damit jetzt auch mobil erreichbar.
 - Einkaufsliste:
   - Antippen der Zeile hakt ab (Design). Der bisherige Zeilen-Dialog (Kategorie, Listen, später einkaufen, ignorieren …) liegt am ⋮-Button der Zeile.
   - Linkshänder-Einstellung spiegelt die Zeile (⋮ links), statt nur den Abhak-Button zu versetzen.
@@ -44,6 +44,11 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - Supermarkt-Chips: mobil 3, Desktop 4 (Märkte mit Kategorien zuerst), der Rest im Store-Menü (Open Data liefert 51 Märkte).
   - Menge wird immer angezeigt (auch „1 Laugenbrezel“), Mengen unter 1 bleiben erhalten (alte Eingabe machte aus 0,5 immer 1).
   - Behoben: Die klassische Eingabe ohne Autocomplete parst den Text jetzt (vorher `addIngredient()` ohne Argumente). Der Auto-Sync-Listener wird beim Verlassen der Seite entfernt.
+- Wochenplan:
+  - Desktop-Raster: Zeilen = echte Mahlzeittypen (Label-Spalte 120 px), Überschrift 44 px statt 40 px. Drag & Drop zwischen Tagen und Mahlzeittypen (Strg kopiert). Mobil: Bearbeiten-Stift statt Griff, kein Drag & Drop.
+  - Die alte Kalender-Ansicht (Monat/Jahr, Drag & Drop, Geräte-Einstellungen) bleibt über das Segment „Woche | Kalender“ (Desktop) bzw. „Mehr → Kalender-Ansicht“ (mobil) erreichbar, Farben über Token-Overrides (`rd-calendar.css`).
+  - „vorrätig“ fehlt in der Einkaufs-Seitenleiste (Einkaufs-Lebensmittel liefert das Feld nicht). „Zutaten der Woche“ fügt Rezepte einzeln über den bestehenden Dialog hinzu, keine Sammelfunktion.
+  - Der farbige Rand nach Mahlzeittyp bleibt nur in der Kalender-Ansicht.
 - Bücher:
   - Kacheln haben ein kleines ⋯-Menü (Bearbeiten/Löschen), das im Design fehlt. Kachelfarben = Foto-Platzhalter-Töne.
   - Die Tab-Leiste bleibt auch in der Buchansicht, „Rezepte hinzufügen“ sitzt als feste Leiste darüber.
@@ -353,6 +358,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 4. Wochenplan
+
+> ✅ Umgesetzt (`pages/redesign/RdMealPlanPage.vue`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 - [ ] Kalender (vue-simple-calendar) mit Zeitraum Woche/Monat/Jahr, 1–4 Zeiträumen, Wochenstart und Kalenderwochen. Alle diese Einstellungen gelten pro Gerät.
 - [ ] Kopfzeile: angezeigter Zeitraum als Text (ab md), Datumsauswahl, Pfeile für vorigen/nächsten Zeitraum, Button „Heute“.
