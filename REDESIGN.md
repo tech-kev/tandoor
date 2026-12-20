@@ -21,7 +21,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 2 | Shell: Bottom-Nav mobil, Header Desktop | ✅ |
 | 3 | Rezeptansicht mobil + Desktop | ⏳ |
 | 4 | Kochmodus (neue Route) | ⏳ |
-| 5 | Start + Suche | ⏳ |
+| 5 | Start + Suche | ✅ |
 | 6 | Einkaufsliste | ✅ |
 | 7 | Wochenplan | ✅ |
 | 8 | Rezept-Editor + Import | ⏳ |
@@ -44,6 +44,14 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - Supermarkt-Chips: mobil 3, Desktop 4 (Märkte mit Kategorien zuerst), der Rest im Store-Menü (Open Data liefert 51 Märkte).
   - Menge wird immer angezeigt (auch „1 Laugenbrezel“), Mengen unter 1 bleiben erhalten (alte Eingabe machte aus 0,5 immer 1).
   - Behoben: Die klassische Eingabe ohne Autocomplete parst den Text jetzt (vorher `addIngredient()` ohne Argumente). Der Auto-Sync-Listener wird beim Verlassen der Seite entfernt.
+- Start:
+  - Weitere Einträge von heute als Zeilen unter der großen Plan-Karte; „Demnächst“ (nächste 3 Tage) nur auf Desktop. Mobile Seitenränder 24 px wie im Design.
+  - Alle bisherigen Rezeptreihen (Neu, Schlagwort, Zufällig, Erstellt von, Bewertung) bleiben unter „Zuletzt angesehen“, Desktop im 6er-Raster.
+  - Stöbern: „Favoriten“ = Sortierung nach Häufigkeit, „Meine Bücher“ = Bücherseite.
+- Suche:
+  - Mobil ohne Avatar (wie Design). Erweiterte Filter, Sortierung, gespeicherte Suchen, Pro-Seite im Bottom-Sheet (Desktop: Dialog); Ansicht Liste/Karten/Tabelle, Mehrfachauswahl über „Auswählen“.
+  - „Vegetarisch“-Chip erscheint nur, wenn das Schlagwort existiert. „Lange nicht gekocht“ = zuletzt vor > 30 Tagen (nie gekochte schließt die API aus).
+  - Die Ja/Nein-Auswahl der alten Filter bleibt englisch („Yes“/„No“), wie in `SearchPage.vue`.
 - Wochenplan:
   - Desktop-Raster: Zeilen = echte Mahlzeittypen (Label-Spalte 120 px), Überschrift 44 px statt 40 px. Drag & Drop zwischen Tagen und Mahlzeittypen (Strg kopiert). Mobil: Bearbeiten-Stift statt Griff, kein Drag & Drop.
   - Die alte Kalender-Ansicht (Monat/Jahr, Drag & Drop, Geräte-Einstellungen) bleibt über das Segment „Woche | Kalender“ (Desktop) bzw. „Mehr → Kalender-Ansicht“ (mobil) erreichbar, Farben über Token-Overrides (`rd-calendar.css`).
@@ -63,6 +71,8 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 
 ## Offene Fragen
 
+- Suche: „Unter 30 min“ und „★ 4,5+“ filtern teilweise im Browser, weil die API keinen Zeitfilter kennt und `rating_gte` nur ganze Zahlen annimmt (Zeitfilter lädt bis zu 1000 Rezepte). Serverseitig ginge es nur mit Backend-Änderung.
+- Suche/Start: `last_cooked` ist in der Rezeptliste der API immer leer (Annotation heißt anders) und `rating` kommt nur bei Filter/Sortierung nach Bewertung – wirkt wie ein Upstream-Fehler. „gekocht vor …“, Sterne und „12× gekocht“ erscheinen deshalb nur, wenn die Daten da sind.
 - Bücher mit gespeicherter Suche: Die Rezeptzahl in der Übersicht summiert manuelle Einträge und Suchtreffer; Rezepte in beiden zählen doppelt. Exakt ginge nur durch Laden aller Rezepte.
 - Einkaufsliste: Ist der Store schon geladen (Badge der Tab-Leiste), holt die Seite beim Öffnen nur Änderungen (`autoSync`) statt alles neu. Einträge, die ein anderes Gerät gelöscht hat, verschwinden dann erst nach komplettem Neuladen. Die alte Seite lud immer alles neu – zurückstellen, falls das stört.
 
@@ -139,6 +149,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 1. Startseite
+
+> ✅ Umgesetzt (`pages/redesign/RdStartPage.vue`, `RdSearchPage.vue`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 - [ ] Wochenplan-Vorschau für heute bis heute+3 (abschaltbar über `deviceSettings.start_showMealPlan`).
   - Die Spaltenzahl hängt vom Breakpoint ab; man blättert mit Pfeilen.
@@ -304,6 +316,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 3. Suche (erweitert, `/advanced-search`)
+
+> ✅ Umgesetzt (`pages/redesign/RdStartPage.vue`, `RdSearchPage.vue`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 - [ ] Suchfeld mit Debounce; Enter sucht sofort, Löschen setzt zurück. Der Suchbegriff steht in der URL (`?query=`).
 - [ ] Ein Pfeil-Button klappt das Filter-Panel auf. Ein Badge zeigt an, ob Filter aktiv sind.
