@@ -1,6 +1,6 @@
 <template>
-    <v-container>
-        <v-row>
+    <v-container :class="{'pa-0': !isRecipe}">
+        <v-row v-if="isRecipe">
             <v-col>
                 <v-card>
                     <v-card-text class="pt-2 pb-2">
@@ -51,12 +51,13 @@
 
 import {useRouter} from "vue-router";
 import {EditorSupportedModels, getGenericModelFromString} from "@/types/Models";
-import {defineAsyncComponent, onMounted, PropType, ref, shallowRef, watch} from "vue";
+import {defineAsyncComponent, onMounted, PropType, provide, ref, shallowRef, watch} from "vue";
 import {useI18n} from "vue-i18n";
 import {useModelEditorFunctions} from "@/composables/useModelEditorFunctions.ts";
 import {Recipe} from "@/openapi";
 import DeleteConfirmDialog from "@/components/dialogs/DeleteConfirmDialog.vue";
 import {useDisplay} from "vuetify";
+import {RD_EDITOR_SHELL} from "@/components/redesign/database/databaseModels";
 
 const {t} = useI18n()
 const router = useRouter()
@@ -68,6 +69,12 @@ const props = defineProps({
 })
 
 const editorComponent = shallowRef(getGenericModelFromString(props.model, t).model.editorComponent)
+
+// redesign: all editors except the recipe editor (rebuilt separately) get the new editor shell with its own header
+const isRecipe = props.model.toLowerCase() == 'recipe'
+if (!isRecipe) {
+    provide(RD_EDITOR_SHELL, {variant: 'page', onMerged: () => router.go(-1)})
+}
 
 const speedDialOpen = ref(false)
 const modelEditorFunctions = ref<any>(undefined)

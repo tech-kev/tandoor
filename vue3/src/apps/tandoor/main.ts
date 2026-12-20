@@ -90,6 +90,14 @@ const router = createRouter({
     routes,
 })
 
+// redesign: the generic editor page has its own header (and no tab bar on mobile) for all models except the recipe editor
+router.beforeEach((to) => {
+    if (to.name == 'ModelEditPage' && String(to.params.model ?? '').toLowerCase() != 'recipe') {
+        to.meta.rdOwnHeader = true
+        to.meta.rdHideTabBar = true
+    }
+})
+
 // reload the target page when a lazy loaded route chunk is missing (e.g. after a new deployment)
 setupChunkReloadRecovery(router)
 
