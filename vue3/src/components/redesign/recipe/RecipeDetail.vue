@@ -115,7 +115,7 @@
                 <rd-recipe-more :recipe="recipe" :servings="servings"></rd-recipe-more>
             </div>
 
-            <div class="rd-actionbar" :class="{'rd-actionbar--above-nav': isAuthenticated}">
+            <div class="rd-actionbar">
                 <button type="button" class="rd-actionbar__plan rd-focus" v-if="isAuthenticated" :aria-label="$t('rd_AddToMealPlan')" :title="$t('rd_AddToMealPlan')"
                         @click="mealPlanDialog = true">
                     <rd-icon name="calendar" :size="22"></rd-icon>
@@ -774,11 +774,6 @@ function aiConvertRecipe() {
     border-top: 1px solid var(--line);
 }
 
-/* über der Tab-Leiste der Shell (64 px) */
-.rd-actionbar--above-nav {
-    bottom: calc(64px + env(safe-area-inset-bottom));
-    padding-bottom: 12px;
-}
 
 .rd-actionbar__plan {
     width: 56px;

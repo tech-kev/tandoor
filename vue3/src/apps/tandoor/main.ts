@@ -35,11 +35,11 @@ let routes = [
     {path: '/shopping', component: () => import("@/pages/ShoppingListPage.vue"), name: 'ShoppingListPage', meta: {title: 'Shopping_list', rdOwnHeader: true}},
     {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan', rdOwnHeader: true}},
     {path: '/books', component: () => import("@/pages/redesign/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books', rdOwnHeader: true}},
-    {path: '/book/:bookId', component: () => import("@/pages/redesign/BookViewPage.vue"), name: 'BookViewPage', props: true, meta: {title: 'Book', rdOwnHeader: true}},
+    {path: '/book/:bookId', component: () => import("@/pages/redesign/BookViewPage.vue"), name: 'BookViewPage', props: true, meta: {title: 'Book', rdOwnHeader: true, rdHideTabBar: true}},
     {path: '/recipe/import', component: () => import("@/pages/RecipeImportPage.vue"), name: 'RecipeImportPage', meta: {title: 'Import'}},
 
     {path: '/recipe/:id/cook', component: () => import("@/pages/redesign/CookModePage.vue"), name: 'CookModePage', props: true, meta: {title: 'Recipe', rdFullscreen: true}},
-    {path: '/recipe/:id', component: () => import("@/pages/RecipeViewPage.vue"), name: 'RecipeViewPage', props: true, meta: {title: 'Recipe', rdOwnHeader: true}},
+    {path: '/recipe/:id', component: () => import("@/pages/RecipeViewPage.vue"), name: 'RecipeViewPage', props: true, meta: {title: 'Recipe', rdOwnHeader: true, rdHideTabBar: true}},
     {path: '/view/recipe/:id', redirect: {name: 'RecipeViewPage'}}, // old Tandoor v1 url pattern
 
     {path: '/list/:model?', component: () => import("@/pages/ModelListPage.vue"), props: true, name: 'ModelListPage'},
@@ -71,7 +71,7 @@ let settings = {
         {path: 'open-data-import', component: () => import("@/components/settings/OpenDataImportSettings.vue"), name: 'OpenDataImportSettings', meta: {title: 'Settings'}},
         {path: 'export', component: () => import("@/components/settings/ExportDataSettings.vue"), name: 'ExportDataSettings', meta: {title: 'Settings'}},
         {path: 'api', component: () => import("@/components/settings/ApiSettings.vue"), name: 'ApiSettings', meta: {title: 'Settings'}},
-    ], meta: {title: 'Settings', rdOwnHeader: true}
+    ], meta: {title: 'Settings', rdOwnHeader: true, rdHideTabBar: true}
 }
 
 // load plugin routes into routing table

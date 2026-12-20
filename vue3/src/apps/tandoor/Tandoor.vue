@@ -66,10 +66,11 @@ const title = useTitle()
 const router = useRouter()
 const route = useRoute()
 
-// redesign shell: pages can hide the mobile header (meta.rdOwnHeader) or all chrome (meta.rdFullscreen, e.g. cook mode)
+// redesign shell: pages can hide the mobile header (meta.rdOwnHeader), the mobile tab bar (meta.rdHideTabBar, detail pages)
+// or all chrome (meta.rdFullscreen, e.g. cook mode)
 const showRdHeader = computed(() => useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdFullscreen
     && (lgAndUp.value || !route.meta.rdOwnHeader))
-const showRdBottomNav = computed(() => useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdFullscreen && !lgAndUp.value)
+const showRdBottomNav = computed(() => useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdFullscreen && !route.meta.rdHideTabBar && !lgAndUp.value)
 
 onMounted(() => {
     init()

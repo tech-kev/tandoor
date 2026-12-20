@@ -19,8 +19,8 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 |---|---|---|
 | 1 | Setup: Font, Theme, Tokens, Vuetify-Defaults, Darkmode | ✅ |
 | 2 | Shell: Bottom-Nav mobil, Header Desktop | ✅ |
-| 3 | Rezeptansicht mobil + Desktop | ⏳ |
-| 4 | Kochmodus (neue Route) | ⏳ |
+| 3 | Rezeptansicht mobil + Desktop | ✅ |
+| 4 | Kochmodus (neue Route) | ✅ |
 | 5 | Start + Suche | ✅ |
 | 6 | Einkaufsliste | ✅ |
 | 7 | Wochenplan | ✅ |
@@ -35,7 +35,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 - Theme-Segment hat 44 px hohe Buttons statt 40 px (Touch-Ziel).
 - Shell: Die Navigationsfarbe (`navBgColor` aus Benutzer- bzw. Space-Einstellungen) wird im neuen Header nicht mehr angewendet, der Header nutzt die Theme-Fläche. Die Einstellung bleibt erhalten und wirkt wieder, falls der alte Header zurückkommt. „Logo anzeigen“, Space-Logo und „Navigation fixieren“ funktionieren weiter.
 - Shell: Navigationstexte nutzen eigene Schlüssel mit dem Wortlaut des Designs („Wochenplan“, „Bücher“, „Suche“) statt der Upstream-Texte („Speiseplan“, „Kochbücher“, „Suchen“). Andere Sprachen fallen dort auf Englisch zurück, bis Übersetzungen ergänzt sind.
-- Shell mobil: Seiten, die noch nicht umgebaut sind, behalten eine schlanke Kopfzeile (Logo, Suche, +, Avatar). Umgebaute Seiten mit eigenem Kopf setzen `meta.rdOwnHeader`, der Kochmodus `meta.rdFullscreen`.
+- Shell mobil: Seiten, die noch nicht umgebaut sind, behalten eine schlanke Kopfzeile (Logo, Suche, +, Avatar). Umgebaute Seiten mit eigenem Kopf setzen `meta.rdOwnHeader`; Detailseiten ohne Tab-Leiste im Design (Rezept, Buch, Einstellungen, Editor, Import, Lebensmittel) `meta.rdHideTabBar`; der Kochmodus `meta.rdFullscreen`.
 - Shell: Alles aus Drawer, Bottom-Sheet und altem Avatar-Menü (Import, Vorrat, Bücher, Datenbank, Einstellungen, Hilfe, Admin, Space-Wechsel, Plugins, Version, Abmelden) liegt im Avatar-Menü. Die Wochenplan-Werkzeuge (Auto-Planer, iCal, Geräte-Einstellungen) liegen im „Mehr“-Menü der Wochenplan-Seite und sind damit jetzt auch mobil erreichbar.
 - Einkaufsliste:
   - Antippen der Zeile hakt ab (Design). Der bisherige Zeilen-Dialog (Kategorie, Listen, später einkaufen, ignorieren …) liegt am ⋮-Button der Zeile.
@@ -44,6 +44,13 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - Supermarkt-Chips: mobil 3, Desktop 4 (Märkte mit Kategorien zuerst), der Rest im Store-Menü (Open Data liefert 51 Märkte).
   - Menge wird immer angezeigt (auch „1 Laugenbrezel“), Mengen unter 1 bleiben erhalten (alte Eingabe machte aus 0,5 immer 1).
   - Behoben: Die klassische Eingabe ohne Autocomplete parst den Text jetzt (vorher `addIngredient()` ohne Argumente). Der Auto-Sync-Listener wird beim Verlassen der Seite entfernt.
+- Rezeptansicht:
+  - Kein Herz/Favorit (Tandoor hat keine Favoriten-API). Nährwert-Kacheln ohne Balken (kein Bezugswert).
+  - Zusätzlich zum Design: ⋮-Menü pro Zutat (Skalieren, Einkauf, Lebensmittel/Einheit bearbeiten) und Umschalter „Zusammenfassung“ (alte Schrittübersicht). Tippen auf die Portionszahl öffnet den Skalierungsdialog (Durchmesser).
+  - Hero-Buttons auf dem Foto sind in beiden Themes hell (`rgba(255,255,255,.9)`/`#1A1A17`, wie Design). Schlagwort-Chip-Farben nach Reihenfolge (1. Akzent, 2. Grün, Rest neutral).
+  - Druck: eigene, immer helle Variante (`RdRecipePrint.vue`).
+  - `RecipeContextMenu` hat einen optionalen `#activator`-Slot, `AddToShoppingDialog` eine optionale Prop `servings` bekommen.
+- Kochmodus (`/recipe/:id/cook`): immer dunkel (Farben aus `design-tokens.json` → `cookMode`), Swipe/Pfeiltasten, Timer läuft beim Schrittwechsel weiter (Leiste oben), Ton + Vibration am Ende, Unterrezept-Schritte eingereiht, Abschluss mit Bewertung → Kochprotokoll.
 - Start:
   - Weitere Einträge von heute als Zeilen unter der großen Plan-Karte; „Demnächst“ (nächste 3 Tage) nur auf Desktop. Mobile Seitenränder 24 px wie im Design.
   - Alle bisherigen Rezeptreihen (Neu, Schlagwort, Zufällig, Erstellt von, Bewertung) bleiben unter „Zuletzt angesehen“, Desktop im 6er-Raster.
@@ -71,6 +78,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 
 ## Offene Fragen
 
+- Rezept: Testdaten von Rezept 1 haben Rezept-Nährwerte bekommen (Lebensmittelwerte waren leer). „N× gekocht“/„zuletzt gekocht“ werden aus den ersten 100 Kochprotokollen berechnet, weil `recipe.lastCooked` im Detail-Endpunkt leer ist. Der Einkaufs-Dialog lädt seine Daten (bestehendes Verhalten) schon beim Öffnen der Seite.
 - Suche: „Unter 30 min“ und „★ 4,5+“ filtern teilweise im Browser, weil die API keinen Zeitfilter kennt und `rating_gte` nur ganze Zahlen annimmt (Zeitfilter lädt bis zu 1000 Rezepte). Serverseitig ginge es nur mit Backend-Änderung.
 - Suche/Start: `last_cooked` ist in der Rezeptliste der API immer leer (Annotation heißt anders) und `rating` kommt nur bei Filter/Sortierung nach Bewertung – wirkt wie ein Upstream-Fehler. „gekocht vor …“, Sterne und „12× gekocht“ erscheinen deshalb nur, wenn die Daten da sind.
 - Bücher mit gespeicherter Suche: Die Rezeptzahl in der Übersicht summiert manuelle Einträge und Suchtreffer; Rezepte in beiden zählen doppelt. Exakt ginge nur durch Laden aller Rezepte.
@@ -192,6 +200,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 2. Rezeptansicht
+
+> ✅ Umgesetzt (`components/redesign/recipe/RecipeDetail.vue`, Kochmodus `pages/redesign/CookModePage.vue`): alle Punkte erreichbar, siehe Abweichungen oben. Share-Link ohne Anmeldung noch ungetestet.
 
 **Kopfbereich (mobil und Desktop unterschiedlich aufgebaut)**
 - [ ] Bild (fehlt es, erscheint ein Platzhalter) und Name. Mobil wird der Name gekürzt und klappt per Antippen aus.
