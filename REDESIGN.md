@@ -18,7 +18,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | # | Schritt | Status |
 |---|---|---|
 | 1 | Setup: Font, Theme, Tokens, Vuetify-Defaults, Darkmode | ✅ |
-| 2 | Shell: Bottom-Nav mobil, Header Desktop | ⏳ |
+| 2 | Shell: Bottom-Nav mobil, Header Desktop | ✅ |
 | 3 | Rezeptansicht mobil + Desktop | ⏳ |
 | 4 | Kochmodus (neue Route) | ⏳ |
 | 5 | Start + Suche | ⏳ |
@@ -33,6 +33,10 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 
 - `VBtn` bekommt global **kein** `height: 44` (Vorlage `tandoor-theme.ts`): sonst würden alle `size="small"`-Buttons in noch alten Seiten 44 px hoch. Die neuen Komponenten setzen Touch-Ziele selbst.
 - Theme-Segment hat 44 px hohe Buttons statt 40 px (Touch-Ziel).
+- Shell: Die Navigationsfarbe (`navBgColor` aus Benutzer- bzw. Space-Einstellungen) wird im neuen Header nicht mehr angewendet, der Header nutzt die Theme-Fläche. Die Einstellung bleibt erhalten und wirkt wieder, falls der alte Header zurückkommt. „Logo anzeigen“, Space-Logo und „Navigation fixieren“ funktionieren weiter.
+- Shell: Navigationstexte nutzen eigene Schlüssel mit dem Wortlaut des Designs („Wochenplan“, „Bücher“, „Suche“) statt der Upstream-Texte („Speiseplan“, „Kochbücher“, „Suchen“). Andere Sprachen fallen dort auf Englisch zurück, bis Übersetzungen ergänzt sind.
+- Shell mobil: Seiten, die noch nicht umgebaut sind, behalten eine schlanke Kopfzeile (Logo, Suche, +, Avatar). Umgebaute Seiten mit eigenem Kopf setzen `meta.rdOwnHeader`, der Kochmodus `meta.rdFullscreen`.
+- Shell: Alles aus Drawer, Bottom-Sheet und altem Avatar-Menü (Import, Vorrat, Bücher, Datenbank, Einstellungen, Hilfe, Admin, Space-Wechsel, Plugins, Wochenplan-Werkzeuge, Version, Abmelden) liegt im Avatar-Menü. Auto-Planer und iCal sind damit jetzt auch mobil erreichbar.
 - Die Auswahl „Tandoor / Tandoor Dark“ in den Darstellungs-Einstellungen ist durch das Segment System/Hell/Dunkel ersetzt. Das alte Benutzerfeld `theme` bleibt in der Datenbank und dient als Fallback.
 
 ## Offene Fragen

@@ -5,43 +5,8 @@
                 <v-img src="../../assets/brand_logo.svg" width="140px" class="ms-2"></v-img>
             </a>
         </v-app-bar>
-        <v-app-bar :color="useUserPreferenceStore().activeSpace.navBgColor ? useUserPreferenceStore().activeSpace.navBgColor : useUserPreferenceStore().userSettings.navBgColor"
-                   flat density="comfortable" v-if="useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode"
-                   :absolute="!useUserPreferenceStore().userSettings.navSticky"
-                   :scroll-behavior="useUserPreferenceStore().userSettings.navSticky ? 'elevate' : ''">
-            <router-link :to="{ name: 'StartPage', params: {} }">
-                <v-img src="../../assets/brand_logo.svg" width="140px" class="ms-2"
-                       v-if="useUserPreferenceStore().userSettings.navShowLogo && !useUserPreferenceStore().activeSpace.navLogo"></v-img>
-                <v-img :src="useUserPreferenceStore().activeSpace.navLogo.preview" width="140px" class="ms-2"
-                       v-if="useUserPreferenceStore().userSettings.navShowLogo && useUserPreferenceStore().activeSpace.navLogo != undefined"></v-img>
-            </router-link>
-
-            <v-spacer></v-spacer>
-            <global-search-dialog></global-search-dialog>
-            <v-btn icon="$add" class="d-print-none">
-                <v-icon icon="$add" class="fa-fw"></v-icon>
-                <v-menu activator="parent">
-                    <v-list>
-                        <v-list-item prepend-icon="$add" :to="{ name: 'ModelEditPage', params: {model: 'recipe'} }">{{ $t('Create Recipe') }}</v-list-item>
-                        <v-list-item prepend-icon="fa-solid fa-globe" :to="{ name: 'RecipeImportPage', params: {} }">{{ $t('Import Recipe') }}</v-list-item>
-                    </v-list>
-                </v-menu>
-            </v-btn>
-
-            <v-avatar color="primary" class="me-2 cursor-pointer d-print-none">{{ useUserPreferenceStore().userSettings.user.displayName.charAt(0) }}
-                <v-menu activator="parent">
-
-                    <v-list density="compact">
-                        <menu-user-info></menu-user-info>
-                        <v-divider></v-divider>
-
-                        <component :is="item.component" :="item" :key="item.title" v-for="item in useNavigation().getUserNavigation()"></component>
-                        <v-list-item prepend-icon="fa-solid fa-arrow-right-from-bracket" @click="logout()">{{ $t('Logout') }}</v-list-item>
-                    </v-list>
-                </v-menu>
-            </v-avatar>
-
-        </v-app-bar>
+        <!-- redesign: header (desktop always, mobile only on pages without their own header) -->
+        <rd-app-header v-if="showRdHeader"></rd-app-header>
         <v-app-bar color="info"
                    v-if="useUserPreferenceStore().isAuthenticated && useUserPreferenceStore().activeSpace.maxRecipes == 10 && useUserPreferenceStore().serverSettings.hosted">
             <p class="text-center w-100">
@@ -67,51 +32,8 @@
             <router-view></router-view>
         </v-main>
 
-        <!-- completely hide in print mode because setting d-print-node keeps layout -->
-        <v-navigation-drawer v-if="lgAndUp && useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode">
-            <v-list>
-                <menu-user-info></menu-user-info>
-                <v-divider></v-divider>
-                <component :is="item.component" :="item" :key="item.title" v-for="item in useNavigation().getNavigationDrawer()"></component>
-
-                <navigation-drawer-context-menu></navigation-drawer-context-menu>
-            </v-list>
-
-            <template #append>
-                <v-list nav>
-                    <v-list-item prepend-icon="fas fa-sliders" :title="$t('Settings')" :to="{ name: 'SettingsPage', params: {} }"></v-list-item>
-                    <v-list-item prepend-icon="fa-solid fa-heart" link>
-                        Tandoor {{ useUserPreferenceStore().serverSettings.version }}
-                        <help-dialog></help-dialog>
-                    </v-list-item>
-                </v-list>
-            </template>
-
-        </v-navigation-drawer>
-
-        <v-bottom-navigation grow v-if="useUserPreferenceStore().isAuthenticated && !lgAndUp && !useUserPreferenceStore().isPrintMode">
-            <v-btn value="recent" :to="{ name: 'StartPage', params: {} }">
-                <v-icon icon="fa-fw fas fa-book "/>
-            </v-btn>
-
-            <v-btn value="favorites" to="/mealplan">
-                <v-icon icon="fa-fw fas fa-calendar-alt"></v-icon>
-            </v-btn>
-
-            <v-btn value="nearby" to="/shopping">
-                <v-icon icon="fa-fw fas fa-shopping-cart"></v-icon>
-            </v-btn>
-
-            <v-btn value="nearby">
-                <v-icon icon="fa-fw fas fa-bars"></v-icon>
-                <v-bottom-sheet activator="parent" close-on-content-click>
-                    <v-list nav>
-                        <menu-user-info></menu-user-info>
-                        <component :is="item.component" :="item" :key="item.title" v-for="item in useNavigation().getBottomNavigation()"></component>
-                    </v-list>
-                </v-bottom-sheet>
-            </v-btn>
-        </v-bottom-navigation>
+        <!-- redesign: mobile tab bar, completely hidden in print mode because d-print-none keeps the layout -->
+        <rd-bottom-nav v-if="showRdBottomNav"></rd-bottom-nav>
 
         <v-snackbar-queued
             :vertical="true"
@@ -123,21 +45,17 @@
 </template>
 
 <script lang="ts" setup>
-import GlobalSearchDialog from "@/components/inputs/GlobalSearchDialog.vue"
-
 import {useDisplay, useLocale} from "vuetify"
 import {toVuetifyLocale} from "@/vuetify"
 import VSnackbarQueued from "@/components/display/VSnackbarQueued.vue";
 import {useUserPreferenceStore} from "@/stores/UserPreferenceStore";
-import NavigationDrawerContextMenu from "@/components/display/NavigationDrawerContextMenu.vue";
-import {nextTick, onMounted} from "vue";
+import {computed, nextTick, onMounted} from "vue";
 import {isSpaceAboveLimit} from "@/utils/logic_utils";
 import {useTitle} from "@vueuse/core";
-import HelpDialog from "@/components/dialogs/HelpDialog.vue";
-import {useNavigation} from "@/composables/useNavigation.ts";
-import {useRouter} from "vue-router";
+import {useRoute, useRouter} from "vue-router";
 import {useI18n} from "vue-i18n";
-import MenuUserInfo from "@/components/display/MenuUserInfo.vue";
+import RdAppHeader from "@/components/redesign/shell/RdAppHeader.vue";
+import RdBottomNav from "@/components/redesign/shell/RdBottomNav.vue";
 import {AuthenticationCurrentSessionApi} from "@/authapi";
 import {ErrorMessageType, useMessageStore} from "@/stores/MessageStore.ts";
 
@@ -146,6 +64,12 @@ const {t} = useI18n()
 
 const title = useTitle()
 const router = useRouter()
+const route = useRoute()
+
+// redesign shell: pages can hide the mobile header (meta.rdOwnHeader) or all chrome (meta.rdFullscreen, e.g. cook mode)
+const showRdHeader = computed(() => useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdFullscreen
+    && (lgAndUp.value || !route.meta.rdOwnHeader))
+const showRdBottomNav = computed(() => useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && !route.meta.rdFullscreen && !lgAndUp.value)
 
 onMounted(() => {
     init()

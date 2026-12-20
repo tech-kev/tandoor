@@ -122,3 +122,8 @@
 .rd-num { font-variant-numeric: tabular-nums; }
 .rd-scroll-x { display: flex; overflow-x: auto; scrollbar-width: none; }
 .rd-scroll-x::-webkit-scrollbar { display: none; }
+
+/* alte Link-Farben aus Tandoor.vue (#b98766) auf Tokens umbiegen, ohne die Datei zu ändern (höhere Spezifität) */
+.v-application.v-theme--light a:not([class]), .v-application.v-theme--dark a:not([class]) { color: var(--accent-ink); }
+.v-application.v-theme--light a:not([class]):hover, .v-application.v-theme--dark a:not([class]):hover { color: var(--accent-ink); opacity: .85; }
+.v-application.v-theme--dark .markdown-body a { color: var(--accent-ink) !important; }

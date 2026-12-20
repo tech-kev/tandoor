@@ -1,5 +1,5 @@
 <template>
-    <slot name="activator" >
+    <slot name="activator" :open="() => { dialog = true }">
         <v-btn @click="dialog = true" variant="plain" icon="fa-solid fa-search" class="mr-1 fa-fw d-print-none" v-if="mobile"></v-btn>
         <v-btn @click="dialog = true" variant="plain" class="d-print-none"  v-else>
             <v-icon icon="fa-solid fa-search" class="mr-1 fa-fw"></v-icon>
@@ -163,7 +163,7 @@ function handleKeydown(e: KeyboardEvent) {
             goToSelectedRecipe(selectedResult.value)
         }
     } else {
-        if (e.key == 'k' && e.ctrlKey) {
+        if (e.key == 'k' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
             dialog.value = true
         }
