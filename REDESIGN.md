@@ -22,7 +22,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 3 | Rezeptansicht mobil + Desktop | ⏳ |
 | 4 | Kochmodus (neue Route) | ⏳ |
 | 5 | Start + Suche | ⏳ |
-| 6 | Einkaufsliste | ⏳ |
+| 6 | Einkaufsliste | ✅ |
 | 7 | Wochenplan | ⏳ |
 | 8 | Rezept-Editor + Import | ⏳ |
 | 9 | Bücher, Vorrat, Einstellungen | ⏳ |
@@ -37,11 +37,18 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 - Shell: Navigationstexte nutzen eigene Schlüssel mit dem Wortlaut des Designs („Wochenplan“, „Bücher“, „Suche“) statt der Upstream-Texte („Speiseplan“, „Kochbücher“, „Suchen“). Andere Sprachen fallen dort auf Englisch zurück, bis Übersetzungen ergänzt sind.
 - Shell mobil: Seiten, die noch nicht umgebaut sind, behalten eine schlanke Kopfzeile (Logo, Suche, +, Avatar). Umgebaute Seiten mit eigenem Kopf setzen `meta.rdOwnHeader`, der Kochmodus `meta.rdFullscreen`.
 - Shell: Alles aus Drawer, Bottom-Sheet und altem Avatar-Menü (Import, Vorrat, Bücher, Datenbank, Einstellungen, Hilfe, Admin, Space-Wechsel, Plugins, Wochenplan-Werkzeuge, Version, Abmelden) liegt im Avatar-Menü. Auto-Planer und iCal sind damit jetzt auch mobil erreichbar.
+- Einkaufsliste:
+  - Antippen der Zeile hakt ab (Design). Der bisherige Zeilen-Dialog (Kategorie, Listen, später einkaufen, ignorieren …) liegt am ⋮-Button der Zeile.
+  - Linkshänder-Einstellung spiegelt die Zeile (⋮ links), statt nur den Abhak-Button zu versetzen.
+  - Mobil keine Reiter mehr: Rezepte und Supermarkt-Editor über das ⋯-Menü, Desktop in der Seitenleiste.
+  - Supermarkt-Chips: mobil 3, Desktop 4 (Märkte mit Kategorien zuerst), der Rest im Store-Menü (Open Data liefert 51 Märkte).
+  - Menge wird immer angezeigt (auch „1 Laugenbrezel“), Mengen unter 1 bleiben erhalten (alte Eingabe machte aus 0,5 immer 1).
+  - Behoben: Die klassische Eingabe ohne Autocomplete parst den Text jetzt (vorher `addIngredient()` ohne Argumente). Der Auto-Sync-Listener wird beim Verlassen der Seite entfernt.
 - Die Auswahl „Tandoor / Tandoor Dark“ in den Darstellungs-Einstellungen ist durch das Segment System/Hell/Dunkel ersetzt. Das alte Benutzerfeld `theme` bleibt in der Datenbank und dient als Fallback.
 
 ## Offene Fragen
 
-_(noch keine)_
+- Einkaufsliste: Ist der Store schon geladen (Badge der Tab-Leiste), holt die Seite beim Öffnen nur Änderungen (`autoSync`) statt alles neu. Einträge, die ein anderes Gerät gelöscht hat, verschwinden dann erst nach komplettem Neuladen. Die alte Seite lud immer alles neu – zurückstellen, falls das stört.
 
 ## Entwicklung
 
@@ -379,6 +386,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 5. Einkaufsliste
+
+> ✅ Umgesetzt (`pages/redesign/ShoppingPage.vue`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 **Reiter**
 - [ ] „Einkaufsliste“ (Anzahl Lebensmittel, Spinner während der Synchronisierung), „Rezepte“ (Anzahl), „‹gewählter Supermarkt›“ (nur wenn einer gewählt ist).
