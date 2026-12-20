@@ -48,4 +48,748 @@ _(noch keine)_
 
 ## Bestandsaufnahme (Funktionen der alten Seiten)
 
-_(folgt)_
+Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktion in der neuen Oberfläche erreichbar ist.
+
+### 0. Shell (Rahmen, Navigation, Menüs)
+
+**Obere Leiste (nur angemeldet, nicht im Druckmodus)**
+- [ ] Logo führt zur Startseite. Statt des Tandoor-Logos kann ein eigenes Space-Logo erscheinen (`activeSpace.navLogo`). Ob es angezeigt wird, steuert `navShowLogo`.
+- [ ] Die Farbe der Leiste kommt zuerst aus dem Space (`navBgColor`), sonst aus den Nutzereinstellungen.
+- [ ] Die Leiste ist entweder fixiert (`navSticky`, mit Schatten beim Scrollen) oder scrollt mit.
+- [ ] Button „Suche“ öffnet die globale Suche. Auf dem Desktop steht das Kürzel Strg+K dabei.
+- [ ] Ein „+“-Menü bietet „Rezept erstellen“ (`/edit/recipe`) und „Rezept importieren“.
+- [ ] Ein Avatar mit dem Anfangsbuchstaben öffnet das Benutzermenü:
+  - Benutzerinfo: Name, aktiver Space und Haushalt. Klickt man auf „Kein Haushalt“, öffnet sich die UserSpace-Liste.
+  - Einstellungen
+  - Hilfe (`/help`)
+  - Admin (Django-Admin, nur für Superuser)
+  - Space-Wechsel: nur bei mehr als einem Space; der aktive Space ist markiert
+  - Einträge aus Plugins
+  - Abmelden
+
+**Banner**
+- [ ] Hinweis auf die gehostete Gratisversion (`maxRecipes == 10` und gehostet) mit Button „Jetzt upgraden“.
+- [ ] Warnung, wenn das Space-Limit überschritten ist, mit Link zu den Space-Einstellungen.
+- [ ] Space-Nachricht (`activeSpace.message`) als Info-Leiste.
+- [ ] Nicht angemeldet: eine schlichte Leiste mit Tandoor-Logo, das auf tandoor.dev verlinkt.
+
+**Seitenleiste (nur ab Breakpoint lg)**
+- [ ] Benutzerinfo.
+- [ ] Einträge: Start, Suche, Wochenplan, Einkauf, Import, Vorrat, Bücher, Datenbank, dazu Plugin-Einträge.
+- [ ] Kontextabhängig auf der Wochenplan-Seite: Auto-Planer-Dialog, Kalender-Dialog (iCal) und die Geräte-Einstellungen des Wochenplans.
+- [ ] Unten: Einstellungen und „Tandoor ‹Version›“ (öffnet den Hilfe-Dialog mit Themen-Seitenleiste).
+
+**Mobile Navigation unten (unter lg)**
+- [ ] Buttons: Start, Wochenplan, Einkauf, Menü.
+- [ ] Das Menü ist ein Bottom-Sheet mit Benutzerinfo, Einstellungen, Import, Datenbank, Suche, Vorrat, Bücher und Plugin-Einträgen.
+- [ ] **Lücke:** Auto-Planer und iCal-Kalender sind mobil nicht erreichbar, weil es sie nur in der Seitenleiste gibt.
+
+**Globale Suche (Dialog)**
+- [ ] Öffnen per Button oder Strg+K. Mobil läuft sie im Vollbild.
+- [ ] Ohne Eingabe: „Alle Rezepte“ und die ersten 5 Rezepte.
+- [ ] Mit Eingabe:
+  - Treffer aus der lokal geladenen Rezept-Flatlist (bis zu 10)
+  - Bei weniger als 3 Treffern zusätzlich Server-Treffer (verzögert per Debounce)
+  - Zuletzt ein Eintrag „In erweiterter Suche suchen“
+- [ ] Tastatur: Pfeil hoch/runter, Enter zum Öffnen, Esc zum Schließen. Treffer zeigen ein Bild oder einen Buchstaben-Avatar.
+- [ ] Buttons „Erweitert“ (Suchseite) und „Schließen“.
+
+**Sonstiges**
+- [ ] Globale Snackbar-Meldungen über `VSnackbarQueued` und den MessageStore.
+- [ ] Automatische Weiterleitungen: zur Willkommensseite, wenn das Space-Setup fehlt; zur Haushalt-Einrichtung, wenn der Haushalt fehlt; von der Login-Seite zum Start, wenn man schon angemeldet ist.
+- [ ] Der Seitentitel kommt aus der Route.
+- [ ] Die Vuetify-Sprache wird aus `<html lang>` übernommen.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `apps/tandoor/Tandoor.vue`: `logout()` ruft `AuthenticationCurrentSessionApi.allauthClientV1AuthSessionDelete` auf; `init()` ruft `useUserPreferenceStore().init()` auf.
+- `composables/useNavigation.ts`: `getNavigationDrawer()`, `getBottomNavigation()`, `getUserNavigation()`. Plugins hängen sich über `TANDOOR_PLUGINS` ein.
+- Space-Wechsel: `useUserPreferenceStore().switchSpace(space)`.
+- Banner-Logik: `isSpaceAboveLimit()` in `utils/logic_utils`.
+- Globale Suche: `ApiApi.apiRecipeFlatList()` und `apiRecipeList({query})`, verzögert über `useDebouncedSearch`.
+- Hilfe: `dialogs/HelpDialog.vue` und `display/HelpView.vue`.
+- Routen: `apps/tandoor/main.ts`.
+
+---
+
+### 1. Startseite
+
+- [ ] Wochenplan-Vorschau für heute bis heute+3 (abschaltbar über `deviceSettings.start_showMealPlan`).
+  - Die Spaltenzahl hängt vom Breakpoint ab; man blättert mit Pfeilen.
+  - Klick auf einen Eintrag mit Rezept öffnet die Rezeptansicht mit `?servings=` aus dem Plan.
+  - Bei Einträgen ohne Rezept öffnet ein Klick den Editor.
+  - Jeder Eintrag hat ein Menü mit „Bearbeiten“.
+  - Pro Tag gibt es einen „+“-Button für einen neuen Plan mit diesem Datum.
+- [ ] Ohne Rezepte (Anzahl 0) erscheinen zwei Karten: „Erstes Rezept erstellen“ und „Erstes Rezept importieren“.
+- [ ] Rezeptreihen, welche erscheinen, hängt von der Rezeptanzahl ab:
+
+  | Reihe | Bedingung |
+  |---|---|
+  | Zuletzt angesehen | > 10 Rezepte |
+  | Neu (14 Tage) | > 10 |
+  | Zufälliges Schlagwort | > 10 |
+  | Zufällig | > 0 |
+  | Erstellt von (zufälliger Nutzer) | > 10 |
+  | Bewertung ≥ 4 | > 10 |
+  | zweites Schlagwort, zweites Zufällig | > 25 |
+
+- [ ] Jede Reihe hat einen Titel „Mehr >“, der die Suchseite mit passenden Filtern öffnet.
+- [ ] Reihen blättern horizontal (`v-window` mit Pfeilen); beim Laden erscheinen Skeletons.
+- [ ] Jede Rezeptkarte zeigt:
+  - Bild und Name (Link zum Rezept)
+  - Kontextmenü (siehe Abschnitt 2)
+  - Bis zu 3 Schlagwörter (klickbar, führen in die Suche)
+  - Abzeichen „privat“ und „extern“
+  - Gesamtzeit (Arbeits- plus Wartezeit)
+- [ ] Großer Button „Rezepte ansehen“ führt zur Suche.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/StartPage.vue`: Rezeptanzahl über `apiRecipeList({pageSize:1}).count`.
+- `display/HorizontalMealPlanWindow.vue`: `useMealPlanStore().refreshFromAPI(now, now+7)`.
+- `display/HorizontalRecipeWindow.vue`: `loadRecipes()` mit den Modi `numRecent`, `random`, `_new`, `rating`, `apiKeywordList({random})`, `apiUserList`; `openSearch()` öffnet die Suche mit Query-Parametern.
+- Spaltenzahl: `homePageCols()` in `utils/breakpoint_utils`.
+- `display/RecipeCard.vue`: Prop `servings` und `linkTarget`.
+- `display/KeywordsBar.vue`: Chips verlinken auf `SearchPage?keywords=`.
+
+---
+
+### 2. Rezeptansicht
+
+**Kopfbereich (mobil und Desktop unterschiedlich aufgebaut)**
+- [ ] Bild (fehlt es, erscheint ein Platzhalter) und Name. Mobil wird der Name gekürzt und klappt per Antippen aus.
+- [ ] Kontextmenü (nur angemeldet), siehe unten.
+- [ ] Schlagwort-Chips führen in die Suche.
+- [ ] Abzeichen „privat“ mit der Liste der Nutzer, mit denen geteilt wurde.
+- [ ] Sternebewertung, nur lesend (mobil in halben Sternen).
+- [ ] Beschreibung. Auf dem Desktop zusätzlich „erstellt von X (Datum)“.
+- [ ] Kennzahlen: Arbeitszeit, Wartezeit, Portionen (oder `servingsText`). Klick auf Portionen öffnet den Skalierungsdialog.
+
+**Portionen skalieren (`RecipeScalingDialog`)**
+- [ ] Zahlenfeld mit +/−, Buttons ÷2 und ×2.
+- [ ] Hat das Rezept einen Durchmesser, gibt es ein Durchmesser-Feld (mit Einheitentext). Die Portionen ergeben sich dann aus Basisportionen × (d/d₀)², auf 2 Nachkommastellen gerundet.
+- [ ] „Zurücksetzen“ stellt Basisportionen und Durchmesser wieder her, „Speichern“ übernimmt den Wert.
+- [ ] Startwert für die Portionen: `?servings=` aus der URL, sonst `recipe.servings`, sonst 1.
+
+**Dateirezepte (`recipe.filePath`, nicht im Druckmodus)**
+- [ ] Aufklappbereich „Externes Rezept“: PDF im iframe oder Bild. Er ist automatisch offen, wenn das Rezept nicht intern ist oder keine Schritte hat.
+- [ ] Karte „Mit KI umwandeln“ (nur bei nicht-internen Rezepten, KI im Space aktiv): KI-Anbieter wählen, starten. Danach werden Schritte, Schlagwörter, Portionen und Zeiten übernommen, und das Rezept wird gespeichert.
+
+**Schrittübersicht** (nur wenn `showIngredientOverview` gesetzt ist, nicht im Druckmodus)
+- [ ] Aufklappbereich mit Umschalter „Strukturiert / Zusammenfassung“ (pro Gerät gespeichert in `recipe_mergeStepOverview`).
+- [ ] Strukturiert: Zutaten pro Schritt (mit Überschrift, wenn `showAsHeader` gesetzt ist), Unterrezepte als verlinkte Karte mit deren Zutaten.
+- [ ] Zusammenfassung: Zutaten aller Schritte inklusive Unterrezepte, zusammengefasst nach Lebensmittel und Einheit, alphabetisch sortiert, ohne Checkbox.
+- [ ] Menü pro Zutat:
+  - „Skalieren“: Zielmenge eingeben, daraus ergibt sich der Faktor, daraus die Portionen.
+  - „Einkauf“: setzt diese eine Zutat auf die Einkaufsliste.
+  - Lebensmittel bearbeiten, Einheit bearbeiten.
+
+**Schritte (`StepView`)**
+- [ ] Titel ist der Schrittname oder „Schritt N“.
+- [ ] Timer-Button zeigt die Minuten und startet den Timer.
+- [ ] Button „Schritt erledigt“ klappt den Schritt-Inhalt ein bzw. wieder aus.
+- [ ] Zutatentabelle (abhängig von `showIngredientsTable`):
+  - Checkbox, Klick auf die Zeile hakt ab
+  - Menge, auf Wunsch als Bruch (`useFractions`)
+  - Einheit und Lebensmittel jeweils in Singular/Plural je nach Menge
+  - Das Lebensmittel verlinkt auf sein Rezept (falls `food.recipe`) oder auf seine externe URL (falls `food.url`)
+  - Notiz als Sprechblase mit Tooltip (im Druckmodus als Text)
+  - Überschriften-Zeilen
+- [ ] Anleitung als gerendertes Markdown. Zahlen und Vorlagen darin skalieren mit (`<scalable-number>`, `<plural-name>`).
+- [ ] Unterrezept (`stepRecipe`): eingebettete Karte mit allen Schritten des Unterrezepts (rekursiv, gleicher Faktor) und einem Link, der es im neuen Tab öffnet.
+- [ ] Schritt-Datei: Bildvorschau oder Download-Link.
+
+**Timer (`Timer.vue`)**
+- [ ] Fortschrittsbalken, Restzeit hh:mm:ss, „Fertig um HH:MM“ (+X Tage).
+- [ ] Buttons −1 min, +1 min, Pause/Weiter, Stopp (setzt zurück und schließt).
+- [ ] Ist die Zeit abgelaufen, wechselt die Farbe auf Warnung.
+- [ ] **Lücke:** Es gibt keinen Ton und keine Benachrichtigung, wenn der Timer abläuft. Außerdem wird das `setInterval` nie aufgeräumt.
+
+**Eigenschaften / Nährwerte (`PropertyView`)**
+- [ ] Tabelle mit Spalten „pro Portion“ und „gesamt“ (skaliert mit dem Faktor).
+- [ ] Umschalter Lebensmittel / Rezept (nur wenn das Rezept eigene Eigenschaften hat).
+  - Standard ist „Lebensmittel“.
+  - Auf „Rezept“ wird umgeschaltet, wenn keine Lebensmittelwerte vorhanden sind, oder wenn Werte fehlen und Rezeptwerte vorhanden sind.
+- [ ] Info-/Warn-Icon pro Eigenschaft öffnet einen Dialog: Anteil jedes Lebensmittels in Prozent (Kreisanzeige, farbig nach Anteil).
+  - Bei fehlender Umrechnung: Chip, der direkt den UnitConversion-Editor öffnet (vorbefüllt).
+  - Bei fehlender Einheit: Chip, der zum Rezept-Editor führt.
+  - Bei fehlenden Eigenschaften: Chip, der den Lebensmittel-Editor öffnet.
+  - Danach wird das Rezept neu geladen.
+  - Button „Eigenschaften-Editor“ führt zu `PropertyEditorPage?recipe=`.
+
+**Metadaten-Karten**
+- [ ] „Erstellt von“, „Erstellt am“ und „Aktualisiert am“ verlinken jeweils auf die Suche mit passendem Filter (nur angemeldet).
+- [ ] „Importiert von“ mit Link zur Quell-URL.
+
+**Aktivität / Kochprotokoll** (Einstellung `comments`)
+- [ ] Formular: Kommentar, Bewertung (löschbar), Portionen (folgen den aktuellen Portionen), Datum, Button „Erstellen“.
+- [ ] Liste aller Kochprotokolle: Avatar, Name, Kommentar, Portionen, Sterne, relative Zeit mit Tooltip.
+- [ ] Eigene Einträge lassen sich bearbeiten und löschen (öffnet den CookLog-Editor).
+
+**Kontextmenü (`RecipeContextMenu`, auch auf Karten und in der Suche)**
+- [ ] Bearbeiten.
+- [ ] Zum Wochenplan hinzufügen: MealPlan-Editor, vorbefüllt mit Rezept und Portionen.
+- [ ] Zur Einkaufsliste hinzufügen: `AddToShoppingDialog`, siehe unten.
+- [ ] Eigenschaften-Editor.
+- [ ] Vorrat: legt ein Lebensmittel mit dem Rezeptnamen an (`apiFoodCreate`) und öffnet den Buchungsdialog.
+- [ ] Teilen: erzeugt einen Freigabelink, Kopieren-Button, „Teilen“ über `navigator.share`.
+- [ ] Duplizieren: kopiert Rezept, Schritte, Zutaten, Eigenschaften und Bild, danach öffnet sich die Kopie.
+- [ ] Drucken: öffnet im neuen Tab `?print=true&servings=`.
+- [ ] **Hinweis:** „Zu Buch hinzufügen“ fehlt hier. Das geht nur im Buch-Editor.
+
+**Dialog „Zur Einkaufsliste hinzufügen“**
+- [ ] Mehrfachauswahl von Einkaufslisten; Listen können neu angelegt werden. Bleibt die Auswahl leer, gilt die Standardliste.
+- [ ] Aufklappbereich pro Rezept **plus alle verwandten Rezepte** (Unterrezepte).
+- [ ] Jede Zutat mit Checkbox. Vorausgewählt ist alles, was nicht `ignoreShopping` oder `foodOnhand` ist.
+- [ ] Portionen mit +/−; die Mengen in der Vorschau skalieren mit.
+- [ ] Button „Zur Einkaufsliste hinzufügen“.
+
+**Weitere Modi**
+- [ ] Druckmodus `?print=true`:
+  - Keine App-Leiste, keine Navigation
+  - Karten flach, Zutaten und Anleitung zweispaltig, Notizen als Text
+  - Druckdialog öffnet nach 500 ms automatisch
+  - Immer helles Theme
+- [ ] Freigabelink `?share=`: das Rezept ist ohne Anmeldung sichtbar. Darunter erscheint die Karte „In Tandoor importieren“ mit den Reitern tandoor.dev und Selbst gehostet (URL-Feld).
+- [ ] Wake-Lock: der Bildschirm bleibt an, solange die Rezeptansicht offen ist.
+- [ ] Beim Öffnen wird ein ViewLog angelegt (nur angemeldet).
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/RecipeViewPage.vue`: `refreshData()` ruft `apiRecipeRetrieve({id, share})` und `apiViewLogCreate` auf und startet `window.print()`.
+- `display/RecipeView.vue`:
+  - `ingredientFactor = servings / max(recipe.servings, 1)`
+  - Wake-Lock über `useWakeLock().request('screen')` und `release()`
+  - `aiConvertRecipe()` nutzt `useFileApi().doAiImport(providerId, null, '', recipeId)` und danach `apiRecipeUpdate`
+- `display/StepView.vue`: stellt den Timer bereit (`<timer :seconds="step.time*60">`).
+- `display/Timer.vue`, `display/StepsOverview.vue` (`mergedIngredients`), `display/IngredientsTable.vue`:
+  - `addToShopping(i)` ruft `apiShoppingListEntryCreate` auf (Menge × Faktor)
+  - Emit `scale`
+- `display/Instructions.vue`: kompiliert HTML zur Laufzeit mit `ScalableNumber` und `PluralName`.
+- Hilfsfunktionen: `calculateFoodAmount()` in `utils/number_utils.ts`; `ingredientToUnitString()`, `ingredientToFoodString()`, `pluralString()` in `utils/model_utils.ts`.
+- `display/PropertyView.vue`: `propertyList`, `refreshRecipe()`, `colorScale()`.
+- `display/RecipeActivity.vue`: `recLoadCookLog()` und `saveCookLog()` mit `apiCookLogCreate`.
+- `dialogs/RecipeScalingDialog.vue`: `changeDiameter()`. `inputs/NumberScalerDialog.vue` ist die allgemeine Variante.
+- **Rezept auf die Einkaufsliste:** `dialogs/AddToShoppingDialog.vue`:
+  - `createShoppingListRecipe()` ruft `apiShoppingListRecipeCreate` auf, danach `apiShoppingListRecipeBulkCreateEntriesCreate({id, shoppingListEntryBulkCreate:{entries, shoppingListsIds}})`
+  - Verwandte Rezepte über `apiRecipeRelatedList`
+- `inputs/RecipeContextMenu.vue`: `duplicateRecipe()` und `addToPantry()`. Bild kopieren über `useFileApi().updateRecipeImage(id, null, url)`.
+- Weitere: `dialogs/RecipeShareDialog.vue` (`apiShareLinkRetrieve`), `display/ExternalRecipeViewer.vue`, `dialogs/ImportTandoorDialog.vue`.
+- Druckmodus: `useUserPreferenceStore().isPrintMode` (`useRouteQuery('print')`).
+
+---
+
+### 3. Suche (erweitert, `/advanced-search`)
+
+- [ ] Suchfeld mit Debounce; Enter sucht sofort, Löschen setzt zurück. Der Suchbegriff steht in der URL (`?query=`).
+- [ ] Ein Pfeil-Button klappt das Filter-Panel auf. Ein Badge zeigt an, ob Filter aktiv sind.
+- [ ] Filter werden dynamisch per „Filter hinzufügen“ (Autocomplete) eingeblendet und lassen sich einzeln entfernen (X). Welche sichtbar sind, merkt sich das Gerät (`search_visibleFilters`). Filter mit Werten aus der URL werden automatisch eingeblendet.
+- [ ] Verfügbare Filter:
+  - Sortierung:
+    - Zufall
+    - Suchrang ↑↓
+    - Name A–Z/Z–A
+    - Zuletzt gekocht ↑↓
+    - Bewertung ↑↓
+    - Häufigkeit (Favorit) ↑↓
+    - Erstelldatum ↑↓
+    - Zuletzt angesehen ↑↓
+  - Schlagwörter, Lebensmittel und Bücher jeweils in vier Varianten: beliebig, alle, ausschließen-beliebig, ausschließen-alle
+  - Erstellt von
+  - Einheiten (beliebig)
+  - Externe ausblenden
+  - Bewertung (genau, ≥, ≤)
+  - Mal gekocht (genau, ≥, ≤)
+  - Vorrätig (`makenow`)
+  - Gekocht nach / vor
+  - Angesehen nach / vor
+  - Erstellt am, am/nach, am/vor
+  - Aktualisiert am, am/nach, am/vor
+  - Unterkategorien einbeziehen
+- [ ] Gespeicherte Suchen (CustomFilter): auswählen und laden; speichern überschreibt die gewählte, ohne Auswahl öffnet sich ein Dialog für eine neue mit Namen. Filter im alten Tandoor-1-Format werden umgewandelt.
+- [ ] Ansicht Tabelle oder Karten (Gerätespeicher), Einträge pro Seite 10/25/50/100.
+- [ ] Buttons „Zurücksetzen“ und „Suchen“.
+- [ ] Tabellenansicht:
+  - Spalten: Bild (oder Zufalls-Icon), Name, Schlagwörter (ab md), Aktionen (Kontextmenü)
+  - Klick auf eine Zeile öffnet das Rezept
+  - Mehrfachauswahl mit Sammelmenü „Sammelbearbeitung“ und „Alle löschen“
+- [ ] Kartenansicht: `RecipeCard` im Raster.
+- [ ] Blättern über Seitenzahlen. Bei Zufallssortierung gibt es stattdessen den Button „Zufällige Rezepte“ (neu würfeln).
+- [ ] Sammelbearbeitung:
+  - Schlagwörter hinzufügen, entfernen, ersetzen oder alle entfernen
+  - Privat ja/nein; geteilte Nutzer hinzufügen, entfernen, ersetzen oder alle entfernen
+  - Arbeitszeit, Wartezeit, Portionen, Portionstext
+  - Zutatenübersicht anzeigen
+  - Beschreibung löschen
+  - u. a.
+- [ ] Nach jeder Suche scrollt die Seite nach oben.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/SearchPage.vue`:
+  - `searchRecipes()` ruft `apiRecipeList(params)` auf; Parameter-Namen = Filter-IDs
+  - Die Filter-Definitionen liegen im Objekt `filters` (jeweils `useRouteQuery` als URL-State)
+  - Weitere Funktionen: `isFilterDefaultValue()`, `saveCustomFilter()`, `createCustomFilter()`, `loadSelectedCustomFilter()`, `filtersToCustomFilterFormat()`, `transformTandoor1Filter()`
+- Weitere Komponenten: `composables/useDebouncedSearch`, `dialogs/BatchEditRecipeDialog.vue`, `dialogs/BatchDeleteDialog.vue`, `inputs/RatingField.vue`.
+
+---
+
+### 4. Wochenplan
+
+- [ ] Kalender (vue-simple-calendar) mit Zeitraum Woche/Monat/Jahr, 1–4 Zeiträumen, Wochenstart und Kalenderwochen. Alle diese Einstellungen gelten pro Gerät.
+- [ ] Kopfzeile: angezeigter Zeitraum als Text (ab md), Datumsauswahl, Pfeile für vorigen/nächsten Zeitraum, Button „Heute“.
+- [ ] Einträge:
+  - Farbiger Rand nach Mahlzeittyp
+  - Rezeptbild (auf großen Bildschirmen)
+  - Titel oder Rezeptname
+  - Einkaufswagen-Icon, wenn der Eintrag auf der Einkaufsliste steht
+  - Klick öffnet den Editor
+- [ ] Drag & Drop eines Eintrags auf einen anderen Tag verschiebt ihn. Dauer und Uhrzeit bleiben erhalten. **Mit Strg** wird kopiert statt verschoben (inklusive Einkauf).
+- [ ] Klick auf einen leeren Tag öffnet den Editor für einen neuen Eintrag an diesem Datum.
+- [ ] Daten werden für den sichtbaren Zeitraum nachgeladen.
+- [ ] Nur in der Desktop-Seitenleiste:
+  - Auto-Planer: Mahlzeittyp, Schlagwörter (UND/ODER), Portionen, Zeitraum, „Zur Einkaufsliste hinzufügen“
+  - Kalender/iCal: URL mit einem automatisch erzeugten Token (Scope `mealplan`), Kopieren- und Download-Button
+  - Geräte-Einstellungen
+
+**MealPlan-Editor (Dialog oder Seite)**
+- [ ] Reiter „Plan“:
+  - Rezept wählen; die Rezeptkarte öffnet sich im neuen Tab mit den Portionen
+  - Titel
+  - Datumsbereich (mehrtägig) und Uhrzeit (Zeitauswahl im 24-h-Format)
+  - Buttons: Dauer −1 Tag, Bereich verschieben ←/→, Dauer +1 Tag
+  - Mahlzeittyp (kann neu angelegt werden; seine Standarduhrzeit wird übernommen)
+  - Portionen (werden bei Rezeptwechsel aus dem Rezept übernommen)
+  - Notiz
+- [ ] Neuer Eintrag: Checkbox „Zur Einkaufsliste hinzufügen“ (Vorgabe aus `mealplanAutoaddShopping`).
+- [ ] Bestehender Eintrag ohne Einkauf: Button „Hinzufügen“ öffnet den AddToShoppingDialog mit Bezug zu diesem Plan.
+- [ ] Reiter „Einkaufsliste“ (nur bei bestehenden Einträgen): eingebettete Einkaufsliste nur für diesen Plan.
+- [ ] Vorgaben für neue Einträge: heute 12:00, Standard-Mahlzeittyp des Nutzers.
+- [ ] Speichern, Löschen, Hinweis auf ungespeicherte Änderungen, Strg+S (über ModelEditorBase).
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `display/MealPlanView.vue`: `planItems`, `refreshVisiblePeriod()`, `dropCalendarItemOnDate()`.
+- `stores/MealPlanStore.ts`: `refreshFromAPI(from,to)`, `createObject()`, `updateObject()`, `deleteObject()`, `refreshLastUpdatedPeriod()`, die Map `plans`, die Liste `planList`.
+- Weitere Komponenten: `display/MealPlanCalendarItem.vue`, `display/MealPlanCalendarHeader.vue`.
+- `model_editors/MealPlanEditor.vue`: `applyTimeToEditingDates()`, `updateDate()`, `initializeDateRange()`; Hilfsfunktionen `shiftDateRange()` und `adjustDateRangeLength()` in `utils/date_utils`.
+- Auto-Planer: `dialogs/AutoPlanDialog.vue` (`apiAutoPlanCreate`).
+- Kalender: `dialogs/MealPlanIcalDialog.vue` (`apiAccessTokenList`/`Create`, `/api/meal-plan/ical/`).
+- Geräte-Einstellungen: `settings/MealPlanDeviceSettings.vue`.
+
+---
+
+### 5. Einkaufsliste
+
+**Reiter**
+- [ ] „Einkaufsliste“ (Anzahl Lebensmittel, Spinner während der Synchronisierung), „Rezepte“ (Anzahl), „‹gewählter Supermarkt›“ (nur wenn einer gewählt ist).
+
+**Einstellungsmenü (Schieberegler-Icon)**
+- [ ] Gruppieren nach Kategorie, Ersteller oder Rezept.
+- [ ] Nur Kategorien des gewählten Supermarkts (nur bei Gruppierung nach Kategorie).
+- [ ] Supermarkt wählen.
+- [ ] Verschobene Einträge anzeigen; kürzlich erledigte anzeigen.
+- [ ] Export.
+- [ ] Info-Zeile: Rezept, Wochenplan und Ersteller jeweils ein- oder ausblenden.
+- [ ] Eingabe „New Input“ (Autocomplete) ein/aus.
+- [ ] Debug-Ansicht (nur im Server-Debug-Modus).
+
+**Leiste über der Liste**
+- [ ] Auswahlmodus ein; im Auswahlmodus „Alle“ bzw. „Keine“.
+- [ ] Rückgängig (Undo-Stack).
+- [ ] Supermarkt-Chip: „Keiner“, Liste der Supermärkte, „Anlegen“.
+- [ ] Listen-Filter-Chip: Alle, Keine, einzelne Listen (farbig). Pro Liste gibt es Bearbeiten und Löschen, außerdem „Neue Liste“.
+
+**Eingabe**
+- [ ] Autocomplete-Modus (Standard): Lebensmittel suchen und auswählen, dann mit Menge 1 hinzufügen. Freitext wird über den Zutaten-Parser zerlegt.
+- [ ] Klassisches Textfeld mit +-Button. **Vermutlich Bug:** `addIngredient()` wird ohne Argumente aufgerufen, dadurch wird der Text nicht geparst (Menge NaN, Lebensmittel null).
+- [ ] Neue Einträge landen automatisch in den gerade gefilterten Listen.
+
+**Liste**
+- [ ] Gruppiert, mit Zwischenüberschriften (auch „Keine Kategorie“). Im Auswahlmodus lässt sich pro Kategorie alles aus- oder abwählen.
+- [ ] Zeile pro Lebensmittel:
+  - Farbstreifen der zugehörigen Listen
+  - Mengen nach Einheit summiert und getrennt nach erledigt/verschoben (✓- bzw. Uhr-Icon)
+  - Name in Singular/Plural
+  - Info-Zeile
+  - Abhak-Button: ✓, bzw. + zum Zurückholen. Die Seite (links/rechts) richtet sich nach der Einstellung `leftHanded`.
+- [ ] Sammelaktionen im Auswahlmodus: Einkaufslisten zuweisen („Aktualisieren“), Kategorie setzen, löschen, alle abhaken.
+- [ ] Warnung bei Hintergrund-Synchronisierungsfehlern, mit Anzahl der Einträge in der Warteschlange.
+- [ ] Beim Laden erscheinen Skeletons. Auto-Sync läuft im eingestellten Intervall und pausiert, solange der Tab nicht sichtbar ist.
+
+**Zeilen-Dialog (Klick auf eine Zeile)**
+- [ ] Kategorie wählen (oder neu anlegen); gilt für das Lebensmittel.
+- [ ] Einkaufslisten setzen. Mit der Einstellung `shoppingUpdateFoodLists` werden sie auch am Lebensmittel gespeichert.
+- [ ] Großbuttons:
+  - „Später einkaufen“ bzw. „Jetzt einkaufen“ (Verschieben)
+  - „Beim Einkauf ignorieren“
+  - Lebensmittel bearbeiten (neuer Tab)
+  - Alle löschen
+- [ ] Einträge-Liste:
+  - Menge, Einheit, Lebensmittel
+  - Erledigt am
+  - Rezept × Portionen, Mahlzeittyp und Datum
+  - Ersteller und Zeitpunkt
+  - Verschoben bis
+  - Zugehörige Listen
+- [ ] Pro Eintrag ohne Zutatenbezug: ÷2, −1, +1, ×2, Bearbeiten (Editor).
+- [ ] Bei Zutateneinträgen: Link zum Rezept. Für jeden Eintrag: Löschen.
+- [ ] „+“ legt einen weiteren Eintrag für dieses Lebensmittel an.
+
+**Reiter „Rezepte“**
+- [ ] Rezept wählen, dann „+“ öffnet den AddToShoppingDialog.
+- [ ] Liste der Einkaufsrezepte: Portionen-Button (NumberScaler zum Ändern der Portionen; bei Wochenplan-Bezug öffnet er stattdessen den MealPlan-Editor), Name bzw. „Mahlzeittyp – Datum #id“, Löschen mit Bestätigung.
+
+**Reiter Supermarkt**
+- [ ] Eingebetteter SupermarketEditor, um die Kategorie-Reihenfolge zu bearbeiten.
+
+**Export-Dialog**
+- [ ] Formate Markdown-Liste, Markdown-Tabelle, CSV.
+- [ ] Felder für CSV-Trennzeichen und Präfix.
+- [ ] Vorschau, Kopieren, Download.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `stores/ShoppingStore.ts`:
+  - Laden und Sync: `refreshFromAPI()`, `autoSync()`, `itemCheckSyncQueue`, `runSyncQueue()`
+  - Struktur: `updateEntriesStructure()` / `getEntriesStructure()`, `entriesByGroup` bzw. `entriesByGroupMealPlan`
+  - Einträge: `createObject(entry, undo)`, `deleteObject()`
+  - Zustände: `setEntriesCheckedState()`, `delayEntries` (= `setEntriesDelayedState`), `setFoodIgnoredState()`
+  - Rückgängig: `undoChange()`
+  - Zuordnung: `updateCategories()`, `updateEntryShoppingLists()`
+  - Sonstiges: `getAssociatedRecipes()`, `loadShoppingLists()`, `hasFailedItems()`
+- `display/ShoppingListView.vue` (Prop `mealPlanId`; Funktionen `autoSyncLoop()`, `updateRecipeServings()`, `deleteListRecipe()`, `batch*()`).
+- `display/ShoppingLineItem.vue`: Mengen-Zusammenfassung `amounts` und `infoRow`.
+- `dialogs/ShoppingLineItemDialog.vue`.
+- `inputs/ShoppingListEntryInput.vue`: `apiIngredientParserPostCreate`, Lebensmittelsuche über `apiFoodList`.
+- Weitere: `inputs/ShoppingListSelectChip.vue`, `inputs/CategorySelectChip.vue`, `dialogs/ShoppingExportDialog.vue`, `display/ShoppingListsBar.vue`.
+- Sichtbarkeitslogik: `isDelayed()`, `isEntryVisible()` u. a. in `utils/logic_utils`.
+- Gruppierungsoptionen: Enum `ShoppingGroupingOptions` in `types/Shopping.ts`.
+
+---
+
+### 6. Rezept-Editor (`/edit/recipe/:id?`)
+
+**Seitenrahmen (ModelEditPage)**
+- [ ] Buttons „Zurück“ und „Ansehen“ (nur bei bestehendem Rezept).
+- [ ] Mobil: schwebender Speichern-Button mit Speed-Dial für Speichern, Speichern+Ansehen und Löschen. Die normale Aktionsleiste ist beim Rezept mobil ausgeblendet.
+- [ ] Nach dem Anlegen wird auf die URL mit ID umgeleitet. Nach dem Löschen geht es zur Startseite.
+
+**Basis (ModelEditorBase)**
+- [ ] Titel und Untertitel, „(ungespeichert)“ wenn es Änderungen gibt.
+- [ ] Buttons Löschen (mit Bestätigung oder über die erweiterte Löschseite), Anlegen bzw. Speichern.
+- [ ] Strg+S speichert.
+- [ ] Beim Verlassen mit ungespeicherten Änderungen erscheint ein Bestätigungsdialog.
+
+**Reiter „Rezept“**
+- [ ] Name, Beschreibung (max. 512 Zeichen, mit Zähler).
+- [ ] Bild hochladen per Drag & Drop. Ein vorhandenes Bild wird angezeigt und kann gelöscht werden.
+- [ ] Schlagwörter (mehrere, können neu angelegt werden).
+- [ ] Wartezeit, Arbeitszeit (in 5er-Schritten).
+- [ ] Portionen mit Skalier-Button: rechnet **alle Zutatenmengen** auf die neue Portionszahl um.
+- [ ] Portionstext.
+- [ ] Button „Schritte →“.
+
+**Reiter „Schritte“**
+- [ ] Alle Schritte teilen (an Zeilenumbrüchen), alle zusammenführen, KI-Sortierung (Anbieter wählen).
+- [ ] Zwischen den Schritten: Schritt einfügen, mit dem nächsten zusammenführen, Reihenfolge-Dialog (Drag & Drop).
+- [ ] Pro Schritt (`StepEditor`) bietet das Menü:
+  - Name, Zeit, Datei oder Unterrezept nachträglich einblenden
+  - Schalter „Zutaten anzeigen“ und „Als Überschrift“
+  - Verschieben, Löschen
+- [ ] Felder: Name, Zeit (min), Unterrezept (Rezeptauswahl), Datei (UserFile).
+- [ ] Zutaten auf dem Desktop: Zeilen mit Ziehgriff, Menge, Einheit (kann neu angelegt werden), Lebensmittel (kann neu angelegt werden), Notiz bzw. Überschrift.
+  - Darüber steht der Originaltext aus dem Import.
+  - Menü pro Zeile: Überschrift, „Menge deaktivieren“, Verschieben, Löschen.
+  - Drag & Drop funktioniert auch zwischen Schritten.
+  - Tab im letzten Notizfeld legt eine neue Zutat an.
+- [ ] Zutaten mobil: Liste mit Ziehgriff; Antippen öffnet ein Bottom-Sheet (Originaltext, Menge, Einheit, Lebensmittel, Notiz, Überschrift, Menge deaktivieren, Verschieben, Löschen, Speichern).
+- [ ] Neue Zutat (mit Fokus) oder „Zutaten einfügen“: Textblock wird über den Parser zerlegt, leere Zutaten werden entfernt.
+- [ ] Verschieben-Dialog: Erste, Hoch, Runter, Letzte, oder in Schritt N verschieben.
+- [ ] Anleitung (Markdown-Editor mavon):
+  - Fett, kursiv, Überschrift, Zitat, Listen, Link, Rückgängig/Wiederholen, Split-Ansicht, Vorschau
+  - Button „Skalierbare Zahl“ fügt `{{ scale(100) }}` ein
+  - Menü mit Zutaten-Vorlagen fügt `{{ ingredients[i] }}{# Name #}` ein
+  - Mobil öffnet der Editor im Vollbild-Dialog
+- [ ] Vorgaben: Neue Rezepte haben einen Schritt mit einer leeren Zutat (Standard-Einheit). `showIngredientsTable` kommt aus der Nutzereinstellung.
+
+**Reiter „Eigenschaften“** (nur bei bestehendem Rezept)
+- [ ] Hinzufügen, „Alle hinzufügen“, KI-Vorschlag.
+- [ ] Menge pro Portion und Eigenschaftstyp, Löschen. Mobil als Liste mit Editor-Dialog.
+
+**Reiter „Sonstiges“** (nur bei bestehendem Rezept)
+- [ ] Durchmesser und Durchmesser-Einheit (für die Skalierung).
+- [ ] Zutatenübersicht anzeigen.
+- [ ] Quell-URL.
+- [ ] Privat, und wenn privat: teilen mit Nutzern.
+- [ ] Externe Datei anzeigen und löschen (mit Bestätigung).
+
+**Weitere Zustände**
+- [ ] Ist das Space-Rezeptlimit erreicht, erscheint statt des Formulars eine Warnung mit Link zu den Space-Einstellungen.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `composables/useModelEditorFunctions.ts`: `setupState(item, id, {newItemFunction, existingItemFunction, onBeforeSave, onAfterSave, itemDefaults})`, `saveObject()`, `deleteObject()`, `isUpdate()`, `editingObjName()`, `applyItemDefaults()`, `editingObjChanged`.
+- `model_editors/RecipeEditor.vue`: `addStep()`, `scaleRecipe()`, `aiStepSort()` (`apiAiStepSortCreate`), `saveRecipeImage()` / `deleteImage()` über `useFileApi().updateRecipeImage()`, `deleteExternalFile()` (`apiRecipeDeleteExternalPartialUpdate`).
+- `utils/step_utils.ts`: `splitAllSteps()`, `mergeAllSteps()`, `mergeStep()`, `splitStep()`.
+- `inputs/StepEditor.vue`: `parseAndInsertIngredients()` (`apiIngredientParserPostCreate({ingredients})`), `insertAndFocusIngredient()`, `sortIngredients()`.
+- `inputs/StepMarkdownEditor.vue`: `insertTextAtPosition()`, `templates`.
+- Weitere: `dialogs/StepIngredientSorterDialog.vue` (`moveIngredient()`), `inputs/PropertiesEditor.vue`, `buttons/AiActionButton.vue`, `model_editors/ModelEditorBase.vue`, `pages/ModelEditPage.vue`.
+
+---
+
+### 7. Import
+
+**Schritt 1: Typ wählen**
+- [ ] URL, KI (nur wenn im Space aktiv), App, Bookmarklet, JSON/HTML, URL-Liste.
+
+**URL / KI / JSON-HTML**
+- [ ] URL-Feld (Enter lädt). KI: Anbieter wählen (mit Link zur Anbieter-Verwaltung), Modus Datei (PDF/Bild) oder Text. JSON/HTML: Textfeld.
+- [ ] Fehlerbehandlung: Bei 403 erscheint ein Hinweis mit Button zum Bookmarklet, sonst die Fehlermeldung.
+- [ ] Existiert das Rezept schon (`recipeId`), wird direkt zur Rezeptansicht weitergeleitet.
+- [ ] Duplikate (falls vorhanden): Liste mit Links.
+- [ ] Bild: gewähltes Bild links, verfügbare Bilder zum Anklicken rechts.
+- [ ] Schlagwörter:
+  - Liste zum Ein- und Ausschalten (`importKeyword`)
+  - Weiteres Schlagwort hinzufügen (kann neu angelegt werden)
+  - Werkzeuge: KI-Sortierung, alle teilen, alle zusammenführen
+- [ ] Schritte:
+  - Automatische Zutatenzuordnung (Lebensmittelname im Anleitungstext), teilen, zusammenführen
+  - Pro Schritt: Löschen, Teilen
+  - Zutaten per Drag & Drop, auch zwischen Schritten
+  - Pro Zutat: Bearbeiten (Originaltext, Menge, Einheit als Text, Lebensmittel als Text, Notiz), Löschen, Verschieben
+  - Anleitung als Textfeld
+  - Schritt hinzufügen
+- [ ] Bestätigen: Bildvorschau, Name, Portionen, Portionstext, Beschreibung, Checkbox „Danach bearbeiten“, Button „Importieren“.
+- [ ] Danach geht es zur Ansicht oder zum Editor.
+
+**App-Import**
+- [ ] Integration wählen (Karten mit Hilfe-Link).
+- [ ] Dateien hochladen (mehrere), Option „Duplikate importieren“.
+- [ ] Nur bei Mealie: Wochenpläne, Einkaufslisten und Nährwerte pro Portion.
+- [ ] Import-Log mit Live-Aktualisierung, danach „Rezepte ansehen“ (Suche nach dem Import-Schlagwort).
+
+**Bookmarklet**
+- [ ] Erklärung und ziehbarer Link „In Tandoor importieren“. Ein Token (Scope `bookmarklet`) wird automatisch erzeugt.
+
+**URL-Liste**
+- [ ] Eine URL pro Zeile. Fortschrittsbalken und Liste der importierten Rezepte (Links).
+- [ ] Bei Fehlern kehren die restlichen URLs ins Eingabefeld zurück. Bei 429 erscheint eine Rate-Limit-Meldung.
+
+**Weitere Funktionen**
+- [ ] Button „Zurücksetzen“ (lädt die Seite neu).
+- [ ] Einstieg von außen über `?url=` oder `?text=` (Share-Target der PWA) und `?bookmarklet_import=<id>`.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/RecipeImportPage.vue`:
+  - Laden: `loadRecipeFromUrl({url|data|bookmarklet})` ruft `apiRecipeFromSourceCreate` auf; `loadRecipeFromAiImport()`
+  - Speichern: `createRecipeFromImport()` (`apiRecipeCreate`, danach `updateRecipeImage(id, null, imageUrl)`)
+  - Bearbeiten: `autoSortIngredients()`, `aiStepSort()`
+  - App- und Listen-Import: `appImport()` und `recLoadImportLog()`, `doListImport()` / `importFromUrlList()`
+  - Bookmarklet: `loadOrCreateBookmarkletToken()`
+- `composables/useFileApi.ts`: `doAiImport()`, `doAppImport()`, `updateRecipeImage()`.
+- Weitere: `utils/integration_utils` (`INTEGRATIONS`), `display/ImportLogViewer.vue`, `assets/bookmarklet_v3`.
+
+---
+
+### 8. Bücher
+
+**Übersicht (`BooksPage`)**
+- [ ] „+“-Button öffnet den Buch-Editor für ein neues Buch. Das daneben stehende Textfeld hat **keine Funktion**.
+- [ ] Karten mit Name, Ersteller, Beschreibung und den Buttons „Bearbeiten“ (Editor-Dialog, auch Löschen) und „Ansehen“.
+
+**Buch-Editor (`RecipeBookEditor`)**
+- [ ] Reiter „Buch“: Name, Beschreibung, geteilt mit Nutzern, gespeicherte Suche als dynamischer Inhalt, Reihenfolge.
+- [ ] Reiter „Rezepte“: Rezepte per Mehrfachauswahl hinzufügen; Tabelle der Einträge mit Entfernen-Button.
+
+**Buchansicht (`BookViewPage`)**
+- [ ] Titel; „Bücher“-Button (ab md); geteilt mit (Chips); Beschreibung.
+- [ ] Aufklappbares Inhaltsverzeichnis; ein Klick springt zum Rezept.
+- [ ] Seitenzahlen und Blätter-Pfeile. Desktop zeigt 2 Rezepte nebeneinander, mobil 1. Seitennummern stehen unter den Karten.
+- [ ] Inhalt: manuelle Einträge plus Rezepte aus der gespeicherten Suche, ohne Duplikate.
+- [ ] Rezeptkarte im Buch: Name, Bild, Beschreibung, Schlagwörter, alle Zutaten (mit Schritt-Überschriften, ohne Checkbox), Button „Öffnen“.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/BooksPage.vue` (`apiRecipeBookList`).
+- `pages/BookViewPage.vue`: `recLoadEntries()` (`apiRecipeBookEntryList`), `recLoadFilter()` (`apiRecipeList({filter})`).
+- `display/BookEntryCard.vue`: `getRecipeIngredients(recipe, t, {showStepHeaders})` in `utils/model_utils`.
+- `model_editors/RecipeBookEditor.vue`: `addRecipesToBook()`, `removeRecipeFromBook()`.
+
+---
+
+### 9. Vorrat (Pantry) und Inventarbuchung
+
+**Vorrat (`/pantry`)**
+- [ ] Kopfkarte mit Hilfetext und „+“-Button (Buchungsdialog „Hinzufügen“).
+- [ ] Filter nach Lebensmittel und Lagerort.
+- [ ] Tabelle (serverseitig geblättert):
+  - Code (Barcode-Chip)
+  - Lebensmittel mit Menge und Einheit
+  - Ablaufdatum (rot, wenn abgelaufen; sonst grün)
+  - Lagerort (Schneeflocke bei Gefrierfach) und Unterort
+- [ ] Aktionen pro Eintrag: Verlauf (Log-Dialog), Entnehmen, Umlagern.
+
+**Buchungsdialog (`PantryBookingDialog`)**
+- [ ] Hinzufügen: Lebensmittel (kann neu angelegt werden), Lagerort (kann neu angelegt werden), Menge, Einheit mit Schnellauswahl-Chips häufiger Einheiten, Ablaufdatum, Unterort, Code.
+- [ ] Ablaufdatum über den Gefrier-Assistenten: Lebensmittelkategorie wählen, daraus ergibt sich „heute + X Monate“.
+- [ ] Entnehmen: Eintrag wählen, Menge.
+- [ ] Umlagern: Eintrag wählen, neuer Lagerort und Unterort.
+- [ ] Bestätigung: Zusammenfassung mit großem Code und Ablaufdatum. Ausgewählte Felder lassen sich für die nächste Buchung übernehmen („Kopieren“). Schließen.
+
+**Inventarbuchung (`/inventory/booking`, erreichbar über die Datenbank-Seite)**
+- [ ] Formular mit Modus Hinzufügen / Entnehmen / Umlagern; die Felder entsprechen dem Buchungsdialog. Der gewählte Eintrag erscheint als Karte mit Verlauf-Button. Buttons Zurücksetzen und Speichern.
+- [ ] Bestandstabelle daneben mit den Aktionen Verlauf, Entnehmen und Umlagern (befüllt das Formular).
+- [ ] Buchungsprotokoll-Tabelle unten (aktualisiert sich nach jeder Buchung).
+- [ ] Bestätigungsdialog nach dem Speichern: Code groß, Ablaufdatum, Schnellaktionen „Gleicher Lagerort“ / „Gleiches Lebensmittel“ (Formular teilweise zurücksetzen), „Neue Buchung“, „Vorrat“, „Schließen“.
+- [ ] Button zur Vorratsseite.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/PantryPage.vue`: `loadItems()` ruft `apiInventoryEntryList({foodId, inventoryLocationId, page, pageSize})` auf.
+- `dialogs/PantryBookingDialog.vue`: Props `bookingMode`, `foodId`, `inventoryEntryId`.
+- `pages/InventoryBookingPage.vue`: `save()`, `resetForm(keepLocation, keepFood)`, `inventoryEntrySelected()`.
+- Weitere: `dialogs/FreezerExpiryDialog.vue`, `dialogs/InventoryEntryLogDialog.vue`, `tables/InventoryEntryLogTable.vue`.
+- `display/InventoryEntryTable.vue` hat **kein Template** (toter Code).
+
+---
+
+### 10. Einstellungen (`/settings`, Untermenü links)
+
+**Unterseiten**
+- [ ] Profil:
+  - Dankeshinweis
+  - Vor- und Nachname, Speichern
+  - Geräteeinstellung „Wochenplan auf Startseite“
+  - Geräteeinstellungen zurücksetzen; Hilfehinweise zurücksetzen
+  - Nachrichten-Dialog (Meldungsverlauf)
+- [ ] Konto: Benutzername (gesperrt), E-Mails (primär/verifiziert, hinzufügen), Passwort ändern, Sitzungen verwalten, externe Anbieter.
+- [ ] Darstellung: siehe unten.
+- [ ] Einkaufsliste:
+  - Auto-Sync-Intervall
+  - Wochenplan automatisch hinzufügen; vorrätige ausschließen; verwandte einschließen
+  - Vorrätige hinzufügen
+  - Standard-Verschiebung
+  - Auf Supermarkt filtern
+  - Tage für „kürzlich“
+  - CSV-Trennzeichen und Präfix
+  - Lebensmittel-Listen aktualisieren
+- [ ] Wochenplan: Standard-Mahlzeittyp (Haushalt), dazu die Geräte-Einstellungen (Zeitraum, Anzahl, Wochenstart, Kalenderwochen).
+- [ ] Suche: Suchmethode, Unscharf (Fuzzy), Akzente ignorieren, Teilwort, Beginnt mit, Volltext, Trigramm-Schwelle, Vorgaben.
+- [ ] Space-Einstellungen (`SpaceEditor`):
+  - Name, Nachricht
+  - Bild und Logos in mehreren Größen, eigenes CSS
+  - Navigationsfarbe
+  - KI: aktiv, Standardanbieter, Guthaben
+  - Limits (Info)
+- [ ] Open-Data-Import: Version bzw. Sprache, metrisch, Bestehendes aktualisieren, Datentypen auswählen, Ergebnis-Tabelle.
+- [ ] Export: Typ, alle Rezepte, Auswahl oder gespeicherte Suche, Log, Download.
+- [ ] Plugin-Einträge.
+- [ ] API: Tokens verwalten, Links zu API-Browser und Doku.
+- [ ] System: Django-Seite, öffnet im neuen Tab.
+
+**Darstellung (`CosmeticSettings`)**
+- [ ] Sprachauswahl (`LanguageSelect`).
+- [ ] Navigationsfarbe (Farbwähler, Hex, 5 Vorlagen).
+- [ ] Theme. Original: Auswahl „Tandoor“ / „Tandoor Dark“ (`userSettings.theme`). Lokal im Redesign schon ersetzt durch `ThemeModeSegment` (System/Hell/Dunkel pro Gerät, `deviceSettings.theme_mode`).
+- [ ] Logo anzeigen; fixierte Navigation.
+- [ ] Button „Speichern“.
+- [ ] Bereich „Präferenzen“: Standard-Einheit (Text), Nachkommastellen (0–4), Brüche verwenden, Kommentare/Kochprotokoll anzeigen, Linkshänder, Schritt-Zutaten standardmäßig anzeigen.
+- [ ] Ein zweiter Button „Speichern“. Gespeichert wird manuell über `useUserPreferenceStore().updateUserSettings()`, nicht automatisch.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/SettingsPage.vue`, `components/settings/*.vue`.
+- `stores/UserPreferenceStore.ts`:
+  - Zustand: `userSettings` (Server-Daten, in localStorage gespiegelt), `deviceSettings` (nur localStorage)
+  - Funktionen: `updateUserSettings()`, `resetDeviceSettings()`, `getDefaultDeviceSettings()`, `updateTheme()`, `switchSpace()`
+  - Sonstiges: `defaultUnitObj`, `isPrintMode`
+
+---
+
+### 11. Login und Konto (`/account/*`)
+
+- [ ] Anmeldung:
+  - Benutzername und Passwort (Enter meldet an), Fehlermeldungen pro Feld und allgemein
+  - Social-Login-Buttons pro Anbieter (allauth-Redirect per POST-Formular mit CSRF)
+  - Mit `socialaccountOnly` nur Social-Login
+  - Registrieren-Button (wenn `enableSignup`)
+  - „Passwort vergessen“
+  - Links zu Datenschutz, AGB, Impressum (wenn konfiguriert)
+- [ ] Registrierung: E-Mail, Benutzername (wird aus der E-Mail vorgeschlagen, solange er nicht manuell geändert wurde), Checkbox zur Datenschutz-/AGB-Zustimmung (falls konfiguriert). Danach der Hinweis „Bitte E-Mail bestätigen“. Es gibt kein Passwortfeld (`password: ''`), das Passwort wird über die E-Mail gesetzt.
+- [ ] Passwort zurücksetzen: mit E-Mail einen Link anfordern; mit `key` neues Passwort zweimal eingeben.
+- [ ] E-Mail bestätigen: läuft automatisch mit Wartespinner. Bei Fehler oder ungültigem Token: Erklärung plus Buttons „Passwort zurücksetzen“ und „Login“.
+- [ ] Social-Signup-Fehlerseite mit Zurück zum Login.
+- [ ] Nach dem Verlassen von `/account/*` wird die App neu initialisiert.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/account/*.vue` mit dem Client `authapi` (allauth): `allauthClientV1AuthLoginPost`, `allauthClientV1AuthSignupPost`, `allauthClientV1ConfigGet`, Passwort-Reset und E-Mail-Verify.
+- Konfiguration aus `useUserPreferenceStore().serverSettings`: `enableSignup`, `socialaccountOnly`, `privacyUrl`, `termsUrl`, `imprintUrl`.
+
+---
+
+### 12. Datenbank
+
+**Übersicht (`/database`)**
+- [ ] Karten (verlinkt auf `/list/<Model>`), gruppiert:
+  - Grundlagen: Lebensmittel, Einheit, Schlagwort, Eigenschaftstyp
+  - Planung & Einkauf: Supermarkt, Einkaufsliste, Supermarktkategorie, Mahlzeittyp
+  - Inventar: Vorrat, Inventarbuchung, Lagerort
+  - Space: Space, UserSpace, Haushalt, Einladungslinks
+  - KI (nur wenn aktiv): KI-Anbieter, KI-Log
+  - Plugin-Bereiche
+  - Sonstiges: Einheitenumrechnung, Automatisierung, Dateien, gespeicherte Suchen, Kochprotokoll, Ansichtsprotokoll, Zutaten-Editor
+  - Extern: Sync, Sync-Log, Speicher, Rezept-Import, Connector-Konfiguration
+
+**Listen (`ModelListPage`)**
+- [ ] Zurück; Kopfkarte mit Icon, Titel und Beschreibung; „+“ für neuen Eintrag (Dialog, bleibt nach dem Anlegen offen).
+- [ ] Sonderfälle je Modell:
+  - Rezept-Import: „Alle importieren“
+  - KI-Log: Guthaben-Anzeige mit Balken
+  - UserSpace: Button „Einladungen“
+  - KI-Anbieter: Chip global/Space
+  - Space: „Aktiv“ bzw. „Auswählen“ (Space-Wechsel)
+- [ ] Suche (Debounce, URL-State). Serverseitige Tabelle mit 10/25/50 Einträgen pro Seite und modellspezifischen Spalten.
+- [ ] Mehrfachauswahl, Sammelmenü:
+  - Sammelbearbeitung (nur Lebensmittel und UserSpace)
+  - Zusammenführen (bei mergebaren Modellen)
+  - Alle löschen
+- [ ] Zeilenmenü:
+  - Bearbeiten
+  - Zusammenführen
+  - Zutaten-Editor (nur Lebensmittel und Einheit)
+  - Sync: Importieren
+  - Rezept-Import: Importieren
+  - Space verlassen (nur fremde Spaces)
+- [ ] Erweiterte Löschseite (`/delete/:model/:id`) für Modelle mit `isAdvancedDelete`: zeigt blockierende und betroffene Objekte, mit Aktualisieren.
+
+**Bearbeiten (`ModelEditPage`)**
+- [ ] Zurück. Der Editor wird generisch aus der Modelldefinition geladen; Löschen führt zurück (`router.go(-1)`).
+
+**Beispiel: Lebensmittel-Editor**
+- [ ] Reiter „Lebensmittel“: Name, Plural, Beschreibung, Supermarktkategorie (kann neu angelegt werden), Standard-Einkaufslisten.
+- [ ] Reiter „Eigenschaften“:
+  - FDC-ID: Suche in einem Dialog, Daten neu laden, Link zur USDA-Seite
+  - Bezugsmenge und Bezugseinheit
+  - Eigenschaften-Editor
+- [ ] Reiter „Umrechnung“: Einheitenumrechnungen hinzufügen, bearbeiten (Menge und Einheit ↔ Menge und Einheit) und löschen. Mobil per Dialog.
+- [ ] Reiter „Hierarchie“: übergeordnetes Lebensmittel bzw. Verschieben (`HierarchyEditor`), Geschwister bzw. Kinder als Ersatz, vererbte Felder, an Kinder vererbte Felder.
+- [ ] Reiter „Sonstiges“: verknüpftes Rezept, Website, vorrätig, beim Einkauf ignorieren, Ersatz-Lebensmittel, Open-Data-Slug (nur lesend).
+- [ ] Die Reiter 2–5 gibt es erst nach dem ersten Speichern.
+
+**Schlüsseldateien / wiederverwendbare Logik:**
+- `pages/DatabasePage.vue`, `display/DatabaseModelCol.vue`, `display/DatabaseLinkCol.vue`.
+- `pages/ModelListPage.vue`: `loadItems()`, `importAllRecipes()`, `importRecipe()`, `leaveSpace()`.
+- `types/Models.ts`:
+  - `getGenericModelFromString()`, `GenericModel.getTableHeaders()`
+  - Modell-Flags: `disableCreate`, `disableUpdate`, `disableDelete`, `disableSearch`, `isMerge`, `isAdvancedDelete`, `editorComponent`, `tableColumns`
+- Dialoge: `dialogs/ModelEditDialog.vue`, `dialogs/ModelMergeDialog.vue`, `dialogs/BatchDeleteDialog.vue`, `dialogs/BatchEditFoodDialog.vue`, `dialogs/BatchEditUserSpaceDialog.vue`, `dialogs/SyncDialog.vue`.
+- `pages/ModelDeletePage.vue`.
+- Lebensmittel-Editor: `model_editors/FoodEditor.vue` (`saveObjectConversions()`, `updateFoodFdcData()`, `deleteUnitConversion()`), `dialogs/FdcSearchDialog.vue`, `inputs/HierarchyEditor.vue`.
+- Verlinkt, aber nicht analysiert: `pages/IngredientEditorPage.vue`, `pages/PropertyEditorPage.vue`.
+
+---
+
+### Auffälligkeiten, die beim Neubau nicht übernommen werden sollten
+
+- **Wochenplan mobil:** Auto-Planer und iCal sind nur in der Desktop-Seitenleiste erreichbar.
+- **Einkaufslisten-Eingabe:** Im klassischen Modus (ohne Autocomplete) wird der Text nicht geparst. Ursache: `addIngredient()` wird ohne Argumente aufgerufen.
+- **Eigenschaften:** Die Bedingung für den Umschalter lautet `hasRecipeProperties && hasRecipeProperties` (doppelt, Tippfehler).
+- **Globale Suche:** Pfeil runter erlaubt einen Index gleich der Trefferanzahl, also eins zu viel.
+- **Bücher:** Das Textfeld auf der Übersicht hat keine Funktion.
+- **Timer:** Kein Alarm am Ende, und das Intervall wird nie aufgeräumt.
+- **Ganze Seite neu geladen:** `ModelEditPage` und der Import-Reset machen ein `location.reload()`.
+- **Toter Code:** `InventoryEntryTable.vue` hat kein Template.
+- **Unterschiedliche Faktor-Formeln:**
+  - RecipeView: `servings / max(recipe.servings, 1)`
+  - AddToShoppingDialog: `servings / recipe.servings` (ohne max)
