@@ -34,8 +34,8 @@ let routes = [
     {path: '/advanced-search', component: () => import("@/pages/SearchPage.vue"), name: 'SearchPage', meta: {title: 'Search'}},
     {path: '/shopping', component: () => import("@/pages/ShoppingListPage.vue"), name: 'ShoppingListPage', meta: {title: 'Shopping_list', rdOwnHeader: true}},
     {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan'}},
-    {path: '/books', component: () => import("@/pages/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books'}},
-    {path: '/book/:bookId', component: () => import("@/pages/BookViewPage.vue"), name: 'BookViewPage', props: true, meta: {title: 'Book'}},
+    {path: '/books', component: () => import("@/pages/redesign/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books', rdOwnHeader: true}},
+    {path: '/book/:bookId', component: () => import("@/pages/redesign/BookViewPage.vue"), name: 'BookViewPage', props: true, meta: {title: 'Book', rdOwnHeader: true}},
     {path: '/recipe/import', component: () => import("@/pages/RecipeImportPage.vue"), name: 'RecipeImportPage', meta: {title: 'Import'}},
 
     {path: '/recipe/:id', component: () => import("@/pages/RecipeViewPage.vue"), name: 'RecipeViewPage', props: true, meta: {title: 'Recipe'}},
@@ -49,7 +49,7 @@ let routes = [
 
     {path: '/ingredient-editor', component: () => import("@/pages/IngredientEditorPage.vue"), name: 'IngredientEditorPage', meta: {title: 'Ingredient Editor'}},
     {path: '/property-editor', component: () => import("@/pages/PropertyEditorPage.vue"), name: 'PropertyEditorPage', meta: {title: 'Property_Editor'}},
-    {path: '/pantry', component: () => import("@/pages/PantryPage.vue"), name: 'PantryPage', meta: {title: 'Pantry'}},
+    {path: '/pantry', component: () => import("@/pages/redesign/PantryPage.vue"), name: 'PantryPage', meta: {title: 'Pantry', rdOwnHeader: true}},
 
     {path: '/space-setup', component: () => import("@/pages/SpaceSetupPage.vue"), name: 'SpaceSetupPage'},
 
@@ -57,7 +57,8 @@ let routes = [
 ]
 
 let settings = {
-    path: '/settings', component: () => import("@/pages/SettingsPage.vue"), name: 'SettingsPage', redirect: '/settings/profile',
+    // redesign: no redirect, mobile shows the overview list on /settings, desktop switches to the profile page itself
+    path: '/settings', component: () => import("@/pages/redesign/SettingsPage.vue"), name: 'SettingsPage',
     children: [
         {path: 'profile', component: () => import("@/components/settings/ProfileSettings.vue"), name: 'ProfileSettings', meta: {title: 'Settings'}},
         {path: 'account', component: () => import("@/components/settings/AccountSettings.vue"), name: 'AccountSettings', meta: {title: 'Settings'}},
@@ -69,7 +70,7 @@ let settings = {
         {path: 'open-data-import', component: () => import("@/components/settings/OpenDataImportSettings.vue"), name: 'OpenDataImportSettings', meta: {title: 'Settings'}},
         {path: 'export', component: () => import("@/components/settings/ExportDataSettings.vue"), name: 'ExportDataSettings', meta: {title: 'Settings'}},
         {path: 'api', component: () => import("@/components/settings/ApiSettings.vue"), name: 'ApiSettings', meta: {title: 'Settings'}},
-    ], meta: {title: 'Settings'}
+    ], meta: {title: 'Settings', rdOwnHeader: true}
 }
 
 // load plugin routes into routing table

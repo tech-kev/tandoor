@@ -58,7 +58,7 @@
 
 <script setup lang="ts">
 
-import {onMounted, PropType, ref, watch} from "vue";
+import {nextTick, onMounted, PropType, ref, watch} from "vue";
 import {ApiApi, Recipe, RecipeBook, RecipeBookEntry, User} from "@/openapi";
 import {VDataTableUpdateOptions} from "@/vuetify";
 
@@ -74,7 +74,9 @@ const props = defineProps({
     item: {type: {} as PropType<RecipeBook>, required: false, default: null},
     itemId: {type: [Number, String], required: false, default: undefined},
     itemDefaults: {type: {} as PropType<RecipeBook>, required: false, default: {} as RecipeBook},
-    dialog: {type: Boolean, default: false}
+    dialog: {type: Boolean, default: false},
+    /** tab shown when the editor opens ('book' or 'recipes') */
+    initialTab: {type: String, default: 'book'},
 })
 
 const emit = defineEmits(['create', 'save', 'delete', 'close', 'changedState'])
@@ -104,6 +106,10 @@ const tableHeaders = [
 
 onMounted(() => {
     initializeEditor()
+    // switch tab only after the editing object is set up, the recipe table loads entries for editingObj.id
+    if (props.initialTab != 'book') {
+        nextTick(() => tab.value = props.initialTab)
+    }
 })
 
 /**
