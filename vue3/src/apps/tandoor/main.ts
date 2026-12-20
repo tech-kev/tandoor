@@ -42,10 +42,11 @@ let routes = [
     {path: '/recipe/:id', component: () => import("@/pages/RecipeViewPage.vue"), name: 'RecipeViewPage', props: true, meta: {title: 'Recipe'}},
     {path: '/view/recipe/:id', redirect: {name: 'RecipeViewPage'}}, // old Tandoor v1 url pattern
 
-    {path: '/list/:model?', component: () => import("@/pages/ModelListPage.vue"), props: true, name: 'ModelListPage'},
+    // redesign: Datenbank-Listen und -Übersicht im neuen Layout (Logik wie in ModelListPage/DatabasePage)
+    {path: '/list/:model?', component: () => import("@/pages/redesign/DatabaseListPage.vue"), props: true, name: 'ModelListPage', meta: {rdOwnHeader: true}},
     {path: '/edit/:model/:id?', component: () => import("@/pages/ModelEditPage.vue"), props: true, name: 'ModelEditPage', meta: {title: 'Edit'}},
     {path: '/delete/:model/:id?', component: () => import("@/pages/ModelDeletePage.vue"), props: true, name: 'ModelDeletePage', meta: {title: 'Delete'}},
-    {path: '/database', component: () => import("@/pages/DatabasePage.vue"), props: true, name: 'DatabasePage', meta: {title: 'Database'}},
+    {path: '/database', component: () => import("@/pages/redesign/DatabaseOverviewPage.vue"), props: true, name: 'DatabasePage', meta: {title: 'Database', rdOwnHeader: true}},
     {path: '/inventory/booking', component: () => import("@/pages/InventoryBookingPage.vue"), name: 'InventoryBookingPage', meta: {title: 'InventoryBooking'}},
 
     {path: '/ingredient-editor', component: () => import("@/pages/IngredientEditorPage.vue"), name: 'IngredientEditorPage', meta: {title: 'Ingredient Editor'}},
