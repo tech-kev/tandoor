@@ -1,0 +1,115 @@
+/*
+ * Kalender-Ansicht des Wochenplans (vue-simple-calendar in MealPlanView) im neuen Theme.
+ * Die alten Overrides in Tandoor.vue (.v-theme--dark .cv-…, Hex-Farben, !important) und die Standardfarben von
+ * vue-simple-calendar werden hier über eine höhere Spezifität (doppelte Klasse) auf die Tokens umgebogen.
+ * Gilt nur innerhalb von .rd-calendar, die alte Seite bleibt unverändert.
+ */
+
+.rd-calendar.rd-calendar .v-card {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.rd-calendar.rd-calendar .cv-wrapper {
+  color: var(--ink);
+}
+
+/* Linien */
+.rd-calendar.rd-calendar .cv-header,
+.rd-calendar.rd-calendar .cv-header button,
+.rd-calendar.rd-calendar .cv-header-days,
+.rd-calendar.rd-calendar .cv-header-day,
+.rd-calendar.rd-calendar .cv-weeks,
+.rd-calendar.rd-calendar .cv-week,
+.rd-calendar.rd-calendar .cv-day,
+.rd-calendar.rd-calendar .cv-weeknumber {
+  border-color: var(--line) !important;
+}
+
+/* Kopf (Wochentage, Kalenderwochen) */
+.rd-calendar.rd-calendar .cv-header,
+.rd-calendar.rd-calendar .cv-header-day,
+.rd-calendar.rd-calendar .cv-weeknumber {
+  background-color: var(--surface2) !important;
+  color: var(--ink2) !important;
+}
+
+.rd-calendar.rd-calendar .cv-header-day {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 4px;
+}
+
+.rd-calendar.rd-calendar .cv-weeknumber {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tage */
+.rd-calendar.rd-calendar .cv-day {
+  background-color: var(--surface) !important;
+}
+
+.rd-calendar.rd-calendar .cv-day.past {
+  background-color: var(--bg) !important;
+}
+
+.rd-calendar.rd-calendar .cv-day.outsideOfMonth {
+  background-color: var(--surface2) !important;
+}
+
+.rd-calendar.rd-calendar .cv-day.today {
+  background-color: var(--accent-soft) !important;
+}
+
+.rd-calendar.rd-calendar .cv-day[aria-selected="true"] {
+  background-color: var(--accent-soft) !important;
+}
+
+.rd-calendar.rd-calendar .cv-day-number {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+
+.rd-calendar.rd-calendar .cv-day.today .cv-day-number {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.rd-calendar.rd-calendar .d01 .cv-day-number {
+  background-color: transparent !important;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.rd-calendar.rd-calendar .cv-day.draghover {
+  box-shadow: inset 0 0 0 2px var(--accent-ink) !important;
+}
+
+/* Einträge (MealPlanCalendarItem); der farbige Rand nach Mahlzeittyp bleibt (Inline-Stil aus den Daten) */
+.rd-calendar.rd-calendar .cv-item {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rd-calendar.rd-calendar .cv-item .startTime,
+.rd-calendar.rd-calendar .cv-item .endTime {
+  color: var(--ink2) !important;
+}
+
+.rd-calendar.rd-calendar .cv-item .fa-shopping-cart {
+  color: var(--accent-ink);
+}
+
+.rd-calendar.rd-calendar .ghost {
+  background: var(--accent-soft) !important;
+}
