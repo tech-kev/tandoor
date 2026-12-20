@@ -24,7 +24,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 | 5 | Start + Suche | ✅ |
 | 6 | Einkaufsliste | ✅ |
 | 7 | Wochenplan | ✅ |
-| 8 | Rezept-Editor + Import | ⏳ |
+| 8 | Rezept-Editor + Import | ✅ |
 | 9 | Bücher, Vorrat, Einstellungen | ✅ |
 | 10 | Login, Datenbank-Listen und Editoren | ⏳ |
 | 11 | Feinschliff (Zustände, a11y, Druck, Lighthouse) | ⏳ |
@@ -58,7 +58,7 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
 - Suche:
   - Mobil ohne Avatar (wie Design). Erweiterte Filter, Sortierung, gespeicherte Suchen, Pro-Seite im Bottom-Sheet (Desktop: Dialog); Ansicht Liste/Karten/Tabelle, Mehrfachauswahl über „Auswählen“.
   - „Vegetarisch“-Chip erscheint nur, wenn das Schlagwort existiert. „Lange nicht gekocht“ = zuletzt vor > 30 Tagen (nie gekochte schließt die API aus).
-  - Die Ja/Nein-Auswahl der alten Filter bleibt englisch („Yes“/„No“), wie in `SearchPage.vue`.
+  - Die Ja/Nein-Auswahl der alten Filter ist übersetzt (in `SearchPage.vue` bleibt sie englisch).
 - Wochenplan:
   - Desktop-Raster: Zeilen = echte Mahlzeittypen (Label-Spalte 120 px), Überschrift 44 px statt 40 px. Drag & Drop zwischen Tagen und Mahlzeittypen (Strg kopiert). Mobil: Bearbeiten-Stift statt Griff, kein Drag & Drop.
   - Die alte Kalender-Ansicht (Monat/Jahr, Drag & Drop, Geräte-Einstellungen) bleibt über das Segment „Woche | Kalender“ (Desktop) bzw. „Mehr → Kalender-Ansicht“ (mobil) erreichbar, Farben über Token-Overrides (`rd-calendar.css`).
@@ -66,14 +66,27 @@ Verbindliche Spezifikation: [`docs/redesign/IMPLEMENTATION_PLAN.md`](docs/redesi
   - Der farbige Rand nach Mahlzeittyp bleibt nur in der Kalender-Ansicht.
 - Bücher:
   - Kacheln haben ein kleines ⋯-Menü (Bearbeiten/Löschen), das im Design fehlt. Kachelfarben = Foto-Platzhalter-Töne.
-  - Die Tab-Leiste bleibt auch in der Buchansicht, „Rezepte hinzufügen“ sitzt als feste Leiste darüber.
+  - Die Buchansicht hat mobil keine Tab-Leiste (Detailseite), „Rezepte hinzufügen“ sitzt als feste Leiste unten.
   - Teilen teilt den Link zum Buch (System-Teilen/Zwischenablage); Freigaben steuert weiterhin „geteilt mit“ im Editor.
   - Die alte Blätteransicht mit Zutaten bleibt als Ansichtsmodus im ⋯-Menü.
 - Vorrat: Kopfzahl und Hinweis-Karte „läuft bald ab“ beruhen auf den ersten 100 Einträgen (nach Ablauf sortiert). Viele Lagerorte scrollen im Segment waagerecht.
 - Einstellungen:
   - Gruppen folgen den vorhandenen Unterseiten statt den Einzelschaltern im Design. „Standard-Portionen“, „Große Schrift“, „Display anlassen“ gibt es in Tandoor nicht und fehlen deshalb.
   - Mobil zeigt `/settings` die Übersicht, Desktop springt wie bisher aufs Profil (Liste links, Inhalt rechts).
-  - Unterseiten sind inhaltlich unverändert und zeigen mobil ihren Titel doppelt (neuer Kopf + eigene Überschrift).
+  - Unterseiten sind inhaltlich unverändert. Mobil wird ihre eigene erste Überschrift per CSS ausgeblendet, weil der neue Kopf sie schon zeigt (außer Space-Einstellungen: dort ist es der Space-Name).
+- Rezept-Editor (`/edit/recipe/:id?`, `pages/redesign/RecipeEditPage.vue`):
+  - Eigene Route; Links auf den generischen Editor mit Modell `recipe` werden per `beforeEnter` umgeleitet, andere Modelle bleiben bei `ModelEditPage`. `ModelEditorBase` hat eine Prop `chromeless` (Verlassen-Dialog und Strg+S bleiben aktiv).
+  - Alles auf einer Seite statt Reiter „Schritte →“; „Sonstiges“ jetzt auch bei neuen Rezepten.
+  - Chip-Vorschau der Zutaten-Schnelleingabe kommt aus einem lokalen Parser, der Server-Parser (legt Lebensmittel/Einheiten an) läuft erst bei Enter.
+  - Mobil: Speichern im Sticky-Kopf, Ansicht/„Speichern & ansehen“/Löschen als Knopfreihe unten (im Kopf hätten sie den Titel abgeschnitten).
+  - Sichtbarkeit heißt „Privat/Geteilt“ statt „Mit Haushalt geteilt“ (privat gilt pro Space). Fett/Kursiv ohne Markierung fügt `****` ein. Gefüllte Auswahlfelder in der Desktop-Zutatentabelle ohne Label (kompakte Zeilen).
+- Import (`pages/redesign/RecipeImportPage.vue`):
+  - „Importieren und im Editor öffnen“ ersetzt die Checkbox „Danach bearbeiten“; „Zurücksetzen“ setzt nur den Zustand zurück statt die Seite neu zu laden.
+  - „Aus Zwischenablage“ erscheint nur in sicherem Kontext (`navigator.clipboard.readText`).
+  - `?url=`, `?text=`, `?bookmarklet_import=` funktionieren wie bisher.
+- Feinschliff:
+  - Vuetify-Buttons und -Tabs global ohne Versalien/Sperrung, damit alte Seiten zur neuen Typo passen.
+  - Rezeptansicht zeigt bei 404/403 einen Fehlerzustand mit „Zurück“/„Zu den Rezepten“ (bzw. „Anmelden“ ohne Login) statt endlosem Skeleton.
 - Die Auswahl „Tandoor / Tandoor Dark“ in den Darstellungs-Einstellungen ist durch das Segment System/Hell/Dunkel ersetzt. Das alte Benutzerfeld `theme` bleibt in der Datenbank und dient als Fallback.
 
 ## Offene Fragen
@@ -201,7 +214,7 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 
 ### 2. Rezeptansicht
 
-> ✅ Umgesetzt (`components/redesign/recipe/RecipeDetail.vue`, Kochmodus `pages/redesign/CookModePage.vue`): alle Punkte erreichbar, siehe Abweichungen oben. Share-Link ohne Anmeldung noch ungetestet.
+> ✅ Umgesetzt (`components/redesign/recipe/RecipeDetail.vue`, Kochmodus `pages/redesign/CookModePage.vue`): alle Punkte erreichbar, siehe Abweichungen oben. Share-Link ohne Anmeldung getestet (Ansicht, Portionen, Kochmodus).
 
 **Kopfbereich (mobil und Desktop unterschiedlich aufgebaut)**
 - [ ] Bild (fehlt es, erscheint ein Platzhalter) und Name. Mobil wird der Name gekürzt und klappt per Antippen aus.
@@ -519,6 +532,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 
 ### 6. Rezept-Editor (`/edit/recipe/:id?`)
 
+> ✅ Umgesetzt (`pages/redesign/RecipeEditPage.vue`, `RecipeImportPage.vue`, `components/redesign/editor/`): alle Punkte erreichbar, siehe Abweichungen oben.
+
 **Seitenrahmen (ModelEditPage)**
 - [ ] Buttons „Zurück“ und „Ansehen“ (nur bei bestehendem Rezept).
 - [ ] Mobil: schwebender Speichern-Button mit Speed-Dial für Speichern, Speichern+Ansehen und Löschen. Die normale Aktionsleiste ist beim Rezept mobil ausgeblendet.
@@ -587,6 +602,8 @@ Stand `846bcd6`, Pfade relativ zu `vue3/src/`. Abgehakt wird, sobald die Funktio
 ---
 
 ### 7. Import
+
+> ✅ Umgesetzt (`pages/redesign/RecipeEditPage.vue`, `RecipeImportPage.vue`, `components/redesign/editor/`): alle Punkte erreichbar, siehe Abweichungen oben.
 
 **Schritt 1: Typ wählen**
 - [ ] URL, KI (nur wenn im Space aktiv), App, Bookmarklet, JSON/HTML, URL-Liste.
