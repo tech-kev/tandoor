@@ -1032,7 +1032,7 @@ const filters = ref<Record<string, any>>({
         enabled: false,
         default: undefined,
         is: markRaw(VSelect),
-        items: [{value: true, title: 'Yes'}, {value: false, title: 'No'}],
+        items: [{value: true, title: t('Yes')}, {value: false, title: t('No')}],
         modelValue: useRouteQuery('internal', undefined, {transform: boolOrUndefinedTransformer})
     },
     // random: {
@@ -1042,7 +1042,7 @@ const filters = ref<Record<string, any>>({
     //     enabled: false,
     //     default: "false",
     //     is: VSelect,
-    //     items: [{value: "true", title: 'Yes'}, {value: "false", title: 'No'}],
+    //     items: [{value: "true", title: t('Yes')}, {value: "false", title: t('No')}],
     //     modelValue: useRouteQuery('random', "false")
     // },
     rating: {
@@ -1112,7 +1112,7 @@ const filters = ref<Record<string, any>>({
         enabled: false,
         default: "false",
         is: markRaw(VSelect),
-        items: [{value: "true", title: 'Yes'}, {value: "false", title: 'No'}],
+        items: [{value: "true", title: t('Yes')}, {value: "false", title: t('No')}],
         modelValue: useRouteQuery('makenow', "false"),
     },
     cookedonGte: {
@@ -1224,7 +1224,7 @@ const filters = ref<Record<string, any>>({
         enabled: false,
         default: "true",  // Default enabled like v1
         is: markRaw(VSelect),
-        items: [{value: "true", title: 'Yes'}, {value: "false", title: 'No'}],
+        items: [{value: "true", title: t('Yes')}, {value: "false", title: t('No')}],
         modelValue: useRouteQuery('includeChildren', 'true')
     },
 })

@@ -32,7 +32,7 @@
                 </router-link>
                 <h1 class="rd-h1 rd-settings__sub-title">{{ subTitle }}</h1>
             </header>
-            <section class="rd-card rd-settings__content mt-6">
+            <section class="rd-card rd-settings__content mt-6" :class="{'rd-settings__content--no-dup-title': route.name != 'SpaceSettings'}">
                 <router-view/>
             </section>
         </template>
@@ -146,6 +146,14 @@ function goBack() {
 .rd-settings__content {
     padding: 16px;
     min-width: 0;
+}
+
+/* mobile: the old sub pages start with their own heading + divider, which repeats the page title in the header */
+.rd-settings__content--no-dup-title > :deep(p:is(.text-h6, .text-h4):first-child),
+.rd-settings__content--no-dup-title > :deep(p:is(.text-h6, .text-h4):first-child + .v-divider),
+.rd-settings__content--no-dup-title > :deep(form > p:is(.text-h6, .text-h4):first-child),
+.rd-settings__content--no-dup-title > :deep(form > p:is(.text-h6, .text-h4):first-child + .v-divider) {
+    display: none;
 }
 
 .rd-settings--desktop .rd-settings__content {
