@@ -1,23 +1,23 @@
 <template>
-    <v-container :class="{'ps-0 pe-0 pt-0': mobile}">
+    <!-- redesign: neue Rezeptansicht (RecipeDetail) statt RecipeView, Layout/Abstände regelt die Komponente selbst -->
+    <div class="rd-recipe-page">
         <v-defaults-provider :defaults="(useUserPreferenceStore().isPrintMode ? {VCard: {variant: 'flat'}} : {})">
 
+            <recipe-detail v-model="recipe" :servings="servings"></recipe-detail>
 
-           <recipe-view v-model="recipe" :servings="servings"></recipe-view>
-
-            <div class="mt-2" v-if="isShared && Object.keys(recipe).length > 0">
+            <div class="rd-recipe-page__import" v-if="isShared && Object.keys(recipe).length > 0">
                 <import-tandoor-dialog></import-tandoor-dialog>
             </div>
         </v-defaults-provider>
 
-    </v-container>
+    </div>
 
 </template>
 
 <script setup lang="ts">
 import {computed, onMounted, ref, watch} from 'vue'
 import {ApiApi, ApiRecipeRetrieveRequest, Recipe, ViewLog} from "@/openapi";
-import RecipeView from "@/components/display/RecipeView.vue";
+import RecipeDetail from "@/components/redesign/recipe/RecipeDetail.vue";
 import {useDisplay} from "vuetify";
 import {useTitle, useUrlSearchParams} from "@vueuse/core";
 import {ErrorMessageType, useMessageStore} from "@/stores/MessageStore";
@@ -87,5 +87,9 @@ function refreshData(recipeId: string) {
 </script>
 
 <style scoped>
-
+.rd-recipe-page__import {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 16px 24px;
+}
 </style>
